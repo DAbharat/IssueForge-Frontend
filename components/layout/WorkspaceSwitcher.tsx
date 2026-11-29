@@ -55,15 +55,15 @@ export default function WorkspaceSwitcher({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-9 max-w-[160px] items-center gap-1.5 rounded-lg px-2.5 text-[13.5px] font-medium text-[#E4E4E7] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] sm:max-w-[220px]"
+        className="flex h-9 max-w-[160px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13.5px] font-medium text-[#EDEDED] transition-colors hover:bg-[#202020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] sm:max-w-[220px]"
       >
         <span className="truncate">
           {currentWorkspaceName || "Select workspace"}
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={`h-3.5 w-3.5 shrink-0 text-[#8E8E98] transition-transform duration-150 ${
-            open ? "rotate-180 text-[#F4F4F5]" : ""
+          className={`h-3.5 w-3.5 shrink-0 text-[#929292] transition-transform duration-150 ${
+            open ? "rotate-180 text-[#EDEDED]" : ""
           }`}
         />
       </button>
@@ -72,15 +72,15 @@ export default function WorkspaceSwitcher({
         <div
           role="listbox"
           aria-label="Switch workspace"
-          className="absolute left-0 top-full z-50 mt-1.5 min-w-[220px] overflow-hidden rounded-xl border border-[#24242A] bg-[#0B0B0D] shadow-[0_12px_36px_rgba(0,0,0,0.75)]"
+          className="absolute left-0 top-full z-50 mt-1.5 min-w-[220px] overflow-hidden rounded-xl border border-[#262626] bg-[#151515] shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
         >
-          <div className="border-b border-[#1E1E24] px-3 py-2">
-            <p className="text-[12px] font-medium text-[#A1A1AA]">Workspaces</p>
+          <div className="border-b border-[#262626] px-3 py-2">
+            <p className="text-[12px] font-medium text-[#929292]">Workspaces</p>
           </div>
 
           <ul className="max-h-60 overflow-y-auto p-1">
             {workspaces.length === 0 ? (
-              <li className="px-2.5 py-2 text-xs text-[#8E8E98]">
+              <li className="px-2.5 py-2 text-xs text-[#929292]">
                 No workspaces yet
               </li>
             ) : (
@@ -97,18 +97,18 @@ export default function WorkspaceSwitcher({
                         onSwitch(ws)
                         setOpen(false)
                       }}
-                      className={`flex w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] ${
+                      className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] ${
                         isActive
-                          ? "bg-[#18181B] text-[#F4F4F5]"
-                          : "text-[#D4D4D8] hover:bg-[#141418] hover:text-[#F4F4F5]"
+                          ? "bg-[#202020] text-[#EDEDED]"
+                          : "text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-medium">
+                        <p className="truncate text-[13px] font-medium text-[#EDEDED]">
                           {ws.name}
                         </p>
                         {ws.role && (
-                          <p className="truncate text-[11px] capitalize text-[#8E8E98]">
+                          <p className="truncate text-[11px] capitalize text-[#929292]">
                             {ws.role}
                           </p>
                         )}
@@ -117,7 +117,7 @@ export default function WorkspaceSwitcher({
                       {isActive && (
                         <Check
                           aria-hidden="true"
-                          className="h-3.5 w-3.5 shrink-0 text-[#DDE1E5]"
+                          className="h-3.5 w-3.5 shrink-0 text-[#299DE6]"
                         />
                       )}
                     </button>
@@ -128,14 +128,14 @@ export default function WorkspaceSwitcher({
           </ul>
 
           {onCreateWorkspace && (
-            <div className="border-t border-[#1E1E24] p-1">
+            <div className="border-t border-[#262626] p-1">
               <button
                 type="button"
                 onClick={() => {
                   setOpen(false)
                   onCreateWorkspace()
                 }}
-                className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[12.5px] font-medium text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+                className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 text-[12.5px] font-medium text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
               >
                 <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Create workspace</span>

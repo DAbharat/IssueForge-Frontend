@@ -1,15 +1,15 @@
 "use client"
 
+import type React from "react"
 import { Eye, EyeOff } from "lucide-react"
-
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { cn } from "@/lib/utils"
 import AuthCardLayout, {
   AUTH_INPUT_CLASS,
   AUTH_LABEL_CLASS,
-  AUTH_SUBMIT_CLASS,
-} from "@/components/auth/AuthCardLayout"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+  AuthFormActions,
+} from "./AuthCardLayout"
 
 type LoginViewProps = {
   email: string
@@ -38,62 +38,54 @@ export default function Login({
 }: LoginViewProps) {
   return (
     <AuthCardLayout
-      title="Welcome back"
-      subtitle="Sign in to continue to your workspaces."
-      googleLabel="Continue with Google"
-      isSubmitting={isSubmitting}
+      variant="login"
+      paneBadge="Sign in"
+      paneTitle="Welcome back."
+      paneSubtitle="Resume active issue triage, release milestones, and project workflows."
+      title="Sign in to continue to your workspace."
+      subtitle="Enter your workspace email and password below, or sign in with Google."
       errorMessage={errorMessage}
-      onGoogleClick={onGoogleSignIn}
       footerPrompt="New to IssueForge?"
       footerLinkLabel="Create an account"
       footerLinkHref="/register"
     >
-      <form className="space-y-3.5" onSubmit={onSubmit}>
-        <div className="space-y-1">
-          <Label htmlFor="email" className={AUTH_LABEL_CLASS}>
+      <form onSubmit={onSubmit} className="space-y-6">
+        <div className="space-y-2">
+          <Label htmlFor="login-email" className={AUTH_LABEL_CLASS}>
             Email address
           </Label>
           <Input
-            id="email"
-            name="email"
+            id="login-email"
             type="email"
             autoComplete="email"
-            required
-            disabled={isSubmitting}
+            placeholder="you@domain.com"
             value={email}
-            onChange={(e) => onEmailChange(e.target.value)}
-            placeholder="name@company.com"
-            aria-invalid={Boolean(errorMessage)}
-            className={AUTH_INPUT_CLASS}
+            onChange={(event) => onEmailChange(event.target.value)}
+            required
+            className={cn(AUTH_INPUT_CLASS, "h-11")}
           />
         </div>
 
-        <div className="space-y-1">
-          <Label htmlFor="password" className={AUTH_LABEL_CLASS}>
+        <div className="space-y-2">
+          <Label htmlFor="login-password" className={AUTH_LABEL_CLASS}>
             Password
           </Label>
           <div className="relative">
             <Input
-              id="password"
-              name="password"
+              id="login-password"
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
-              required
-              disabled={isSubmitting}
-              value={password}
-              onChange={(e) => onPasswordChange(e.target.value)}
               placeholder="Enter your password"
-              aria-invalid={Boolean(errorMessage)}
-              className={`${AUTH_INPUT_CLASS} pr-11`}
+              value={password}
+              onChange={(event) => onPasswordChange(event.target.value)}
+              required
+              className={cn(AUTH_INPUT_CLASS, "h-11 pr-11")}
             />
-
             <button
               type="button"
               onClick={onTogglePassword}
-              disabled={isSubmitting}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-pressed={showPassword}
-              className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-r-lg text-[#A1A1AA] transition-colors hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:opacity-50 sm:h-10 sm:w-10"
+              className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/30"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -104,13 +96,15 @@ export default function Login({
           </div>
         </div>
 
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          className={`${AUTH_SUBMIT_CLASS} mt-1`}
-        >
-          {isSubmitting ? "Signing in..." : "Sign in"}
-        </Button>
+        <AuthFormActions
+          googleLabel="Continue with Google"
+          submitLabel="Sign in"
+          submittingLabel="Signing in..."
+          isSubmitting={isSubmitting}
+          onGoogleClick={onGoogleSignIn}
+          className="pt-4"
+          buttonClassName="h-11"
+        />
       </form>
     </AuthCardLayout>
   )

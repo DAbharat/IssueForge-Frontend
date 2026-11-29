@@ -10,6 +10,16 @@ body {
 }
 
 @theme inline {
+  --color-if-canvas: var(--if-canvas);
+  --color-if-rail: var(--if-rail);
+  --color-if-surface: var(--if-surface);
+  --color-if-hover: var(--if-hover);
+  --color-if-border: var(--if-border);
+  --color-if-border-hover: var(--if-border-hover);
+  --color-if-ink: var(--if-ink);
+  --color-if-muted: var(--if-muted);
+  --color-if-subtle: var(--if-subtle);
+  --color-if-accent: var(--if-accent);
   --font-heading: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -54,6 +64,18 @@ body {
 }
 
 :root {
+  --if-canvas: #101010;
+  --if-rail: #111111;
+  --if-surface: #151515;
+  --if-hover: #202020;
+  --if-border: #262626;
+  --if-border-hover: #666666;
+  --if-ink: #EDEDED;
+  --if-muted: #929292;
+  --if-subtle: #666666;
+  --if-accent: #299DE6;
+  --if-duration-fast: 180ms;
+  --if-duration-reveal: 480ms;
   --background: #101010;
   --foreground: #EDEDED;
   --card: #151515;
@@ -196,7 +218,70 @@ body {
   animation: attachment-slide-in-right 220ms ease-out;
 }
 
+@keyframes if-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes if-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.if-hero-enter {
+  animation: if-hero-enter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.if-menu-enter {
+  animation: if-menu-in 180ms ease-out forwards;
+}
+
+.if-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition-property: opacity, transform;
+  transition-duration: var(--if-duration-reveal);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.if-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .if-hero-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .if-reveal,
+  .if-reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .attachment-slide-in-left,
   .attachment-slide-in-right {
     animation: none;

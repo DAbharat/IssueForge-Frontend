@@ -14,8 +14,8 @@ const STATUS_LABELS = {
 
 const STATUS_DOTS = {
   todo: "bg-[#929292]",
-  in_progress: "bg-[#FBBF24]",
-  done: "bg-[#34D399]",
+  in_progress: "bg-[#299DE6]",
+  done: "bg-[#EDEDED]",
 } as const
 
 const PRIORITY_LABELS = {
@@ -26,8 +26,8 @@ const PRIORITY_LABELS = {
 
 const PRIORITY_DOTS = {
   low: "bg-[#929292]",
-  medium: "bg-[#FBBF24]",
-  high: "bg-[#F87171]",
+  medium: "bg-[#EDEDED]",
+  high: "bg-[#299DE6]",
 } as const
 
 type ProjectOverviewProps = {

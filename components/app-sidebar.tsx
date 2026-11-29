@@ -274,7 +274,7 @@ export function AppSidebar({
         label="Overview"
         collapsed={collapsed}
         active={isOverviewActive}
-        onClick={() => handleNavigate("/overview")}
+        onClick={() => handleNavigate("/profile")}
       />
 
       <SidebarSection
@@ -363,7 +363,7 @@ export function AppSidebar({
               <ChevronDown
                 aria-hidden="true"
                 className={[
-                  "h-3.5 w-3.5 shrink-0 text-[#8E8E98] transition-transform duration-150",
+                  "h-3.5 w-3.5 shrink-0 text-[#929292] transition-transform duration-150",
                   myWorkspacesOpen ? "rotate-180" : "",
                 ].join(" ")}
               />
@@ -382,9 +382,9 @@ export function AppSidebar({
                     const name = workspace.name || "Workspace"
                     const isCurrentWs = Boolean(
                       isWorkspaceContext &&
-                        effectiveWorkspaceId !== undefined &&
-                        effectiveWorkspaceId !== null &&
-                        String(workspace.id) === String(effectiveWorkspaceId)
+                      effectiveWorkspaceId !== undefined &&
+                      effectiveWorkspaceId !== null &&
+                      String(workspace.id) === String(effectiveWorkspaceId)
                     )
 
                     return (

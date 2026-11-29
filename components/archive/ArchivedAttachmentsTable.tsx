@@ -116,7 +116,7 @@ export default function ArchivedAttachmentsTable({
                       title="The file binary was permanently purged from cloud storage on deletion in accordance with retention policy, but the metadata record can be restored."
                       className="inline-flex items-center gap-1.5 rounded-md border border-[#262626] bg-[#101010] px-2.5 py-0.5 text-[11px] font-medium text-[#929292]"
                     >
-                      <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" aria-hidden="true" />
+                      <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#929292]" aria-hidden="true" />
                       <span>Purged from storage</span>
                     </span>
                   </td>

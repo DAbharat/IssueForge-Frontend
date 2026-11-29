@@ -62,7 +62,7 @@ export default function ArchiveTabs({
     <div
       role="tablist"
       aria-label="Archive sections"
-      className="flex items-center gap-6 overflow-x-auto border-b border-[#262626]"
+      className="flex items-center gap-6 overflow-x-auto overflow-y-hidden border-b border-[#262626] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {ARCHIVE_TABS.map((tab, index) => {
         const isActive = activeTab === tab
@@ -83,10 +83,10 @@ export default function ArchiveTabs({
             onClick={() => onTabChange(tab)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
-              "relative -mb-px inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap border-b-2 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]",
+              "relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#299DE6]",
               isActive
-                ? "border-[#299DE6] text-[#EDEDED]"
-                : "border-transparent text-[#929292] hover:text-[#EDEDED]",
+                ? "text-[#EDEDED]"
+                : "text-[#929292] hover:text-[#EDEDED]",
             ].join(" ")}
           >
             <span>{tab}</span>
@@ -101,6 +101,12 @@ export default function ArchiveTabs({
               >
                 {count}
               </span>
+            )}
+            {isActive && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#299DE6]"
+              />
             )}
           </button>
         )

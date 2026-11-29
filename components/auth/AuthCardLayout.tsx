@@ -1,174 +1,286 @@
-"use client"
-
 import type { ReactNode } from "react"
-import Image from "next/image"
 import Link from "next/link"
-import { AlertCircle } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { ArrowLeft, Loader2 } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 type AuthCardLayoutProps = {
+  variant?: "login" | "register"
+  paneTitle: string
+  paneSubtitle: string
+  paneBadge: string
   title: string
   subtitle: string
-  googleLabel: string
-  isSubmitting: boolean
   errorMessage?: string
-  onGoogleClick?: () => void
   footerPrompt: string
   footerLinkLabel: string
   footerLinkHref: string
   children: ReactNode
 }
 
+export const AUTH_INPUT_CLASS =
+  "h-10 rounded-lg border-[#262626] bg-[#151515] px-3.5 text-[14px] text-[#EDEDED] shadow-none placeholder:text-[#666666] transition-colors hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:ring-2 focus-visible:ring-[#299DE6]/20"
+
+export const AUTH_LABEL_CLASS =
+  "text-[13px] font-medium text-[#929292]"
+
+export const AUTH_SUBMIT_CLASS =
+  "inline-flex h-10 items-center justify-center rounded-full border border-[#299DE6]/45 bg-[#1B5E8C] px-7 text-[13px] font-medium text-[#EDEDED] transition-colors hover:bg-[#1E689B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/35 disabled:cursor-not-allowed disabled:opacity-50"
+
+export const AUTH_SECONDARY_CLASS =
+  "inline-flex h-10 items-center justify-center gap-2.5 rounded-full border border-[#262626] bg-[#151515] px-5 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] hover:bg-[#202020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
+
+type AuthFormActionsProps = {
+  googleLabel: string
+  submitLabel: string
+  submittingLabel: string
+  isSubmitting: boolean
+  onGoogleClick?: () => void
+  className?: string
+  buttonClassName?: string
+}
+
 function GoogleMark() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0">
+    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
-        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+        d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z"
       />
       <path
         fill="#34A853"
-        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
       />
       <path
         fill="#FBBC05"
-        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
       />
       <path
         fill="#EA4335"
-        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
       />
     </svg>
   )
 }
 
-export const AUTH_INPUT_CLASS =
-  "h-11 sm:h-10 rounded-lg border border-[#5E5E68] bg-[#141418] px-3 text-[13.5px] text-[#F4F4F5] shadow-none placeholder:text-[#8E8E98] transition-colors focus-visible:border-[#DDE1E5] focus-visible:ring-2 focus-visible:ring-[#DDE1E5]/20 focus-visible:outline-none disabled:opacity-50"
+export function AuthFormActions({
+  googleLabel,
+  submitLabel,
+  submittingLabel,
+  isSubmitting,
+  onGoogleClick,
+  className,
+  buttonClassName,
+}: AuthFormActionsProps) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col-reverse gap-3 pt-3 sm:flex-row sm:items-center sm:justify-between",
+        className
+      )}
+    >
+      <button
+        type="button"
+        onClick={onGoogleClick}
+        disabled={isSubmitting || !onGoogleClick}
+        className={cn(AUTH_SECONDARY_CLASS, "w-full sm:w-auto", buttonClassName)}
+      >
+        <GoogleMark />
+        <span>{googleLabel}</span>
+      </button>
 
-export const AUTH_LABEL_CLASS = "block text-[12.5px] font-medium text-[#D4D4D8]"
-
-export const AUTH_SUBMIT_CLASS =
-  "h-11 sm:h-10 w-full rounded-lg bg-[#DDE1E5] text-[13.5px] font-medium text-[#09090B] shadow-none transition-colors hover:bg-[#EAEEF2] active:bg-[#CFD5DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0D] disabled:opacity-50"
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className={cn(
+          AUTH_SUBMIT_CLASS,
+          "w-full sm:min-w-[148px] sm:w-auto",
+          buttonClassName
+        )}
+      >
+        {isSubmitting ? (
+          <span className="inline-flex items-center gap-2">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            <span>{submittingLabel}</span>
+          </span>
+        ) : (
+          submitLabel
+        )}
+      </button>
+    </div>
+  )
+}
 
 export default function AuthCardLayout({
+  variant = "register",
+  paneTitle,
+  paneSubtitle,
+  paneBadge,
   title,
   subtitle,
-  googleLabel,
-  isSubmitting,
   errorMessage,
-  onGoogleClick,
   footerPrompt,
   footerLinkLabel,
   footerLinkHref,
   children,
 }: AuthCardLayoutProps) {
+  const isLogin = variant === "login"
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#000000] px-4 py-4 text-[#F4F4F5] sm:px-6 lg:py-5">
-      <div className="grid w-full max-w-[1040px] overflow-hidden rounded-2xl border border-[#24242A] bg-[#0B0B0D] lg:min-h-[524px] lg:grid-cols-[1.06fr_1fr]">
-        <section
-          aria-label="IssueForge workspace preview"
-          className="relative hidden flex-col justify-between overflow-hidden border-r border-[#1E1E24] bg-[#050507] p-7 lg:flex"
+    <div className="min-h-screen w-full overflow-x-clip bg-[#101010] text-[#EDEDED] lg:grid lg:grid-cols-[42%_58%]">
+      {/* Left Brand & Geometric Panel: Sticky full-height flat-matte composition without stock photo */}
+      <aside className="relative hidden border-r border-[#262626] bg-[#151515] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:p-10 xl:p-12">
+        {/* Clipped geometric layer so edge circles never introduce horizontal overflow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <Image
-            src="/Issueforgeimg.png"
-            alt="IssueForge dark workspace setup"
-            fill
-            priority
-            className="object-cover object-center opacity-90"
-            sizes="(min-width: 1024px) 520px, 100vw"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,7,0.74)_0%,rgba(5,5,7,0.12)_42%,rgba(5,5,7,0.94)_100%)]" />
+          {/* Quiet structural grid lines */}
+          <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#202020]" />
+          <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#202020]" />
 
-          <div className="relative z-10">
-            <Link
-              href="/"
-              className="inline-flex items-center rounded-md text-[15px] font-medium tracking-[-0.01em] text-[#F4F4F5] transition-colors hover:text-[#DDE1E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
-            >
-              IssueForge
-            </Link>
+          {/* Top-left matte architectural circle */}
+          <div className="absolute -left-6 -top-8 h-32 w-32 rounded-full border border-[#262626] bg-[#1A1A1A] p-4">
+            <div className="h-full w-full rounded-full border border-[#262626]" />
           </div>
 
-          <div className="relative z-10 max-w-sm">
-            <h2 className="text-[26px] font-medium leading-[1.2] tracking-[-0.025em] text-[#F4F4F5]">
-              Work without the noise.
-            </h2>
-            <p className="mt-2 text-[13px] leading-relaxed text-[#B4B4BC]">
-              Organize projects, track issues, and keep engineering teams aligned in one calm workspace.
-            </p>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="auth-page-title"
-          className="flex flex-col justify-between bg-[#0B0B0D]"
-        >
-          <div className="border-b border-[#1E1E24] px-6 py-4 sm:px-7">
-            <Link
-              href="/"
-              className="mb-2 inline-flex items-center rounded-md text-[13px] font-medium tracking-[-0.01em] text-[#A1A1AA] transition-colors hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] lg:hidden"
-            >
-              IssueForge
-            </Link>
-            <h1
-              id="auth-page-title"
-              className="text-[21px] font-medium tracking-[-0.02em] text-[#F4F4F5]"
-            >
-              {title}
-            </h1>
-            <p className="mt-0.5 text-[13px] leading-snug text-[#A1A1AA]">
-              {subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-center px-6 py-4 sm:px-7 sm:py-5">
-            {errorMessage ? (
-              <div
-                role="alert"
-                aria-live="polite"
-                className="mb-3.5 flex items-start gap-2 rounded-lg border border-red-500/35 bg-red-950/30 px-3 py-2 text-[12.5px] leading-snug text-red-200"
-              >
-                <AlertCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-red-300"
-                  aria-hidden="true"
-                />
-                <span>{errorMessage}</span>
+          {/* Upper-center issue cycle disc */}
+          <div className="absolute left-1/2 top-[22%] flex h-40 w-40 -translate-x-1/2 items-center justify-center rounded-full border border-[#262626] bg-[#111111]">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#299DE6]/35 bg-[#1B5E8C]/15">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#299DE6]/60 bg-[#151515]">
+                <span className="h-2 w-2 rounded-full bg-[#299DE6]" />
               </div>
-            ) : null}
+            </div>
+          </div>
 
-            {children}
+          {/* Bottom-left matte ring */}
+          <div className="absolute bottom-14 left-10 flex h-28 w-28 items-center justify-center rounded-full border border-[#262626] bg-[#111111]/70">
+            <div className="h-12 w-12 rounded-full border border-[#262626] bg-[#202020]" />
+          </div>
+        </div>
 
-            <div className="my-3 flex items-center gap-3">
-              <span aria-hidden="true" className="h-px flex-1 bg-[#1E1E24]" />
-              <span className="text-[12px] text-[#8E8E98]">or</span>
-              <span aria-hidden="true" className="h-px flex-1 bg-[#1E1E24]" />
+        {/* Seam node straddling the 42% / 58% column divider */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-7 top-[58%] z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#262626] bg-[#151515]"
+        >
+          <div className="flex h-7 w-7 items-center justify-center rounded-full border border-[#299DE6]/45 bg-[#1B5E8C]/25">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#299DE6]" />
+          </div>
+        </div>
+
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.015em] text-[#EDEDED] transition-colors hover:text-white"
+          >
+            <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[#262626] bg-[#202020]">
+              <span className="h-2 w-2 rounded-full bg-[#299DE6]" aria-hidden="true" />
+            </span>
+            <span>IssueForge</span>
+          </Link>
+
+          <span className="rounded-full border border-[#262626] bg-[#111111] px-2.5 py-0.5 text-[11px] font-medium text-[#929292]">
+            {paneBadge}
+          </span>
+        </div>
+
+        {/* Centered editorial welcome copy aligned under geometric focal ring */}
+        <div className="relative z-10 mx-auto max-w-[300px] pt-24 text-center">
+          <h2 className="text-[36px] font-medium tracking-[-0.03em] leading-[1.12] text-[#EDEDED]">
+            {paneTitle}
+          </h2>
+          <p className="mt-3 text-[14px] leading-[1.6] text-[#929292]">
+            {paneSubtitle}
+          </p>
+        </div>
+
+        {/* Bottom workspace context */}
+        <div className="relative z-10 flex items-center justify-center gap-3 border-t border-[#262626] pt-4 text-[12px] text-[#929292]">
+          <span className="inline-flex items-center gap-1.5 text-[#EDEDED]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#299DE6]" aria-hidden="true" />
+            Scoped projects
+          </span>
+          <span className="text-[#666666]" aria-hidden="true">/</span>
+          <span>Issue workflows</span>
+          <span className="text-[#666666]" aria-hidden="true">/</span>
+          <span>Team analytics</span>
+        </div>
+      </aside>
+
+      {/* Right Workspace Form Canvas: Open, un-boxed layout directly on #101010 */}
+      <main className="flex min-h-screen flex-col bg-[#101010] px-6 py-5 sm:px-10 lg:px-10 lg:py-6 xl:px-12">
+        <div className="mx-auto flex w-full max-w-[576px] flex-1 flex-col">
+          {/* Top bar */}
+          <header
+            className={cn(
+              "flex w-full shrink-0 items-center justify-between",
+              isLogin && "max-w-[536px]"
+            )}
+          >
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-[14px] font-medium tracking-[-0.015em] text-[#EDEDED] lg:invisible"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[#262626] bg-[#151515]">
+                <span className="h-2 w-2 rounded-full bg-[#299DE6]" aria-hidden="true" />
+              </span>
+              <span>IssueForge</span>
+            </Link>
+
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#929292] transition-colors hover:text-[#EDEDED]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to home</span>
+            </Link>
+          </header>
+
+          {/* Centered form container */}
+          <div
+            className={cn(
+              "my-auto w-full py-4",
+              isLogin && "max-w-[536px] py-6"
+            )}
+          >
+            <div className="space-y-2">
+              <h1 className="text-[26px] font-medium tracking-[-0.025em] leading-[1.18] text-[#EDEDED] sm:text-[30px]">
+                {title}
+              </h1>
+              <p className="text-[14px] leading-relaxed text-[#929292]">
+                {subtitle}
+              </p>
             </div>
 
-            <Button
-              type="button"
-              variant="outline"
-              onClick={onGoogleClick}
-              disabled={isSubmitting || !onGoogleClick}
-              className="flex h-11 sm:h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-[#5E5E68] bg-[#141418] text-[13px] font-medium text-[#E4E4E7] shadow-none transition-colors hover:border-[#747480] hover:bg-[#1B1B21] hover:text-[#F4F4F5] active:bg-[#222229] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
-            >
-              <GoogleMark />
-              <span>{googleLabel}</span>
-            </Button>
-          </div>
+            {errorMessage && (
+              <div
+                role="alert"
+                className="mt-5 rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-2.5 text-[13px] leading-relaxed text-[#EDEDED]"
+              >
+                {errorMessage}
+              </div>
+            )}
 
-          <div className="border-t border-[#1E1E24] bg-[#08080A] px-6 py-3.5 text-center sm:px-7">
-            <p className="text-[13px] text-[#A1A1AA]">
-              {footerPrompt}{" "}
+            <div className={cn("mt-7", isLogin && "mt-8")}>{children}</div>
+
+            <div
+              className={cn(
+                "mt-7 flex items-center justify-between border-t border-[#262626] pt-5 text-[13px] text-[#929292]",
+                isLogin && "mt-8 pt-6"
+              )}
+            >
+              <span>{footerPrompt}</span>
               <Link
                 href={footerLinkHref}
-                className="rounded-sm font-medium text-[#F4F4F5] underline decoration-[#5E5E68] underline-offset-4 transition-colors hover:decoration-[#DDE1E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+                className="font-medium text-[#299DE6] underline-offset-4 transition-colors hover:underline"
               >
                 {footerLinkLabel}
               </Link>
-            </p>
+            </div>
           </div>
-        </section>
-      </div>
-    </main>
+        </div>
+      </main>
+    </div>
   )
 }

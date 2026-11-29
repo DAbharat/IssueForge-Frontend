@@ -773,49 +773,29 @@ Icon-only controls must have accessible labels.
 
 # 26. Authentication Screens
 
-Authentication screens (`/login`, `/register`) combine the **Pure-Black Obsidian Card** visual language with the left-hand dark studio workspace photograph (`/Issueforgeimg.png`) inside a unified split container sized to fit comfortably within a single desktop viewport without vertical scrolling.
+Authentication screens (`/login`, `/register`) use a photo-free sticky 42%/58% full-viewport split architecture (`lg:grid-cols-[42%_58%]`): the left column (`bg-[#151515]`, `lg:sticky lg:top-0 lg:h-screen`, `border-r border-[#262626]`) renders an architectural flat-matte IssueForge geometric composition (concentric `1px` `#262626` structural rings, matte `#111111`/`#1B5E8C` cycle nodes, `#299DE6` center beacon, and a seam node straddling the column divider, with zero gradients or glow) framing the centered welcome message and bottom workspace scope strip. The right column (`bg-[#101010]`) presents an open, un-boxed editorial workspace form (`max-w-[576px]`) with `#151515` inputs (`border-[#262626]`, hover `#666666`, focus `#299DE6`), responsive 2-column grouping on `/register`, and a paired bottom pill action row balancing secondary Google OAuth (`bg-[#151515] border-[#262626]`) on the left with primary submission (`bg-[#1B5E8C] border-[#299DE6]/45`, `5.93:1` AA contrast) on the right.
 
 The authentication visual grammar uses:
 
 ```text
-#000000 (Pure Black Canvas)
+Left Sticky Hero Pane (lg+, 46%, h-screen, border-r #262626):
+  Top: IssueForge brand link (/)
+  Upper/Mid: Full-bleed unobstructed /Issueforgeimg.png
+  Bottom: Seamless fade into #08080A holding "Work without the noise." & capability strip
 +
-Unified Split Frame (max-w-[1040px], rounded-2xl, 1px #24242A border, bg-[#0B0B0D])
-+
-Left Hero Pane (lg+): /Issueforgeimg.png + neutral dark vignette + IssueForge wordmark & calm headline
-+
-Right Obsidian Form Pane (#0B0B0D, 1px #1E1E24 header/footer hairline dividers)
-+
-Labeled #141418 Inputs (1px #5E5E68 border, #DDE1E5 focus ring; 2-2-1 compact grid on registration)
-+
-Single Satin Platinum Submit CTA (#DDE1E5, text #09090B) + quiet "or" divider + Google OAuth (#141418)
-```
-
-The desktop split authentication layout consists of:
-
-```text
-┌───────────────────────────┬────────────────────────────────────────┐
-│                           │ Welcome back / Create an account       │
-│  IssueForge (→ /)         │ 1-line subtitle (#A1A1AA)              │
-│                           ├────────────────────────────────────────┤
-│  Dark Studio Photograph   │ [Inline alert banner when error set]   │
-│  (/Issueforgeimg.png)     │ Labeled Inputs (#141418, #5E5E68)      │
-│  with neutral black scrim │   (Register: 2x2 grid + password row)  │
-│                           │ Primary Submit CTA (#DDE1E5 / #09090B) │
-│  Work without the noise.  │ ─────────────── or ─────────────────── │
-│  Supporting copy          │ Continue with Google (#141418)         │
-│                           ├────────────────────────────────────────┤
-│                           │ Account switch link (#08080A footer)   │
-└───────────────────────────┴────────────────────────────────────────┘
+Right Auth Column (#101010 Canvas, 54%):
+  Centered Auth Card (#151515, max-w-[440px], rounded-xl, 1px #262626 header/footer dividers)
+  Labeled #101010 Inputs (1px #262626 border, #666666 hover, #299DE6 focus ring; 2-2-1 grid on registration)
+  Deep Sky-Slate Submit CTA (bg-[#1B5E8C], border-[#299DE6]/45, text-[#EDEDED], 5.93:1 AA contrast) + quiet "or" divider + Google OAuth (#202020)
 ```
 
 Authentication screen rules:
 
-* **Single-viewport desktop fit:** Keep registration compact (`First name` + `Last name`, `Username` + `Email address`, full-width `Password`, primary CTA, `or` divider, Google OAuth, and footer band) so the entire form fits within a standard desktop/laptop viewport (`~524px` height) without requiring scrolling.
-* **Eye-soothing monochrome contrast:** Use soft `#F4F4F5` headings, `#D4D4D8` labels, `#141418` input surfaces, and `#DDE1E5` satin platinum primary CTAs rather than stark `#FFFFFF` glare; avoid non-functional carousel dots over the photo.
+* **Full-height left image with faded bottom text zone:** Keep the upper/middle portion of `/Issueforgeimg.png` clear and fade smoothly into `#08080A` at the bottom so text sits directly inside the photograph's lower edge with high contrast.
+* **Single-viewport desktop fit:** Keep registration compact (`First name` + `Last name`, `Username` + `Email address`, full-width `Password`, primary CTA, `or` divider, Google OAuth, and `#111111` footer switch) so the entire form fits cleanly without vertical scrolling.
 * **Visible `<label htmlFor>` on every field:** Never rely on placeholders alone.
 * **Inline accessible error feedback:** Always render `errorMessage` inside the card (`role="alert"`) paired with an icon, in addition to any toast notification.
-* **Mobile behavior (`< lg`):** Left photographic pane collapses cleanly so mobile displays a compact single-column `#0B0B0D` card with a top `IssueForge` link (`/`), full `44px` (`h-11`) touch targets, and no horizontal overflow.
+* **Mobile behavior (`< lg`):** Left photographic pane collapses cleanly so mobile displays the top header (`IssueForge` + `Back to home`), centered `#151515` card (`max-w-[440px]`), full `44px` (`h-11`) touch targets, and no horizontal overflow.
 
 ---
 
@@ -825,15 +805,15 @@ The authentication callback screen acts as the handoff exchange canvas while exc
 
 Visual & interaction rules:
 
-* **Canvas:** Pitch black background (`#000000` / `bg-black`), centered layout.
-* **Loading Spinner:** `Loader2` from `lucide-react` with `text-[#A1A1AA]` and `animate-spin` (never use purple, indigo, or oversized spinners).
+* **Canvas & Card:** `#101010` canvas centering a structured `#151515` (`rounded-xl`, `border-[#262626]`) status card.
+* **Loading Spinner:** `Loader2` from `lucide-react` with `text-[#299DE6]`, `animate-spin`, and `motion-reduce:animate-none`.
 * **Typography Hierarchy:**
-  * Title: `#F4F4F5` (primary text), `text-xl font-medium tracking-[-0.02em]`
-  * Description: `#A1A1AA` (secondary text), `text-sm`
-  * Status/Redirect subtext: `#8E8E98` (muted text), `text-xs`
+  * Title: `#EDEDED` (primary text), `text-[16px] font-medium tracking-[-0.01em]`
+  * Description: `#929292` (secondary text), `text-[13px]`
+  * Status/Redirect subtext: `#929292` (secondary text), `text-[12px]`
 * **Error Presentation:**
-  * Header: `text-red-300`, `text-xl font-medium tracking-[-0.02em]`
-  * Error description: `text-[#A1A1AA]`, `text-sm`
+  * Header: `text-red-300`, `text-[16px] font-medium tracking-[-0.01em]`
+  * Error description: `text-[#EDEDED]`, `text-[13px]`
   * Auto-redirect to `/login` with an accompanying error toast via `toast.error()`.
 * **Execution Idempotency:** The handoff code is strictly single-use in Redis. The callback component must guard execution via a React `useRef` to guarantee that React 18 Strict Mode or double-mounting does not dispatch duplicate exchange requests.
 * **Strict Avoidance:** No gradients, no purple or indigo accents, no heavy shadows.
@@ -846,7 +826,7 @@ Hero imagery is reserved for public marketing/landing pages (`/`) and the left-h
 
 When using a hero image:
 
-* Use a subtle dark neutral black overlay (`rgba(5,5,7,...)`) to preserve WCAG AA text readability across the entire area
+* Use a subtle dark neutral scrim (`rgba(17,17,17,...)`) to preserve WCAG AA text readability across the entire area
 * Avoid overly bright imagery and never use purple or indigo overlays
 * Omit decorative pagination dots or non-functional chrome over the image
 

@@ -101,9 +101,9 @@ export default function ArchivedIssuesTable({
                           aria-hidden="true"
                           className={`h-1.5 w-1.5 rounded-full ${
                             statusUpper === "IN_PROGRESS"
-                              ? "bg-[#FBBF24]"
+                              ? "bg-[#299DE6]"
                               : statusUpper === "DONE"
-                                ? "bg-[#34D399]"
+                                ? "bg-[#EDEDED]"
                                 : "bg-[#929292]"
                           }`}
                         />
