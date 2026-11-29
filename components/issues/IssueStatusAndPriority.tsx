@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import {
   Select,
   SelectContent,
@@ -7,11 +8,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ChevronDown } from "lucide-react"
-import type { ReactNode } from "react"
+import {
+  ISSUE_PRIORITY_LABELS,
+  ISSUE_STATUS_LABELS,
+  IssuePriorityBars,
+  IssueStatusIndicator,
+  type IssuePriorityValue,
+  type IssueStatusValue,
+} from "./issue-indicators"
 
-export type IssueStatus = "TODO" | "IN_PROGRESS" | "DONE"
-export type IssuePriority = "LOW" | "MEDIUM" | "HIGH"
+export type IssueStatus = IssueStatusValue
+export type IssuePriority = IssuePriorityValue
 
 export type IssueStatusAndPriorityProps = {
   status: IssueStatus
@@ -32,48 +39,31 @@ export type IssueStatusAndPriorityProps = {
   onPriorityChange?: (priority: IssuePriority) => void
 }
 
-const STATUS_LABELS: Record<IssueStatus, string> = {
-  TODO: "Todo",
-  IN_PROGRESS: "In Progress",
-  DONE: "Done",
-}
-
-const PRIORITY_LABELS: Record<IssuePriority, string> = {
-  LOW: "Low",
-  MEDIUM: "Medium",
-  HIGH: "High",
-}
-
-const STATUS_DOTS: Record<IssueStatus, string> = {
-  TODO: "bg-[#71717A]",
-  IN_PROGRESS: "bg-[#CA8A04]",
-  DONE: "bg-[#22C55E]",
-}
-
-const PRIORITY_DOTS: Record<IssuePriority, string> = {
-  LOW: "bg-[#71717A]",
-  MEDIUM: "bg-[#CA8A04]",
-  HIGH: "bg-[#EF4444]",
-}
-
-function FieldRow<T extends string>({
+function SelectFieldRow<T extends string>({
+  id,
   label,
   value,
   labels,
-  dots,
+  renderIcon,
   onChange,
   disabled,
 }: {
+  id: string
   label: string
   value: T
   labels: Record<T, string>
-  dots: Record<T, string>
+  renderIcon: (key: T) => ReactNode
   onChange?: (value: T) => void
   disabled?: boolean
 }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-xs font-medium text-[#94A3B8]">{label}</span>
+    <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+      <label
+        htmlFor={id}
+        className="text-[12.5px] font-medium text-[#929292]"
+      >
+        {label}
+      </label>
 
       <Select
         value={value}
@@ -81,28 +71,29 @@ function FieldRow<T extends string>({
         disabled={disabled}
       >
         <SelectTrigger
+          id={id}
           className={[
-            "h-8 w-auto min-w-33 gap-2 border-[#27272A] bg-[#18181B] text-xs font-medium text-[#E2E8F0] focus:ring-[#DDE1E5]/40",
+            "h-8 w-auto min-w-[136px] gap-2 rounded-lg border-[#262626] bg-[#101010] text-xs font-medium text-[#EDEDED] focus-visible:border-[#299DE6] focus-visible:ring-2 focus-visible:ring-[#299DE6]/25",
             disabled
               ? "cursor-not-allowed opacity-50"
-              : "hover:border-[#3F3F46]",
+              : "cursor-pointer hover:border-[#666666]",
           ].join(" ")}
         >
           <span className="flex items-center gap-2">
-            <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${dots[value]}`} />
-            <SelectValue />
+            {renderIcon(value)}
+            <SelectValue>{labels[value]}</SelectValue>
           </span>
         </SelectTrigger>
 
-        <SelectContent className="border-[#27272A] bg-[#18181B]">
+        <SelectContent className="rounded-xl border-[#262626] bg-[#151515] text-[#EDEDED]">
           {(Object.keys(labels) as T[]).map((key) => (
             <SelectItem
               key={key}
               value={key}
-              className="text-xs text-[#E2E8F0] focus:bg-[#27272A] focus:text-[#E2E8F0]"
+              className="cursor-pointer rounded-lg text-xs text-[#EDEDED] focus:bg-[#202020] focus:text-[#EDEDED]"
             >
               <span className="flex items-center gap-2">
-                <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${dots[key]}`} />
+                {renderIcon(key)}
                 <span>{labels[key]}</span>
               </span>
             </SelectItem>
@@ -113,7 +104,7 @@ function FieldRow<T extends string>({
   )
 }
 
-function StaticRow({
+function StaticFieldRow({
   label,
   children,
 }: {
@@ -121,8 +112,8 @@ function StaticRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-xs font-medium text-[#94A3B8]">{label}</span>
+    <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+      <span className="text-[12.5px] font-medium text-[#929292]">{label}</span>
       {children}
     </div>
   )
@@ -133,77 +124,73 @@ export default function IssueStatusAndPriority({
   priority,
   assignee = { initials: "U", name: "Unassigned" },
   project = { initials: "P", name: "Project" },
-  milestone = "No milestone",
+  milestone,
   disabled = false,
   onStatusChange,
   onPriorityChange,
 }: IssueStatusAndPriorityProps) {
   return (
-    <div className="w-full rounded-md border border-[#27272A] bg-[#101012] p-3">
-      <h2 className="mb-4 text-xs font-semibold text-[#E2E8F0]">
-        Status &amp; Priority
-      </h2>
+    <section className="w-full overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+      <div className="flex h-12 items-center border-b border-[#262626] px-5">
+        <h2 className="text-[13.5px] font-medium text-[#EDEDED]">Properties</h2>
+      </div>
 
-      <div className="flex flex-col gap-4">
-        <FieldRow
+      <div className="divide-y divide-[#262626]">
+        <SelectFieldRow
+          id="issue-status-select"
           label="Status"
           value={status}
-          labels={STATUS_LABELS}
-          dots={STATUS_DOTS}
+          labels={ISSUE_STATUS_LABELS}
+          renderIcon={(key) => <IssueStatusIndicator status={key} />}
           onChange={onStatusChange}
           disabled={disabled}
         />
 
-        <FieldRow
+        <SelectFieldRow
+          id="issue-priority-select"
           label="Priority"
           value={priority}
-          labels={PRIORITY_LABELS}
-          dots={PRIORITY_DOTS}
+          labels={ISSUE_PRIORITY_LABELS}
+          renderIcon={(key) => <IssuePriorityBars priority={key} />}
           onChange={onPriorityChange}
           disabled={disabled}
         />
 
-        <StaticRow label="Assignee">
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
-            {/* <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DDE1E5] text-[10px] font-medium text-black">
+        <StaticFieldRow label="Assignee">
+          <div className="flex min-w-0 items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-[10px] font-medium text-[#EDEDED]"
+            >
               {assignee.initials}
-            </span> */}
-            <div className="min-w-0 flex-1 text-right">
-              <p className="truncate text-xs font-medium text-[#E2E8F0]">
+            </span>
+            <div className="min-w-0 text-right">
+              <p className="truncate text-[13px] font-medium text-[#EDEDED]">
                 {assignee.name}
               </p>
               {assignee.email && (
-                <p className="truncate text-[10px] text-[#94A3B8]">
+                <p className="truncate text-[11px] text-[#929292]">
                   {assignee.email}
                 </p>
               )}
             </div>
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
           </div>
-        </StaticRow>
+        </StaticFieldRow>
 
-        <div className="h-px bg-[#27272A]" />
+        <StaticFieldRow label="Project">
+          <span className="truncate text-[13px] font-medium text-[#EDEDED]">
+            {project.name}
+          </span>
+        </StaticFieldRow>
 
-        <StaticRow label="Project">
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
-            {/* <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-[#DDE1E5] text-[9px] font-semibold text-black">
-              {project.initials}
-            </span> */}
-            <span className="truncate text-xs text-[#E2E8F0]">
-              {project.name}
+        {milestone && milestone !== "No milestone" && (
+          <StaticFieldRow label="Milestone">
+            <span className="truncate text-[13px] text-[#929292]">
+              {milestone}
             </span>
-          </div>
-        </StaticRow>
-
-        <div className="h-px bg-[#27272A]" />
-
-        <StaticRow label="Milestone">
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
-            <span className="truncate text-xs text-[#94A3B8]">{milestone}</span>
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
-          </div>
-        </StaticRow>
+          </StaticFieldRow>
+        )}
       </div>
-    </div>
+    </section>
   )
 }

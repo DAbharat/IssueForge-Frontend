@@ -1,66 +1,71 @@
-"use client";
+"use client"
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useNotifications, NotificationFilter } from "@/hooks/use-notifications";
-import { NotificationItem } from "@/types/notification";
-import { NotificationList } from "./NotificationList";
-import { getNotificationDestination } from "./getNotificationDestination";
+import React, { useState } from "react"
+import { useRouter } from "next/navigation"
+import { useNotifications } from "@/hooks/use-notifications"
+import { NotificationItem } from "@/types/notification"
+import { NotificationList } from "./NotificationList"
+import { getNotificationDestination } from "./getNotificationDestination"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { Bell, CheckCheck, Trash2 } from "lucide-react";
+} from "@/components/ui/popover"
+import { Bell, CheckCheck, RefreshCw, Trash2 } from "lucide-react"
 
 export function NotificationPopover() {
-  const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter()
+  const [isOpen, setIsOpen] = useState(false)
 
   const {
     notifications,
     unreadCount,
     filter,
     isLoading,
+    error,
     setFilter,
+    refresh,
     markAsRead,
     markAllAsRead,
     deleteNotification,
     deleteAllNotifications,
-  } = useNotifications();
+  } = useNotifications()
 
   const handleSelectNotification = async (notification: NotificationItem) => {
     if (!notification.is_read) {
-      await markAsRead(notification.id);
+      await markAsRead(notification.id)
     }
-    const destination = getNotificationDestination(notification);
-    setIsOpen(false);
-    router.push(destination);
-  };
+    const destination = getNotificationDestination(notification)
+    setIsOpen(false)
+    router.push(destination)
+  }
 
   const handleMarkAsRead = (id: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    markAsRead(id);
-  };
+    e.stopPropagation()
+    markAsRead(id)
+  }
 
   const handleDelete = (id: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    deleteNotification(id);
-  };
+    e.stopPropagation()
+    deleteNotification(id)
+  }
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
-        aria-label="Notifications"
-        className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-transparent p-0 text-[#94A3B8] transition-colors hover:bg-[#18181B] hover:text-[#E2E8F0] md:h-10 md:w-10 focus:outline-none"
+        aria-label={
+          unreadCount > 0
+            ? `Notifications (${unreadCount} unread)`
+            : "Notifications"
+        }
+        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
       >
-        <Bell className="h-4 w-4 md:h-5 md:w-5" />
+        <Bell className="h-4 w-4" aria-hidden="true" />
 
-        {/* Unread count badge */}
         {unreadCount > 0 && (
           <span
-            aria-label={`${unreadCount} unread notifications`}
-            className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#DDE1E5] px-1 text-[9px] font-bold text-black shadow-sm ring-1 ring-black animate-in fade-in zoom-in"
+            aria-hidden="true"
+            className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-[#299DE6]/60 bg-[#151515] px-1 text-[9.5px] font-semibold leading-none text-[#299DE6] ring-2 ring-[#111111]"
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
@@ -70,77 +75,99 @@ export function NotificationPopover() {
       <PopoverContent
         align="end"
         sideOffset={8}
-        className="w-[22rem] sm:w-[26rem] p-0 rounded-lg border border-[#27272A] bg-[#0E0E11] text-[#E2E8F0] shadow-[0_12px_40px_rgba(0,0,0,0.85)] z-50 overflow-hidden"
+        className="z-50 w-[22rem] overflow-hidden rounded-xl border border-[#262626] bg-[#151515] p-0 text-[#EDEDED] shadow-[0_16px_48px_rgba(0,0,0,0.65)] sm:w-[26rem]"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#27272A] px-3.5 py-3 bg-[#121216]">
+        <div className="flex items-center justify-between border-b border-[#262626] px-4 py-3.5">
           <div className="flex items-center gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#E2E8F0]">
+            <h3 className="text-[14px] font-medium text-[#EDEDED]">
               Notifications
             </h3>
-            {unreadCount > 0 ? (
-              <span className="rounded border border-[#3F3F46] bg-[#27272A] px-1.5 py-0.5 text-[10px] font-medium text-[#DDE1E5]">
-                {unreadCount} unread
-              </span>
-            ) : (
-              <span className="rounded border border-[#27272A] bg-[#18181B] px-1.5 py-0.5 text-[10px] font-medium text-[#71717A]">
-                Caught up
-              </span>
-            )}
+            <span
+              className={[
+                "inline-flex h-5 items-center rounded-md border px-1.5 text-[11px] font-medium tabular-nums",
+                unreadCount > 0
+                  ? "border-[#299DE6]/40 bg-[#299DE6]/10 text-[#299DE6]"
+                  : "border-[#262626] bg-[#202020] text-[#929292]",
+              ].join(" ")}
+            >
+              {unreadCount > 0 ? `${unreadCount} unread` : "All read"}
+            </span>
           </div>
 
-          {/* Header Quick Actions */}
           <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={refresh}
+              disabled={isLoading}
+              aria-label="Refresh notifications"
+              title="Refresh"
+              className="flex h-7 w-7 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-40"
+            >
+              <RefreshCw
+                aria-hidden="true"
+                className={`h-3.5 w-3.5 ${isLoading ? "animate-spin text-[#299DE6]" : ""}`}
+              />
+            </button>
+
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={markAllAsRead}
-                title="Mark all as read"
-                className="flex items-center gap-1 rounded px-1.5 py-1 text-[11px] font-medium text-[#94A3B8] transition-colors hover:bg-[#1E1E24] hover:text-[#E2E8F0]"
+                aria-label="Mark all notifications as read"
+                className="flex h-7 items-center gap-1 rounded-md px-2 text-[11.5px] font-medium text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
               >
-                <CheckCheck className="h-3.5 w-3.5" />
+                <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Mark all read</span>
               </button>
             )}
+
             {notifications.length > 0 && (
               <button
                 type="button"
                 onClick={deleteAllNotifications}
-                title="Clear all notifications"
-                className="flex items-center gap-1 rounded p-1 text-[#71717A] transition-colors hover:bg-[#1E1E24] hover:text-[#EF4444]"
+                aria-label="Clear all notifications"
+                title="Clear all"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-red-950/40 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex items-center border-b border-[#27272A] bg-[#0E0E11] px-3 py-1.5">
-          <div className="flex items-center gap-1 rounded-md bg-[#18181B] p-0.5 text-[11px]">
+        <div className="flex items-center justify-between border-b border-[#262626] px-4 py-2.5">
+          <div
+            role="tablist"
+            aria-label="Notification filter"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#262626] bg-[#101010] p-0.5 text-[12px]"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={filter === "all"}
               onClick={() => setFilter("all")}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] ${
                 filter === "all"
-                  ? "bg-[#27272A] text-[#E2E8F0] shadow-sm"
-                  : "text-[#94A3B8] hover:text-[#E2E8F0]"
+                  ? "bg-[#202020] text-[#EDEDED]"
+                  : "text-[#929292] hover:text-[#EDEDED]"
               }`}
             >
               All
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={filter === "unread"}
               onClick={() => setFilter("unread")}
-              className={`flex items-center gap-1 rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] ${
                 filter === "unread"
-                  ? "bg-[#27272A] text-[#E2E8F0] shadow-sm"
-                  : "text-[#94A3B8] hover:text-[#E2E8F0]"
+                  ? "bg-[#202020] text-[#EDEDED]"
+                  : "text-[#929292] hover:text-[#EDEDED]"
               }`}
             >
               <span>Unread</span>
               {unreadCount > 0 && (
-                <span className="rounded-full bg-[#3F3F46] px-1.5 py-0.2 text-[9px] text-[#DDE1E5]">
+                <span className="rounded bg-[#299DE6]/15 px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums text-[#299DE6]">
                   {unreadCount}
                 </span>
               )}
@@ -148,25 +175,25 @@ export function NotificationPopover() {
           </div>
         </div>
 
-        {/* List Body */}
-        <div className="max-h-[26rem] overflow-y-auto overscroll-contain">
+        <div className="max-h-[24rem] overflow-y-auto overscroll-contain">
           <NotificationList
             notifications={notifications}
             isLoading={isLoading}
+            error={error}
             filter={filter}
             onSelect={handleSelectNotification}
             onMarkAsRead={handleMarkAsRead}
             onDelete={handleDelete}
+            onRetry={refresh}
           />
         </div>
 
-        {/* Footer */}
-        <div className="border-t border-[#27272A]/70 bg-[#121216]/60 px-3 py-2 text-center">
-          <p className="text-[10px] text-[#71717A]">
-            Click any notification to navigate to its details
+        <div className="border-t border-[#262626] px-4 py-2.5 text-center">
+          <p className="text-[11.5px] text-[#929292]">
+            Select a notification to open its target view
           </p>
         </div>
       </PopoverContent>
     </Popover>
-  );
+  )
 }

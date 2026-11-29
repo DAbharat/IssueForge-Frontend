@@ -4,9 +4,9 @@ import {
   Archive,
   Briefcase,
   ChevronDown,
-  ChevronLeft,
   FolderKanban,
   LayoutGrid,
+  PanelLeft,
   Settings,
   X,
   type LucideIcon,
@@ -33,44 +33,59 @@ export type AppSidebarProps = {
   onWorkspaceSelect?: (workspace: SidebarWorkspace) => void
 }
 
-/* ───────────────────────── shared styles ───────────────────────── */
-
 const ROW_BASE =
-  "relative flex h-10 w-full items-center rounded-md text-left transition-colors"
+  "group relative flex h-10 w-full items-center rounded-lg text-left text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
 
-const ROW_IDLE = "text-[#94A3B8] hover:bg-[#18181B] hover:text-[#E2E8F0]"
+const ROW_ACTIVE = "bg-[#202020] text-[#EDEDED]"
+const ROW_IDLE = "text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]"
 
-// Child rows are 36px tall, so their vertical centre (where the elbow connects) is 18px.
-const SUB_ROW =
-  "flex h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 text-left text-sm text-[#94A3B8] transition-colors hover:bg-[#18181B] hover:text-[#E2E8F0] data-[state=open]:text-[#E2E8F0]"
+const SUB_ROW_BASE =
+  "flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
 
-/* ───────────────────────── tree helpers ───────────────────────── */
+const SUB_ROW_ACTIVE = "bg-[#202020] font-medium text-[#EDEDED]"
+const SUB_ROW_IDLE = "font-normal text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]"
 
-/**
- * One node in the tree. Draws a curved elbow from the guide line to the row,
- * and continues the vertical line downward unless this is the last node.
- */
-function TreeNode({ last = false, children }: { last?: boolean; children: ReactNode }) {
+function TreeList({
+  className = "",
+  children,
+}: {
+  className?: string
+  children: ReactNode
+}) {
   return (
-    <div className="relative pl-4">
-      {!last && (
-        <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-[#27272A]" />
-      )}
+    <div className={["relative pt-1", className].join(" ")}>
       <span
-        aria-hidden
-        className="absolute left-0 top-0 h-[18px] w-3 rounded-bl-lg border-b border-l border-[#27272A]"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 h-1 w-px bg-[#262626]"
       />
       {children}
     </div>
   )
 }
 
-/** Container for a group of TreeNodes. `ml` decides where the guide line sits. */
-function TreeList({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={["relative mt-1 pb-1", className].join(" ")}>{children}</div>
+function TreeNode({
+  last = false,
+  children,
+}: {
+  last?: boolean
+  children: ReactNode
+}) {
+  return (
+    <div className="relative py-[3px] pl-5">
+      {!last && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 top-0 w-px bg-[#262626]"
+        />
+      )}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 h-[21px] w-3.5 rounded-bl-[7px] border-b border-l border-[#262626]"
+      />
+      {children}
+    </div>
+  )
 }
-
-/* ───────────────────────── sidebar items ───────────────────────── */
 
 function SidebarLink({
   icon: Icon,
@@ -89,18 +104,23 @@ function SidebarLink({
     <button
       type="button"
       title={collapsed ? label : undefined}
+      aria-label={collapsed ? label : undefined}
+      aria-current={active ? "page" : undefined}
       onClick={onClick}
       className={[
         ROW_BASE,
-        collapsed ? "justify-center" : "gap-3 px-3",
-        active ? "bg-[#27272A] text-[#E2E8F0]" : ROW_IDLE,
+        collapsed ? "justify-center px-0" : "gap-3 px-2.5",
+        active ? ROW_ACTIVE : ROW_IDLE,
       ].join(" ")}
     >
-      {active && (
-        <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-[#DDE1E5]" />
-      )}
-      <Icon className={["h-4 w-4 shrink-0", active ? "text-[#DDE1E5]" : "text-[#94A3B8]"].join(" ")} />
-      {!collapsed && <span className="text-[15px] font-medium">{label}</span>}
+      <Icon
+        aria-hidden="true"
+        className={[
+          "h-4 w-4 shrink-0 transition-colors",
+          active ? "text-[#EDEDED]" : "text-[#666666] group-hover:text-[#EDEDED]",
+        ].join(" ")}
+      />
+      {!collapsed && <span className="truncate">{label}</span>}
     </button>
   )
 }
@@ -127,16 +147,11 @@ function SidebarSection({
   const isOpen = open && !collapsed
 
   return (
-    <Collapsible
-      open={isOpen}
-      onOpenChange={onOpenChange}
-      // The open section becomes one grouped block: parent + children.
-      className="rounded-md transition-colors data-[state=open]:bg-[#18181B]/50"
-    >
+    <Collapsible open={isOpen} onOpenChange={onOpenChange}>
       <CollapsibleTrigger
         title={collapsed ? label : undefined}
+        aria-label={collapsed ? label : undefined}
         onClick={(e) => {
-          // No room for a dropdown when collapsed: expand the sidebar and open the section.
           if (collapsed) {
             e.preventDefault()
             onOpenChange(true)
@@ -145,41 +160,41 @@ function SidebarSection({
         }}
         className={[
           ROW_BASE,
-          active && collapsed ? "bg-[#27272A] text-[#E2E8F0]" : ROW_IDLE,
-          "data-[state=open]:text-[#E2E8F0]",
-          collapsed ? "justify-center" : "gap-3 px-3",
+          collapsed ? "justify-center px-0" : "gap-3 px-2.5",
+          active && collapsed ? ROW_ACTIVE : ROW_IDLE,
         ].join(" ")}
       >
-        {active && collapsed && (
-          <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-[#DDE1E5]" />
-        )}
         <Icon
+          aria-hidden="true"
           className={[
             "h-4 w-4 shrink-0 transition-colors",
-            active ? "text-[#DDE1E5]" : isOpen ? "text-[#E2E8F0]" : "text-[#94A3B8]",
+            active && collapsed
+              ? "text-[#EDEDED]"
+              : "text-[#666666] group-hover:text-[#EDEDED]",
           ].join(" ")}
         />
         {!collapsed && (
           <>
-            <span className={["flex-1 text-[15px] font-medium", active ? "text-[#E2E8F0]" : ""].join(" ")}>
-              {label}
-            </span>
+            <span className="flex-1 truncate">{label}</span>
             <ChevronDown
+              aria-hidden="true"
               className={[
-                "h-4 w-4 shrink-0 transition-transform duration-200",
-                isOpen ? "rotate-180 text-[#E2E8F0]" : "text-[#94A3B8]",
+                "h-3.5 w-3.5 shrink-0 text-[#666666] transition-transform duration-150",
+                isOpen ? "rotate-180" : "",
               ].join(" ")}
             />
           </>
         )}
       </CollapsibleTrigger>
 
-      {!collapsed && <CollapsibleContent>{children}</CollapsibleContent>}
+      {!collapsed && (
+        <CollapsibleContent>
+          <TreeList className="ml-[18px]">{children}</TreeList>
+        </CollapsibleContent>
+      )}
     </Collapsible>
   )
 }
-
-/* ───────────────────────── main component ───────────────────────── */
 
 export function AppSidebar({
   collapsed: collapsedProp,
@@ -210,7 +225,12 @@ export function AppSidebar({
   const isAnalyticsTabActive = pathname === "/workspace" && currentTab === "Analytics"
   const isWorkspacesSectionActive =
     pathname === "/workspace" &&
-    (!currentTab || currentTab === "General" || currentTab === "Members" || currentTab === "Danger Zone" || isInvitesTabActive || isAnalyticsTabActive)
+    (!currentTab ||
+      currentTab === "General" ||
+      currentTab === "Members" ||
+      currentTab === "Danger Zone" ||
+      isInvitesTabActive ||
+      isAnalyticsTabActive)
 
   const isWorkspaceContext =
     pathname.startsWith("/workspace") ||
@@ -221,7 +241,6 @@ export function AppSidebar({
   const [workspacesOpen, setWorkspacesOpen] = useState(true)
   const [myWorkspacesOpen, setMyWorkspacesOpen] = useState(true)
 
-  // The mobile drawer is always fully expanded.
   const collapsed = collapsedProp && !mobile
 
   const handleNavigate = (url: string) => {
@@ -245,17 +264,19 @@ export function AppSidebar({
     if (mobile) onClose?.()
   }
 
-  const content = (
-    <nav className="space-y-1 p-3">
+  const targetWsId =
+    activeWorkspaceId ?? (workspaces.length > 0 ? workspaces[0]?.id : undefined)
+
+  const primaryNav = (
+    <nav aria-label="Primary navigation" className="space-y-2 px-3 py-4">
       <SidebarLink
         icon={LayoutGrid}
         label="Overview"
         collapsed={collapsed}
         active={isOverviewActive}
-        onClick={() => handleNavigate("/overview")}
+        onClick={() => handleNavigate("/profile")}
       />
 
-      {/* ── Projects ── */}
       <SidebarSection
         icon={FolderKanban}
         label="Projects"
@@ -265,33 +286,27 @@ export function AppSidebar({
         onOpenChange={setProjectsOpen}
         onExpandSidebar={onToggle}
       >
-        {/* ml-5 (20px) puts the guide line under the centre of the 16px icon */}
-        <TreeList className="ml-5 mr-2">
-          <TreeNode last>
-            <button
-              type="button"
-              onClick={() => {
-                const targetWsId = activeWorkspaceId ?? (workspaces.length > 0 ? workspaces[0]?.id : undefined)
-                const targetUrl = targetWsId
+        <TreeNode last>
+          <button
+            type="button"
+            aria-current={isProjectsTabActive ? "page" : undefined}
+            onClick={() =>
+              handleNavigate(
+                targetWsId
                   ? `/workspace?workspaceId=${targetWsId}&tab=Projects`
                   : `/workspace?tab=Projects`
-                handleNavigate(targetUrl)
-              }}
-              className={[
-                SUB_ROW,
-                isProjectsTabActive ? "bg-[#27272A] font-medium text-[#E2E8F0]" : "",
-              ].join(" ")}
-            >
-              <span className="truncate">My projects</span>
-              {isProjectsTabActive && (
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DDE1E5]" />
-              )}
-            </button>
-          </TreeNode>
-        </TreeList>
+              )
+            }
+            className={[
+              SUB_ROW_BASE,
+              isProjectsTabActive ? SUB_ROW_ACTIVE : SUB_ROW_IDLE,
+            ].join(" ")}
+          >
+            <span className="truncate">My projects</span>
+          </button>
+        </TreeNode>
       </SidebarSection>
 
-      {/* ── Workspaces ── */}
       <SidebarSection
         icon={Briefcase}
         label="Workspaces"
@@ -301,126 +316,107 @@ export function AppSidebar({
         onOpenChange={setWorkspacesOpen}
         onExpandSidebar={onToggle}
       >
-        <TreeList className="ml-5 mr-2">
-          <TreeNode>
-            <button
-              type="button"
-              onClick={() => {
-                const targetWsId = activeWorkspaceId ?? (workspaces.length > 0 ? workspaces[0]?.id : undefined)
-                const targetUrl = targetWsId
+        <TreeNode>
+          <button
+            type="button"
+            aria-current={isInvitesTabActive ? "page" : undefined}
+            onClick={() =>
+              handleNavigate(
+                targetWsId
                   ? `/workspace?workspaceId=${targetWsId}&tab=Invitations`
                   : `/workspace?tab=Invitations`
-                handleNavigate(targetUrl)
-              }}
-              className={[
-                SUB_ROW,
-                isInvitesTabActive ? "bg-[#27272A] font-medium text-[#E2E8F0]" : "",
-              ].join(" ")}
-            >
-              <span className="truncate">Invites</span>
-              {isInvitesTabActive && (
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DDE1E5]" />
-              )}
-            </button>
-          </TreeNode>
+              )
+            }
+            className={[
+              SUB_ROW_BASE,
+              isInvitesTabActive ? SUB_ROW_ACTIVE : SUB_ROW_IDLE,
+            ].join(" ")}
+          >
+            <span className="truncate">Invites</span>
+          </button>
+        </TreeNode>
 
-          <TreeNode>
-            <button
-              type="button"
-              onClick={() => {
-                const targetWsId = activeWorkspaceId ?? (workspaces.length > 0 ? workspaces[0]?.id : undefined)
-                const targetUrl = targetWsId
+        <TreeNode>
+          <button
+            type="button"
+            aria-current={isAnalyticsTabActive ? "page" : undefined}
+            onClick={() =>
+              handleNavigate(
+                targetWsId
                   ? `/workspace?workspaceId=${targetWsId}&tab=Analytics`
                   : `/workspace?tab=Analytics`
-                handleNavigate(targetUrl)
-              }}
-              className={[
-                SUB_ROW,
-                isAnalyticsTabActive ? "bg-[#27272A] font-medium text-[#E2E8F0]" : "",
-              ].join(" ")}
-            >
-              <span className="truncate">Analytics</span>
-              {isAnalyticsTabActive && (
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DDE1E5]" />
-              )}
-            </button>
-          </TreeNode>
+              )
+            }
+            className={[
+              SUB_ROW_BASE,
+              isAnalyticsTabActive ? SUB_ROW_ACTIVE : SUB_ROW_IDLE,
+            ].join(" ")}
+          >
+            <span className="truncate">Analytics</span>
+          </button>
+        </TreeNode>
 
-          <TreeNode last>
-            {/* Nested collapsible with its own state */}
-            <Collapsible open={myWorkspacesOpen} onOpenChange={setMyWorkspacesOpen}>
-              <CollapsibleTrigger className={SUB_ROW}>
-                <span>My workspaces</span>
-                <ChevronDown
-                  className={[
-                    "h-4 w-4 shrink-0 transition-transform duration-200",
-                    myWorkspacesOpen ? "rotate-180" : "",
-                  ].join(" ")}
-                />
-              </CollapsibleTrigger>
+        <TreeNode last>
+          <Collapsible open={myWorkspacesOpen} onOpenChange={setMyWorkspacesOpen}>
+            <CollapsibleTrigger className={[SUB_ROW_BASE, SUB_ROW_IDLE].join(" ")}>
+              <span className="truncate">My workspaces</span>
+              <ChevronDown
+                aria-hidden="true"
+                className={[
+                  "h-3.5 w-3.5 shrink-0 text-[#929292] transition-transform duration-150",
+                  myWorkspacesOpen ? "rotate-180" : "",
+                ].join(" ")}
+              />
+            </CollapsibleTrigger>
 
-              <CollapsibleContent>
-                {/* Second level: its guide line starts under the "My workspaces" text */}
-                <TreeList className="ml-3">
-                  {workspaces.length === 0 ? (
-                    <TreeNode last>
-                      <div className="flex h-9 items-center px-2.5 text-xs text-[#94A3B8]">
-                        No workspaces yet
-                      </div>
-                    </TreeNode>
-                  ) : (
-                    workspaces.map((workspace, index) => {
-                      const name = workspace.name || "Workspace"
-                      const isCurrentWs = Boolean(
-                        isWorkspaceContext &&
-                        effectiveWorkspaceId !== undefined &&
-                        effectiveWorkspaceId !== null &&
-                        String(workspace.id) === String(effectiveWorkspaceId)
-                      )
+            <CollapsibleContent>
+              <TreeList className="ml-3">
+                {workspaces.length === 0 ? (
+                  <TreeNode last>
+                    <div className="flex h-9 items-center px-2.5 text-xs text-[#929292]">
+                      No workspaces yet
+                    </div>
+                  </TreeNode>
+                ) : (
+                  workspaces.map((workspace, index) => {
+                    const name = workspace.name || "Workspace"
+                    const isCurrentWs = Boolean(
+                      isWorkspaceContext &&
+                      effectiveWorkspaceId !== undefined &&
+                      effectiveWorkspaceId !== null &&
+                      String(workspace.id) === String(effectiveWorkspaceId)
+                    )
 
-                      return (
-                        <TreeNode
-                          key={workspace.id ?? `${name}-${index}`}
-                          last={index === workspaces.length - 1}
+                    return (
+                      <TreeNode
+                        key={workspace.id ?? `${name}-${index}`}
+                        last={index === workspaces.length - 1}
+                      >
+                        <button
+                          type="button"
+                          aria-current={isCurrentWs ? "true" : undefined}
+                          onClick={() => handleWorkspaceItemClick(workspace)}
+                          className={[
+                            SUB_ROW_BASE,
+                            isCurrentWs ? SUB_ROW_ACTIVE : SUB_ROW_IDLE,
+                          ].join(" ")}
                         >
-                          <button
-                            type="button"
-                            onClick={() => handleWorkspaceItemClick(workspace)}
-                            className={[
-                              SUB_ROW,
-                              isCurrentWs ? "bg-[#27272A] font-medium text-[#E2E8F0]" : "",
-                            ].join(" ")}
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              <span
-                                className={[
-                                  "flex h-5 w-5 shrink-0 items-center justify-center rounded text-[10px] font-semibold uppercase",
-                                  isCurrentWs
-                                    ? "bg-[#DDE1E5] text-black"
-                                    : "bg-[#27272A] text-[#E2E8F0]",
-                                ].join(" ")}
-                              >
-                                {name.charAt(0)}
-                              </span>
-                              <span className="truncate">{name}</span>
-                            </span>
-                            {workspace.role && (
-                              <span className="shrink-0 rounded-full border border-[#27272A] bg-[#27272A] px-1.5 py-0.5 text-[9px] uppercase tracking-[0.08em] text-[#94A3B8]">
-                                {workspace.role}
-                              </span>
-                            )}
-                          </button>
-                        </TreeNode>
-                      )
-                    })
-                  )}
-                </TreeList>
-              </CollapsibleContent>
-            </Collapsible>
-          </TreeNode>
-        </TreeList>
+                          <span className="truncate">{name}</span>
+                        </button>
+                      </TreeNode>
+                    )
+                  })
+                )}
+              </TreeList>
+            </CollapsibleContent>
+          </Collapsible>
+        </TreeNode>
       </SidebarSection>
+    </nav>
+  )
 
+  const utilityNav = (
+    <div className="shrink-0 space-y-1.5 border-t border-[#262626] p-3">
       <SidebarLink
         icon={Archive}
         label="Archive"
@@ -428,9 +424,6 @@ export function AppSidebar({
         active={isArchiveActive}
         onClick={() => handleNavigate("/archive")}
       />
-
-      <div className="my-2 border-t border-[#27272A]" />
-
       <SidebarLink
         icon={Settings}
         label="Settings"
@@ -438,65 +431,71 @@ export function AppSidebar({
         active={isSettingsActive}
         onClick={() => handleNavigate("/profile")}
       />
-    </nav>
+    </div>
   )
 
-  /* ── Mobile drawer ── */
   if (mobile) {
     return (
       <aside
+        aria-label="Sidebar navigation"
         className={[
-          "fixed inset-y-0 left-0 z-50 flex h-dvh w-[82vw] max-w-[320px] flex-col border-r border-[#27272A] bg-[#0E0E11] text-[#E2E8F0] shadow-2xl shadow-black/40 transition-transform duration-200 ease-out",
+          "fixed inset-y-0 left-0 z-50 flex h-dvh w-[82vw] max-w-[280px] flex-col border-r border-[#262626] bg-[#111111] text-[#EDEDED] transition-transform duration-200 ease-out",
           isOpen ? "translate-x-0" : "-translate-x-full",
         ].join(" ")}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#27272A] px-3">
-          <span className="pl-1 text-[15px] font-semibold tracking-tight text-[#E2E8F0]">IssueForge</span>
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#262626] px-4">
+          <span className="text-[14.5px] font-medium tracking-[-0.01em] text-[#EDEDED]">
+            IssueForge
+          </span>
 
           <button
             type="button"
             aria-label="Close sidebar"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-sm border border-[#27272A] bg-[#18181B] text-[#94A3B8] transition-colors hover:bg-[#27272A] hover:text-[#E2E8F0]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
           >
-            <X size={16} />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">{content}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto">{primaryNav}</div>
+        {utilityNav}
       </aside>
     )
   }
 
-  /* ── Desktop sidebar ── */
   return (
     <aside
+      aria-label="Sidebar navigation"
       className={[
-        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#27272A] bg-[#0E0E11] text-[#E2E8F0] transition-[width] duration-200 md:flex",
-        collapsed ? "w-20" : "w-[280px]",
+        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#262626] bg-[#111111] text-[#EDEDED] transition-[width] duration-200 md:flex",
+        collapsed ? "w-[60px]" : "w-[248px]",
       ].join(" ")}
     >
       <div
         className={[
-          "flex h-16 shrink-0 items-center border-b border-[#27272A] px-3",
-          collapsed ? "justify-center" : "justify-between",
+          "flex h-14 shrink-0 items-center border-b border-[#262626]",
+          collapsed ? "justify-center px-2" : "justify-between px-4",
         ].join(" ")}
       >
         {!collapsed && (
-          <span className="pl-1 text-[15px] font-semibold tracking-tight text-[#E2E8F0]">IssueForge</span>
+          <span className="pl-1.5 text-[14.5px] font-medium tracking-[-0.01em] text-[#EDEDED]">
+            IssueForge
+          </span>
         )}
 
         <button
           type="button"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           onClick={onToggle}
-          className="flex h-8 w-8 items-center justify-center rounded-sm border border-[#27272A] bg-[#18181B] text-[#94A3B8] transition-colors hover:bg-[#27272A] hover:text-[#E2E8F0]"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
         >
-          <ChevronLeft className={collapsed ? "rotate-180" : ""} size={16} />
+          <PanelLeft className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">{content}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto">{primaryNav}</div>
+      {utilityNav}
     </aside>
   )
 }

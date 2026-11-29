@@ -53,7 +53,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen w-full bg-[#000000] text-[#E2E8F0]">
+    <div className="flex min-h-screen w-full bg-[#101010] text-[#EDEDED]">
       {!isMobile && (
         <Suspense fallback={null}>
           <AppSidebar
@@ -91,7 +91,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </>
       )}
 
-      <div className="flex min-h-screen flex-1 flex-col bg-[#000000]">
+      <div className="flex min-h-screen flex-1 flex-col bg-[#101010]">
         <Navbar
           workspaceName={activeWorkspace?.name}
           workspaces={workspaces}
@@ -101,7 +101,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           isMobile={isMobile}
           onMobileSidebarToggle={() => setMobileSidebarOpen((prev) => !prev)}
         />
-        <main className="flex-1 bg-[#000000] p-6 text-[#E2E8F0]">{children}</main>
+        <main className="flex flex-1 flex-col bg-[#101010] p-6 text-[#EDEDED]">{children}</main>
       </div>
 
       <CreateWorkspaceDialog

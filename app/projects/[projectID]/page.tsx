@@ -40,7 +40,9 @@ import { useProfile } from "@/hooks/use-profile"
 import { useLabels } from "@/hooks/use-labels"
 import { useProjectActivities } from "@/hooks/use-project-activities"
 import { listIssueLabels } from "@/services/labels.service"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { AlertCircle } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 
 type PageProps = {
@@ -424,124 +426,168 @@ export default function ProjectPage({ params: paramsPromise }: PageProps) {
     }
   }
 
-  function renderCreateIssueCard() {
+  useEffect(() => {
+    if (!showCreateIssue) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && !isCreating) {
+        setShowCreateIssue(false)
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [showCreateIssue, isCreating])
+
+  function renderCreateIssueModal() {
     if (!showCreateIssue) return null
 
     return (
-      <CreateIssueCard
-        members={cardMembers}
-        labels={projectLabels}
-        isSubmitting={isCreating}
-        onSubmit={handleCreateIssue}
-        onCancel={() => setShowCreateIssue(false)}
-      />
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 px-4 py-6"
+        onClick={(event) => {
+          if (event.target === event.currentTarget && !isCreating) {
+            setShowCreateIssue(false)
+          }
+        }}
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Create issue"
+          className="w-full max-w-xl"
+        >
+          <CreateIssueCard
+            members={cardMembers}
+            labels={projectLabels}
+            isSubmitting={isCreating}
+            onSubmit={handleCreateIssue}
+            onCancel={() => {
+              if (!isCreating) setShowCreateIssue(false)
+            }}
+          />
+        </div>
+      </div>
     )
   }
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-4 border-[#27272A] border-t-[#DDE1E5]"></div>
-          <p className="text-[#94A3B8]">Loading project...</p>
+      <div aria-busy="true" className="mx-auto w-full max-w-6xl space-y-6">
+        <p className="sr-only">Loading project...</p>
+        <div className="flex items-center gap-3.5">
+          <div className="h-11 w-11 animate-pulse rounded-xl border border-[#262626] bg-[#151515]" />
+          <div className="space-y-2">
+            <div className="h-5 w-48 animate-pulse rounded bg-[#202020]" />
+            <div className="h-3.5 w-72 animate-pulse rounded bg-[#202020]" />
+          </div>
         </div>
+        <div className="h-11 animate-pulse rounded-lg border border-[#262626] bg-[#151515]" />
+        <div className="h-72 animate-pulse rounded-xl border border-[#262626] bg-[#151515]" />
       </div>
     )
   }
 
   if (error || !project) {
     return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="text-center">
-          <p className="mb-2 text-lg font-semibold text-[#E2E8F0]">
+      <div className="mx-auto w-full max-w-6xl">
+        <div
+          role="alert"
+          className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515] px-6 py-12 text-center"
+        >
+          <AlertCircle className="mx-auto h-5 w-5 text-red-400" aria-hidden="true" />
+          <h1 className="mt-3 text-[18px] font-medium text-[#EDEDED]">
             Failed to load project
+          </h1>
+          <p className="mt-1 text-[13px] text-[#929292]">
+            {error || "Project could not be found or you do not have access."}
           </p>
-          <p className="text-[#94A3B8]">{error || "Project not found"}</p>
+          <Link
+            href="/workspace"
+            className="mt-5 inline-flex h-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+          >
+            Back to workspace
+          </Link>
         </div>
       </div>
     )
   }
 
   return (
-  <div className="min-h-screen bg-[#000000] p-4 sm:p-6 lg:p-8">
-    <div className="mx-auto max-w-7xl space-y-10">
+    <div className="mx-auto w-full max-w-6xl space-y-6">
       {/* Project Header */}
-      <div className="space-y-5 pb-2">
-        <h1 className="text-3xl font-bold tracking-[-0.02em] text-[#E2E8F0]">
-          {project.name}
-        </h1>
+      <div className="flex items-start gap-3.5">
+        <div
+          aria-hidden="true"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#151515] text-lg font-medium text-[#EDEDED]"
+        >
+          {project.name.charAt(0).toUpperCase()}
+        </div>
 
-        {project.description && (
-          <p className="max-w-3xl text-sm leading-relaxed text-[#94A3B8]">
-            <span className="font-bold text-[#E2E8F0]">Description:</span>{" "}
-            {project.description}
-          </p>
-        )}
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-[22px] font-medium tracking-[-0.02em] text-[#EDEDED]">
+            {project.name}
+          </h1>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm text-[#94A3B8]">
-          {project.lead_name && (
-            <div className="flex items-center gap-2">
-              <span className="font-medium text-[#E2E8F0]">Lead:</span>
-              <span>{project.lead_name}</span>
-            </div>
+          {project.description && (
+            <p className="mt-1 max-w-3xl text-[14px] leading-relaxed text-[#929292]">
+              {project.description}
+            </p>
           )}
 
-          {project.created_at && (
-            <div className="flex items-center gap-2">
-              <span className="font-medium text-[#E2E8F0]">Created:</span>
-              <span>
-                {new Date(project.created_at).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
-              </span>
+          {(project.lead_name || project.created_at) && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-[#929292]">
+              {project.lead_name && (
+                <span>
+                  Lead: <span className="text-[#EDEDED]">{project.lead_name}</span>
+                </span>
+              )}
+
+              {project.created_at && (
+                <span>
+                  Created{" "}
+                  <span className="text-[#EDEDED]">
+                    {new Date(project.created_at).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </span>
+                </span>
+              )}
             </div>
           )}
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-[#27272A] pt-6">
-        <ProjectTabs
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          canViewAnalytics={canViewAnalytics}
-        />
-      </div>
+      <ProjectTabs
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        canViewAnalytics={canViewAnalytics}
+      />
 
       {/* Tab Content */}
-      <div>
+      <section>
         {activeTab === "Overview" && (
-          <div className="space-y-4">
-            {renderCreateIssueCard()}
-            <ProjectOverview
-              project={project}
-              issues={issues}
-              members={members}
-              onCreateIssue={() => setShowCreateIssue(true)}
-              onIssueSelect={(issueId) => router.push(`/projects/${projectID}/issues/${issueId}`)}
-              onViewIssues={() => setActiveTab("Issues")}
-              onViewMembers={() => setActiveTab("Members")}
-            />
-          </div>
+          <ProjectOverview
+            project={project}
+            issues={issues}
+            members={members}
+            onCreateIssue={() => setShowCreateIssue(true)}
+            onIssueSelect={(issueId) => router.push(`/projects/${projectID}/issues/${issueId}`)}
+            onViewIssues={() => setActiveTab("Issues")}
+            onViewMembers={() => setActiveTab("Members")}
+          />
         )}
 
         {activeTab === "Issues" && (
-          <div className="space-y-4">
-            {renderCreateIssueCard()}
-            <ProjectIssues
-              projectName={project.name}
-              issues={issues}
-              onCreateIssue={() => setShowCreateIssue(true)}
-              onSearchChange={() => console.log("Search")}
-              onFilterChange={() => console.log("Filter")}
-              onSortChange={() => console.log("Sort")}
-              onClick={(issueId: any) =>
-                router.push(`/projects/${projectID}/issues/${issueId}`)
-              }
-            />
-          </div>
+          <ProjectIssues
+            projectName={project.name}
+            issues={issues}
+            onCreateIssue={() => setShowCreateIssue(true)}
+            onClick={(issueId) =>
+              router.push(`/projects/${projectID}/issues/${issueId}`)
+            }
+          />
         )}
 
         {activeTab === "Members" && (
@@ -587,8 +633,9 @@ export default function ProjectPage({ params: paramsPromise }: PageProps) {
             onDeleteLabel={deleteProjectLabel}
           />
         )}
-      </div>
+      </section>
+
+      {renderCreateIssueModal()}
     </div>
-  </div>
-)
+  )
 }

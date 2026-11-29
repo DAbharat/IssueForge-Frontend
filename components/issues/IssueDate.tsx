@@ -12,48 +12,32 @@ export default function IssueDate({
   updatedAt,
 }: IssueDateProps) {
   return (
-    <div className="w-full rounded-xl border border-[#27272A] bg-[#101012] p-4">
-      {/* Header */}
-      <h3 className="mb-4 text-sm font-semibold text-[#E2E8F0]">
-        Dates
-      </h3>
+    <section className="w-full overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+      <div className="border-b border-[#262626] px-5 py-3.5">
+        <h2 className="text-[13.5px] font-medium text-[#EDEDED]">Dates</h2>
+      </div>
 
-      {/* Dates */}
-      <div className="space-y-4">
-        {/* Created */}
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#27272A] bg-[#18181B] text-[#94A3B8]">
-            <CalendarDays className="h-4 w-4" />
+      <div className="divide-y divide-[#262626]">
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+          <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#929292]">
+            <CalendarDays className="h-3.5 w-3.5 text-[#666666]" aria-hidden="true" />
+            <span>Created</span>
           </div>
-
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[#71717A]">
-              Created
-            </p>
-
-            <p className="mt-0.5 text-xs font-medium text-[#E2E8F0]">
-              {createdAt}
-            </p>
-          </div>
+          <span className="font-mono text-[12px] tabular-nums text-[#EDEDED]">
+            {createdAt}
+          </span>
         </div>
 
-        {/* Updated */}
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#27272A] bg-[#18181B] text-[#94A3B8]">
-            <Clock3 className="h-4 w-4" />
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+          <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#929292]">
+            <Clock3 className="h-3.5 w-3.5 text-[#666666]" aria-hidden="true" />
+            <span>Updated</span>
           </div>
-
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[#71717A]">
-              Updated
-            </p>
-
-            <p className="mt-0.5 text-xs font-medium text-[#E2E8F0]">
-              {updatedAt}
-            </p>
-          </div>
+          <span className="font-mono text-[12px] tabular-nums text-[#EDEDED]">
+            {updatedAt}
+          </span>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

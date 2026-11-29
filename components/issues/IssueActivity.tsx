@@ -1,7 +1,5 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-
 export type IssueActivityItem = {
   id?: string | number
   message: string
@@ -17,59 +15,42 @@ export default function IssueActivity({
   activities,
 }: IssueActivityProps) {
   return (
-    <Card className="w-full border-[#27272A] bg-[#101012]">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-sm font-semibold text-[#E2E8F0]">
-          Activity
-        </CardTitle>
-      </CardHeader>
+    <section className="w-full overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+      <div className="flex items-center justify-between border-b border-[#262626] px-5 py-3.5">
+        <h2 className="text-[13.5px] font-medium text-[#EDEDED]">
+          Recent activity
+        </h2>
+        <span className="font-mono text-[12px] tabular-nums text-[#929292]">
+          {activities.length}
+        </span>
+      </div>
 
-      <CardContent>
-        {activities.length === 0 ? (
-          <p className="py-2 text-xs text-[#71717A]">
-            No activity yet.
-          </p>
-        ) : (
-          <div className="relative space-y-5">
-            {activities.map((activity, index) => {
-              const isLast = index === activities.length - 1
-
-              return (
-                <div
-                  key={activity.id ?? `${activity.message}-${index}`}
-                  className="relative flex gap-3"
-                >
-                  {/* Timeline */}
-                  <div className="flex w-3 shrink-0 justify-center">
-                    {!isLast && (
-                      <div className="absolute left-[5px] top-3 h-full w-px bg-[#27272A]" />
-                    )}
-
-                    <div className="relative z-10 mt-1 h-2.5 w-2.5 rounded-full border-2 border-[#101012] bg-[#71717A]" />
-                  </div>
-
-                  {/* Activity content */}
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs leading-relaxed text-[#D4D4D8]">
-                      {activity.actor && (
-                        <span className="font-medium text-[#E2E8F0]">
-                          {activity.actor}{" "}
-                        </span>
-                      )}
-
-                      {activity.message}
-                    </p>
-
-                    <p className="mt-1 text-[10px] text-[#71717A]">
-                      {activity.timestamp}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {activities.length === 0 ? (
+        <p className="px-5 py-6 text-[13px] text-[#929292]">
+          No activity recorded yet.
+        </p>
+      ) : (
+        <div className="divide-y divide-[#262626]">
+          {activities.slice(0, 6).map((activity, index) => (
+            <div
+              key={activity.id ?? `${activity.message}-${index}`}
+              className="px-5 py-3.5"
+            >
+              <p className="text-[12.5px] leading-relaxed text-[#929292]">
+                {activity.actor && (
+                  <span className="font-medium text-[#EDEDED]">
+                    {activity.actor}{" "}
+                  </span>
+                )}
+                <span>{activity.message}</span>
+              </p>
+              <p className="mt-1 font-mono text-[11px] tabular-nums text-[#929292]">
+                {activity.timestamp}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

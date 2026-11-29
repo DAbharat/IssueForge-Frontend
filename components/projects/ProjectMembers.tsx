@@ -1,10 +1,8 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
-import { Search, UserPlus, X } from "lucide-react"
+import React, { useEffect, useMemo, useState } from "react"
+import { Loader2, Search, UserPlus, X } from "lucide-react"
 import { useDebounce } from "@/hooks/use-debounce"
-
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ProjectMemberItem = {
   id?: string | number
@@ -35,8 +33,6 @@ type ProjectMembersProps = {
   isAddingMember?: boolean
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
-
 export default function ProjectMembers({
   members,
   workspaceMembers = [],
@@ -45,10 +41,10 @@ export default function ProjectMembers({
   isAddingMember = false,
 }: ProjectMembersProps) {
   const [searchQuery, setSearchQuery] = useState("")
-  const debouncedSearch = useDebounce(searchQuery, 300)
+  const debouncedSearch = useDebounce(searchQuery, 250)
   const [showPicker, setShowPicker] = useState(false)
   const [pickerSearch, setPickerSearch] = useState("")
-  const debouncedPickerSearch = useDebounce(pickerSearch, 300)
+  const debouncedPickerSearch = useDebounce(pickerSearch, 250)
 
   const filteredMembers = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase()
@@ -61,8 +57,10 @@ export default function ProjectMembers({
     )
   }, [members, debouncedSearch])
 
-  // Workspace members not already in the project
-  const existingIds = useMemo(() => new Set(members.map((m) => String(m.id ?? ""))), [members])
+  const existingIds = useMemo(
+    () => new Set(members.map((m) => String(m.id ?? ""))),
+    [members]
+  )
   const addableMembers = useMemo(
     () => workspaceMembers.filter((wm) => !existingIds.has(String(wm.id))),
     [workspaceMembers, existingIds]
@@ -77,6 +75,20 @@ export default function ProjectMembers({
     )
   }, [addableMembers, debouncedPickerSearch])
 
+  useEffect(() => {
+    if (!showPicker) return
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && !isAddingMember) {
+        setShowPicker(false)
+        setPickerSearch("")
+      }
+    }
+
+    window.addEventListener("keydown", handleEscape)
+    return () => window.removeEventListener("keydown", handleEscape)
+  }, [showPicker, isAddingMember])
+
   function handlePickMember(userId: string | number) {
     onAddMember?.(userId)
   }
@@ -88,134 +100,214 @@ export default function ProjectMembers({
   }
 
   return (
-    <div className="space-y-4">
-      {/* ── Top Bar Controls ── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="button"
-          onClick={() => isLead && setShowPicker(true)}
-          disabled={!isLead}
-          title={isLead ? "Add a workspace member to this project" : "Only the project lead can add members"}
-          className={[
-            "inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-medium transition-colors",
-            isLead
-              ? "border-[#27272A] bg-[#18181B] text-[#E2E8F0] hover:border-[#3F3F46] hover:bg-[#27272A]"
-              : "cursor-not-allowed border-[#27272A] bg-[#101012] text-[#52525B] opacity-50",
-          ].join(" ")}
-        >
-          <UserPlus className="h-4 w-4" />
-          Add New Member
-        </button>
-
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search members…"
-            className="w-full rounded-lg border border-[#27272A] bg-[#18181B] py-2 pl-9 pr-4 text-xs text-[#E2E8F0] placeholder:text-[#52525B] outline-none transition-colors focus:border-[#3F3F46]"
-          />
-        </div>
-      </div>
-
-      {/* ── Member Directory Grid ── */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredMembers.map((member) => (
-          <div
-            key={member.id ?? member.username}
-            className="relative flex items-center justify-between rounded-xl border border-[#27272A] bg-[#101012] p-4 transition-all hover:border-[#3F3F46] hover:bg-[#18181B]"
-          >
-            {/* Avatar & User Details */}
-            <div className="flex items-center gap-3 min-w-0 pr-2">
-              {member.avatar ? (
-                <img
-                  src={member.avatar}
-                  alt={member.fullname}
-                  className="h-10 w-10 shrink-0 rounded-full object-cover border border-[#27272A]"
-                />
-              ) : (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#27272A] bg-[#18181B] text-xs font-semibold text-[#E2E8F0]">
-                  {member.initials}
-                </div>
-              )}
-
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-[#E2E8F0]">
-                  {member.fullname}
-                </p>
-                <p className="truncate text-[11px] text-[#71717A]">
-                  @{member.username}
-                </p>
-              </div>
-            </div>
-
-            {/* Role Badge */}
-            <div className="shrink-0 text-right">
-              <span className="text-[11px] font-medium text-[#71717A]">
-                <span className={member.role === "Lead" ? "text-[#DDE1E5]" : "text-[#94A3B8]"}>
-                  {member.role}
-                </span>
+    <div className="space-y-6">
+      <section className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+        {/* Header & controls */}
+        <div className="flex flex-col gap-4 border-b border-[#262626] px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-[15px] font-medium text-[#EDEDED]">Members</h2>
+              <span className="inline-flex h-5 items-center rounded-md border border-[#262626] bg-[#202020] px-2 text-[11px] font-medium tabular-nums text-[#EDEDED]">
+                {members.length}
               </span>
             </div>
+            <p className="mt-1 text-[13px] text-[#929292]">
+              {isLead
+                ? "Manage who has access to this project and its issues."
+                : "People with access to this project. Only the project lead can add members."}
+            </p>
           </div>
-        ))}
 
-        {filteredMembers.length === 0 && (
-          <div className="col-span-full rounded-xl border border-dashed border-[#27272A] p-8 text-center text-xs text-[#52525B]">
-            No members found matching your search.
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="relative w-full sm:w-64">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666666]"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                aria-label="Search project members"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search members..."
+                className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-9 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  aria-label="Clear member search"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => isLead && setShowPicker(true)}
+              disabled={!isLead}
+              className={[
+                "inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9",
+                isLead
+                  ? "border border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED] hover:border-[#299DE6] hover:bg-[#299DE6]/25"
+                  : "cursor-not-allowed border border-[#262626] bg-[#202020] text-[#929292] opacity-50",
+              ].join(" ")}
+            >
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              <span>Add member</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Directory column header */}
+        {filteredMembers.length > 0 && (
+          <div className="hidden grid-cols-[minmax(0,1fr)_140px] border-b border-[#262626] text-[12px] font-medium text-[#929292] sm:grid">
+            <div className="px-6 py-2.5">Member</div>
+            <div className="border-l border-[#262626] px-4 py-2.5 text-center">Role</div>
           </div>
         )}
-      </div>
 
-      {/* ── Workspace Member Picker Overlay ── */}
+        {/* Directory list */}
+        {filteredMembers.length === 0 ? (
+          <div className="px-6 py-12 text-center">
+            <p className="text-[14px] font-medium text-[#EDEDED]">
+              {members.length === 0
+                ? "No members assigned to this project yet."
+                : "No members match your search."}
+            </p>
+            <p className="mt-1 text-[13px] text-[#929292]">
+              {members.length === 0
+                ? "Add workspace members to collaborate on issues."
+                : "Try searching by full name, username, or role."}
+            </p>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="mt-4 inline-flex h-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-3.5 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+              >
+                Clear search
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="divide-y divide-[#262626]">
+            {filteredMembers.map((member) => {
+              const isProjectLead = member.role === "Lead"
+              return (
+                <div
+                  key={member.id ?? member.username}
+                  className="grid grid-cols-1 items-center transition-colors hover:bg-[#202020] sm:grid-cols-[minmax(0,1fr)_140px]"
+                >
+                  <div className="flex min-w-0 items-center gap-3 px-6 py-4">
+                    {member.avatar ? (
+                      <img
+                        src={member.avatar}
+                        alt={member.fullname}
+                        width={36}
+                        height={36}
+                        className="h-9 w-9 shrink-0 rounded-full border border-[#262626] object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-[12px] font-medium text-[#EDEDED]"
+                      >
+                        {member.initials}
+                      </div>
+                    )}
+
+                    <div className="min-w-0">
+                      <p className="truncate text-[13.5px] font-medium text-[#EDEDED]">
+                        {member.fullname}
+                      </p>
+                      <p className="truncate text-[12px] text-[#929292]">
+                        {member.username ? `@${member.username}` : "Workspace member"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center px-6 pb-4 sm:justify-center sm:border-l sm:border-[#262626] sm:px-4 sm:py-4">
+                    <span
+                      className={[
+                        "shrink-0 rounded-md border px-2.5 py-0.5 text-[11.5px] font-medium",
+                        isProjectLead
+                          ? "border-[#299DE6]/40 bg-[#299DE6]/10 text-[#299DE6]"
+                          : "border-[#262626] bg-[#101010] text-[#929292]",
+                      ].join(" ")}
+                    >
+                      {member.role}
+                    </span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Workspace Member Picker Overlay */}
       {showPicker && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) closePicker()
           }}
         >
-          <div className="w-full max-w-md rounded-xl border border-[#27272A] bg-[#101012] shadow-xl">
-            {/* Picker Header */}
-            <div className="flex items-center justify-between border-b border-[#27272A] px-5 py-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-project-member-title"
+            className="w-full max-w-md overflow-hidden rounded-xl border border-[#262626] bg-[#151515]"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#262626] px-6 py-5">
               <div>
-                <p className="text-sm font-semibold text-[#E2E8F0]">Add member</p>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
-                  Select a workspace member to add to this project.
+                <h3
+                  id="add-project-member-title"
+                  className="text-[15px] font-medium text-[#EDEDED]"
+                >
+                  Add project member
+                </h3>
+                <p className="mt-1 text-[13px] text-[#929292]">
+                  Select a person to add to this project.
                 </p>
               </div>
               <button
                 type="button"
+                aria-label="Close modal"
                 onClick={closePicker}
                 disabled={isAddingMember}
-                className="flex h-7 w-7 items-center justify-center rounded-md text-[#71717A] transition-colors hover:bg-[#18181B] hover:text-[#E2E8F0] disabled:opacity-40"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-40"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Picker Search */}
-            <div className="border-b border-[#27272A] px-5 py-3">
+            <div className="border-b border-[#262626] px-6 py-3.5">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52525B]" />
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666666]"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
+                  aria-label="Search workspace members"
                   value={pickerSearch}
                   onChange={(e) => setPickerSearch(e.target.value)}
-                  placeholder="Search workspace members…"
+                  placeholder="Search people by name or username..."
                   autoFocus
-                  className="w-full rounded-md border border-[#27272A] bg-[#18181B] py-2 pl-8 pr-3 text-xs text-[#E2E8F0] placeholder:text-[#52525B] outline-none transition-colors focus:border-[#3F3F46]"
+                  className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25"
                 />
               </div>
             </div>
 
-            {/* Picker List */}
-            <div className="max-h-72 overflow-y-auto px-2 py-2">
+            <div className="max-h-72 divide-y divide-[#262626] overflow-y-auto">
               {filteredAddable.length === 0 ? (
-                <div className="py-8 text-center text-xs text-[#52525B]">
+                <div className="px-6 py-10 text-center text-[13px] text-[#929292]">
                   {addableMembers.length === 0
-                    ? "All workspace members are already in this project."
+                    ? "All available members are already in this project."
                     : "No members match your search."}
                 </div>
               ) : (
@@ -225,25 +317,44 @@ export default function ProjectMembers({
                     type="button"
                     onClick={() => handlePickMember(wm.id)}
                     disabled={isAddingMember}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#18181B] disabled:pointer-events-none disabled:opacity-50"
+                    className="flex w-full items-center gap-3 px-6 py-3.5 text-left transition-colors hover:bg-[#202020] focus-visible:bg-[#202020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#27272A] bg-[#18181B] text-xs font-semibold text-[#E2E8F0]">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-[11px] font-medium text-[#EDEDED]"
+                    >
                       {wm.initials}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-medium text-[#E2E8F0]">
+                      <p className="truncate text-[13px] font-medium text-[#EDEDED]">
                         {wm.fullname}
                       </p>
-                      <p className="truncate text-[11px] text-[#71717A]">
-                        @{wm.username}
-                      </p>
+                      {wm.username && (
+                        <p className="truncate text-[12px] text-[#929292]">
+                          @{wm.username}
+                        </p>
+                      )}
                     </div>
                     {isAddingMember && (
-                      <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#27272A] border-t-[#DDE1E5]" />
+                      <Loader2
+                        className="h-4 w-4 shrink-0 animate-spin text-[#299DE6]"
+                        aria-hidden="true"
+                      />
                     )}
                   </button>
                 ))
               )}
+            </div>
+
+            <div className="flex items-center justify-end border-t border-[#262626] px-6 py-4">
+              <button
+                type="button"
+                onClick={closePicker}
+                disabled={isAddingMember}
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-40"
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>

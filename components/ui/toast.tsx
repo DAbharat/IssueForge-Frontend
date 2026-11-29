@@ -89,7 +89,7 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
     <ToastPrimitive.Root
       data-slot="toast"
       className={cn(
-        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-xl border border-[#27272A] bg-[#18181B] text-[#E2E8F0] shadow-2xl will-change-transform outline-none select-none focus-visible:border-[#3F3F46] focus-visible:ring-1 focus-visible:ring-[#DDE1E5]",
+        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-xl border border-[#262626] bg-[#151515] text-[#EDEDED] shadow-[0_16px_48px_rgba(0,0,0,0.8)] will-change-transform outline-none select-none focus-visible:border-[#299DE6] focus-visible:ring-2 focus-visible:ring-[#299DE6]",
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
         "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
@@ -128,7 +128,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={cn("text-xs font-semibold text-[#E2E8F0]", className)}
+      className={cn("text-[13px] font-medium text-[#EDEDED]", className)}
       {...props}
     />
   )
@@ -141,7 +141,7 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("text-xs leading-relaxed text-[#94A3B8]", className)}
+      className={cn("text-xs leading-relaxed text-[#929292]", className)}
       {...props}
     />
   )
@@ -169,7 +169,7 @@ function ToastClose({
     <Button
       variant="ghost"
       size="icon-sm"
-      className="h-6 w-6 rounded-md p-0 text-[#94A3B8] hover:bg-[#27272A] hover:text-[#E2E8F0]"
+      className="h-6 w-6 cursor-pointer rounded-md p-0 text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]"
     />
   ),
   ...props
@@ -180,7 +180,7 @@ function ToastClose({
       aria-label="Close toast"
       render={render}
       className={cn(
-        "relative shrink-0 text-[#94A3B8] hover:text-[#E2E8F0]",
+        "relative shrink-0 cursor-pointer text-[#929292] hover:text-[#EDEDED]",
         className
       )}
       {...props}
@@ -194,15 +194,15 @@ function ToastIcon({ type }: { type: string | undefined }) {
   let icon: React.ReactNode = null
 
   if (type === "success") {
-    icon = <CircleCheckIcon className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+    icon = <CircleCheckIcon className="h-4 w-4 text-[#299DE6]" aria-hidden="true" />
   }
 
   if (type === "info") {
-    icon = <InfoIcon className="h-4 w-4 text-[#94A3B8]" aria-hidden="true" />
+    icon = <InfoIcon className="h-4 w-4 text-[#929292]" aria-hidden="true" />
   }
 
   if (type === "warning") {
-    icon = <TriangleAlertIcon className="h-4 w-4 text-amber-400" aria-hidden="true" />
+    icon = <TriangleAlertIcon className="h-4 w-4 text-[#EDEDED]" aria-hidden="true" />
   }
 
   if (type === "error") {
@@ -210,7 +210,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
   }
 
   if (type === "loading") {
-    icon = <Loader2Icon className="h-4 w-4 animate-spin text-[#DDE1E5]" aria-hidden="true" />
+    icon = <Loader2Icon className="h-4 w-4 animate-spin motion-reduce:animate-none text-[#299DE6]" aria-hidden="true" />
   }
 
   if (!icon) {

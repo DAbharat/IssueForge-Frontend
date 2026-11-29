@@ -2,11 +2,11 @@
 
 This document defines the visual language, UI patterns, interaction principles, and design rules for the IssueForge frontend.
 
-The current authentication screen is the primary visual reference for the application's design direction.
+The **Matte Charcoal & Sky-Blue Accent** aesthetic is the primary visual direction across the entire product, including navigation, workspaces, projects, settings, and issue views.
 
-The overall aesthetic is **dark, minimal, premium, technical, and productivity-focused**.
+The overall aesthetic is **deep matte charcoal, minimal, crisp, calm, and high-precision**.
 
-The design should feel like a serious tool for developers and teams rather than a generic SaaS dashboard.
+The design should feel like a quiet, exact instrument for developers and engineering teams rather than a generic SaaS dashboard.
 
 ---
 
@@ -14,420 +14,298 @@ The design should feel like a serious tool for developers and teams rather than 
 
 IssueForge should feel:
 
-* Dark
-* Minimal
-* Premium
-* Technical
-* Professional
-* Focused
-* Calm
-* Information-dense
-* Consistent
+* Deep matte charcoal (`#101010` / `#151515`) and calm
+* Minimal and architectural
+* Technical and uncluttered
+* Structured through `1px` `#262626` borders and dividers
+* Information-dense yet readable
+* Consistent across every surface
 
-The interface should prioritize **clarity and usability over decoration**.
+The interface should prioritize **clarity, contrast, and structural precision over decoration**.
 
-The application should use a restrained visual language where typography, spacing, borders, and contrast establish hierarchy.
+The application uses a restrained charcoal visual language where subtle matte surface steps (`#101010` -> `#111111` -> `#151515` -> `#202020`), crisp `1px` `#262626` borders, clean typography, and focused `#299DE6` accents establish hierarchy.
 
 ### Prefer
 
-* Pitch-black backgrounds
-* Neutral gray surfaces and controls
-* Gray primary actions
-* White text with opacity-based hierarchy
-* Very subtle borders
-* Minimal shadows
-* Small to moderate corner radii
-* Compact controls
-* Strong typography hierarchy
-* Subtle hover states
-* Restrained use of color
-* Clean layouts
+* Deep charcoal app canvas (`#101010`)
+* Sidebar surface (`#111111`)
+* Card and panel surface (`#151515`)
+* Hover and active control surface (`#202020`)
+* Crisp `1px` borders and internal dividers (`#262626`)
+* Restrained `font-medium` typography with tight negative tracking
+* Crisp primary text (`#EDEDED`) and balanced secondary text (`#929292`)
+* Muted non-text boundaries / icons (`#666666`)
+* Flat, zero-shadow containers
+* Moderate corner radii (`rounded-xl` cards, `rounded-lg` controls)
+* Restrained, intentional use of `#299DE6` accent
 
 ### Avoid
 
-* Gradients of any color in the real system (landing pages can have subtle gradients, but never in purple or indigo)
+* Gradients of any color in the real system (public landing pages may only use subtle neutral dark photographic vignettes, never purple or indigo)
 * Any purple or indigo colors
-* Glassmorphism
-* Excessive glowing effects
-* Excessive shadows
-* Bright colorful backgrounds
-* Large decorative cards
-* Excessively rounded UI
-* Too many accent colors
-* Excessive animations
-* Generic "SaaS dashboard" aesthetics
-* Unnecessary visual decoration
+* Glassmorphism / backdrop blur across cards or panels
+* Drop shadows on resting cards or inputs
+* Glowing borders, glowing dots, or neon accents
+* Bright colorful backgrounds or decorative left stripes
+* Excessively rounded pill shapes on buttons, inputs, or cards
+* Oversized display headings (`text-4xl`+) on operational or auth screens
+* Generic "SaaS dashboard" aesthetics or decorative illustrations
 
-The application should feel **intentional and understated**.
+The application should feel **intentional, quiet, and razor-sharp**.
 
 ---
 
 # 2. Core Color Palette
 
-IssueForge uses a dark, restrained color system designed for a professional issue and project management application.
+IssueForge uses a unified matte charcoal color system with `#299DE6` as the sole brand accent across the entire application.
 
-The following five colors form the **primary IssueForge design palette** and should be treated as the source of truth when implementing new UI.
+The following 9 tokens form the **primary IssueForge design palette** and are the source of truth across all UI:
 
-| Role               | Color     | Usage                                                        |
-| ------------------ | --------- | ------------------------------------------------------------ |
-| Primary Accent     | `#DDE1E5` | Active indicators, focus rings, selected badges/highlights   |
-| App Background     | `#000000` | Main application canvas                                      |
-| Surface Background | `#18181B` | Cards, sidebars, panels, kanban columns                      |
-| Primary Text       | `#E2E8F0` | Headings, important content, primary labels                  |
-| Secondary Text     | `#94A3B8` | Metadata, descriptions, timestamps, breadcrumbs              |
+| Role               | Color     | Usage                                                                        |
+| ------------------ | --------- | ---------------------------------------------------------------------------- |
+| App background     | `#101010` | Main application canvas (`<main>`, page backgrounds)                         |
+| Sidebar background | `#111111` | Left navigation rail and top shell surfaces                                  |
+| Card background    | `#151515` | Primary cards, panels, dialogs, settings sections, and form containers       |
+| Hover background   | `#202020` | Hovered rows, active nav pills, secondary buttons, and elevated control fills|
+| Border             | `#262626` | `1px` card frames, header/footer dividers, table row hairlines               |
+| Primary text       | `#EDEDED` | Page titles, card headings, form labels, and primary content (`15.60:1` on `#151515`) |
+| Secondary text     | `#929292` | Subtitles, descriptions, metadata, timestamps, helper copy (`5.87:1` on `#151515`) |
+| Muted text / edge  | `#666666` | Subtle icon strokes, non-text boundaries (`3.18:1` on `#151515`)             |
+| Accent             | `#299DE6` | Active indicators, toggles, focus rings, and primary actions (`#101010` text = `6.40:1`) |
 
-These colors should be reused consistently rather than replaced with arbitrary Tailwind colors.
+These colors should be reused consistently rather than replaced with arbitrary Tailwind slate/zinc shades.
 
 ---
 
 ## 2.1 Primary Accent
 
 ```text
-#DDE1E5
+#299DE6
 ```
 
-Light Platinum / Silver (`#DDE1E5`) is the primary IssueForge accent color.
+Sky Blue (`#299DE6`) is the primary IssueForge accent color.
 
 Use it sparingly for:
 
-* Active navigation highlights & badges
-* Selected indicators & focus rings
+* Active toggles, active tabs/markers, and key primary CTAs
+* Keyboard `:focus-visible` outlines and focus rings
 * Intentional interactive emphasis
 
-**Important Contrast Rule:** Whenever `#DDE1E5` is used as a background or hover highlight fill (e.g., `bg-[#DDE1E5]` or `hover:bg-[#DDE1E5]`), the text color **must be black** (`text-black` / `#000000`) so that white text is never hidden against the light accent background.
+**Important Contrast Rule:** On `#299DE6` solid fills (such as primary buttons), `#101010` dark text achieves `6.40:1` WCAG AA contrast, whereas `#FFFFFF` measures `2.97:1` and fails AA. Always pair `#299DE6` button fills with `#101010` text (or restrict `#299DE6` to accents/toggles/borders/focus rings where `#299DE6` on `#151515` is `6.14:1`).
 
 **Strict Prohibition of Purple and Indigo:** There is strictly **no use of purple or indigo color** anywhere in the application (including buttons, borders, highlights, or icons).
-
-The accent should be used intentionally and rarely — it is not the color of everyday buttons or controls. Everyday interactive controls (primary buttons, active navigation, active toggles) should use the neutral gray system described below, not arbitrary bright fills.
 
 ---
 
 ## 2.2 App Background
 
 ```text
-#000000
+#101010
 ```
 
-This is the primary application canvas: a pitch-black background.
+This is the primary application canvas: a deep matte charcoal background.
 
 Use it for:
 
 * Main application backgrounds
 * Page backgrounds
 * Empty surrounding space
-* Application shell
 
-The background should be true, near-pure black so that gray surfaces, text, and interactive elements establish hierarchy through contrast against it.
-
-Prefer:
-
-```text
-bg-black
-```
-
-or the explicit hex value `#000000` for the primary application canvas. This replaces the previous near-black `#0F1115` value — new and updated screens should use pitch black rather than a dark blue-gray tone.
+The background `#101010` ensures `#151515` cards and `1px` `#262626` borders separate cleanly without harsh contrast jumps or drop shadows.
 
 ---
 
 ## 2.3 Surface Background
 
 ```text
-#18181B
+#111111 (Sidebar & Header) / #151515 (Card) / #202020 (Hover & Secondary Control)
 ```
 
-This is the elevated surface color used to distinguish UI elements from the pitch-black application background.
+`#151515` is the signature matte card surface sitting on `#101010`, bordered by a crisp `1px` `#262626` hairline.
 
-Use it for:
+Use `#111111` for:
 
-* Cards
-* Sidebars
-* Panels
-* Kanban columns
-* Dropdown surfaces
-* Settings sections
-* Important grouped content
-* Elevated application areas
+* Left navigation sidebar and top header bar
 
-Surfaces should provide subtle, neutral-gray separation from the pure black application background.
+Use `#151515` for:
+
+* Structured settings, workspace, and project cards
+* Authentication cards
+* Kanban columns and dialogs
+
+Use `#202020` for:
+
+* Secondary and outline button fills
+* Active sidebar item pills
+* Nested interactive list rows on hover
 
 Avoid creating many different surface colors.
 
-The primary hierarchy should generally be:
+The primary visual hierarchy is always:
 
 ```text
-#000000
+#101010 (App Canvas)
      ↓
-#18181B
+#151515 (Card Surface) + 1px #262626 Border
      ↓
-subtle border
+1px #262626 Internal Header, Column, & Row Dividers
      ↓
-typography
+#EDEDED / #929292 Typography + #299DE6 Accent
 ```
 
-rather than relying on heavy shadows or multiple competing background colors.
+rather than relying on heavy shadows or translucent blurs.
 
 ---
 
 ## 2.4 Primary Text
 
 ```text
-#E2E8F0
+#EDEDED
 ```
 
-This is the primary text color.
+This is the primary text color (`#EDEDED`, `15.60:1` on `#151515`).
 
 Use it for:
 
 * Page titles
-* Section headings
-* Issue titles
-* Important labels
-* Primary navigation items
-* Important content
-* Primary button text when appropriate
-
-Primary text should provide strong contrast against the pitch-black background without using pure white everywhere.
-
-Prefer:
-
-```text
-text-[#E2E8F0]
-```
-
-for normal application text rather than introducing unrelated gray values.
+* Card headings
+* Form field `<label>` elements
+* Issue titles and row headings
+* Primary navigation active labels
 
 ---
 
 ## 2.5 Secondary Text
 
 ```text
-#94A3B8
+#929292
 ```
 
-This is the secondary/muted text color.
+This is the secondary text color (`#929292`, `5.87:1` on `#151515`, `5.24:1` on `#202020`, passing WCAG AA `4.5:1`).
 
 Use it for:
 
-* Metadata
-* Timestamps
-* Breadcrumbs
-* Descriptions
-* Supporting information
-* Secondary navigation
-* Helper text
-* Less important labels
+* Page and card subtitles
+* Metadata, timestamps, breadcrumbs
+* Form helper descriptions and input placeholders
+* Inactive navigation labels
+* Supporting row descriptions
 
-Secondary text should remain clearly readable but visually weaker than primary content.
-
-Prefer:
-
-```text
-text-[#94A3B8]
-```
-
-for normal secondary application text.
+Reserve `#666666` (`3.18:1` on `#151515`) strictly for subtle icons, muted non-text indicators, and resting control borders (`>= 3:1` non-text contrast).
 
 ---
 
 ## 2.6 Color Hierarchy
 
-The general color hierarchy should follow:
+The general color hierarchy follows:
 
 ```text
-                    #E2E8F0
+                    #EDEDED
                   Primary Text
                        ↑
                        |
-#DDE1E5 ←──── Rare Accent / Focus (paired with text-black on fills)
+#299DE6 ←──── Accent / Focus Ring / Active Toggles (#101010 text on fills)
                        |
                        ↓
-                  #94A3B8
+                    #929292
                  Secondary Text
 
-#18181B ←──── Elevated Surfaces / Gray Controls
-
-#000000 ←──── Application Canvas (Pitch Black)
+#202020 ←──── Hover Row / Active Nav / Secondary Control
+#151515 ←──── Card Surface (1px #262626 border)
+#111111 ←──── Sidebar & Header Surface
+#101010 ←──── Application Canvas
 ```
 
-The interface should primarily consist of:
-
-```text
-Pitch-Black App Background
-      +
-Gray Surface Background
-      +
-Primary Text
-      +
-Secondary Text
-      +
-Rare Accent
-```
 ---
 
 ## 2.7 Navbar and Sidebar Colors
 
-The top navbar and left sidebar use dedicated near-black/gray shades that sit between the pitch-black app background and elevated gray surfaces, giving the application shell a distinct sense of structure.
+The top navbar and left sidebar share the `#111111` matte rail background and use crisp `1px` `#262626` borders to separate shell regions cleanly.
 
 | Element                     | Color     | Usage / Visual Detail                                                          |
-| ---------------------------- | --------- | -------------------------------------------------------------------------------- |
-| Top Navbar                  | `#000000` | Pure black, matching the canvas; anchors search, notifications, and profile.    |
-| Left Sidebar                | `#000000` | Pure black, matching the canvas, separated primarily by a 1px border.           |
-| Active Nav Item (BG)         | `#27272A` | Active item background fill (e.g., current project or tab) — neutral gray.      |
-| Active Nav Item (Accent)     | `#DDE1E5` | Light Platinum accent, used for active indicator, badge, or text/icon highlight. |
-| Hover Nav Item (BG)          | `#18181B` | Subtle gray hover effect for inactive nav items.                                |
-| Dividers & Borders           | `#27272A` | 1px solid border separating sidebar/navbar from the canvas.                     |
+| --------------------------- | --------- | ------------------------------------------------------------------------------ |
+| Top Navbar                  | `#111111` | Separated from main canvas by a `1px` `#262626` bottom border.                 |
+| Left Sidebar                | `#111111` | Separated from main canvas by a `1px` `#262626` right border.                  |
+| Active Nav Item (BG)        | `#202020` | Subtle rounded (`rounded-lg`) dark charcoal fill for the active nav item.      |
+| Active Nav Item (Text/Icon) | `#EDEDED` | High-contrast crisp label and icon on the active item.                         |
+| Inactive Nav Icons          | `#666666` | Subtle icon strokes transitioning to `#EDEDED` on hover.                       |
+| Hover Nav Item (BG)         | `#202020` | Quiet hover fill for inactive nav items.                                       |
+| Dividers & Borders          | `#262626` | `1px` solid hairline border separating rails, sidebars, and nav groups.        |
 
 Usage notes:
 
-* The top navbar and sidebar should match the pitch-black `#000000` app background, with structure communicated through subtle `#27272A` borders rather than a distinct background shade.
-* Active nav items should primarily use `#27272A` as the background fill. The `#DDE1E5` accent should be reserved for rare emphasis (active icon/text indicator, count badge, or border highlight) — never use purple or indigo. If `#DDE1E5` is ever used as a fill or hover background, foreground text must be black (`text-black`).
-* Hover states (`#18181B`) should only apply to inactive items; the active item's state should not change on hover.
-* Use `#27272A` for the 1px border separating the navbar/sidebar from the main canvas, consistent with the broader restrained border system in Section 12.
-
-Do not introduce additional colors unless they have a clear semantic purpose.
+* Hover states (`#141417`) apply only to inactive items; the active item keeps its `#18181B` fill.
+* Do not add shadows or backdrop blur to the sidebar or navbar.
 
 ---
 
 # 3. Neutral and Opacity System
 
-The primary application palette should use the five colors above as the source of truth.
+IssueForge prefers explicit matte hex tokens (`#000000`, `#0C0C0E`, `#141417`, `#18181B`, `#1F1F23`, `#5E5E68`, `#FAFAFA`, `#A1A1AA`) over arbitrary white-alpha overlays so surfaces remain consistent and contrast-verified.
 
-White opacity values may still be used for **transient visual treatments** where appropriate, such as:
-
-```text
-white/5
-white/6
-white/10
-white/12
-white/16
-white/20
-```
-
-Typical uses include:
-
-* Subtle borders
-* Hover backgrounds
-* Dividers
-* Overlays
-* Authentication imagery
-* Very subtle visual separation
-
-However, opacity-based white should not replace the defined primary text and surface colors throughout the application.
-
-For example, prefer:
-
-```text
-text-[#E2E8F0]
-```
-
-for primary application text instead of:
-
-```text
-text-white
-```
-
-and:
-
-```text
-text-[#94A3B8]
-```
-
-for secondary application text instead of creating arbitrary gray values.
+White opacity values (`white/5` to `white/20`) may still be used sparingly for transient overlays (e.g., modal backdrops or subtle hover highlights), never as a replacement for defined text or card surface tokens.
 
 ---
 
 # 4. Accent and Semantic Colors
 
-`#DDE1E5` is the primary IssueForge accent, used rarely and intentionally.
+`#DDE1E5` is the primary IssueForge accent, used rarely and intentionally for `:focus-visible` rings, active selection markers, and intentional highlights.
 
-Use it for focus indicators, active selection markers, and intentional highlights.
-
-**Text Contrast Rule:** Whenever `#DDE1E5` is used as a background or hover state (such as `bg-[#DDE1E5]` or `hover:bg-[#DDE1E5]`), the foreground text **must be black** (`text-black` / `#000000`) so that white text does not hide against the light background.
-
-Examples:
-
-```text
-Focused input ring
-    → #DDE1E5
-
-Selected / Active item indicator
-    → #DDE1E5 (text-black on fill)
-
-Important link / highlight
-    → #DDE1E5
-```
-
-The accent should not automatically be used for every primary CTA or active state — everyday interactive elements (buttons, active tabs, active nav items) should default to the neutral gray system (`#27272A` / `#18181B`), reserving `#DDE1E5` for clear intentional highlights.
+**Text Contrast Rule:** Whenever `#DDE1E5` is used as a background or hover state, the foreground text **must be black** (`text-black` / `#000000`).
 
 **Strict Prohibition of Purple and Indigo:** There is strictly **no use of purple or indigo color** anywhere in the system.
-
-The authentication screen currently uses a high-contrast white primary CTA. This legacy pattern may continue on authentication screens where strong contrast is more appropriate; new application screens should use the gray primary CTA described in Section 5.
 
 ---
 
 ## 4.1 Semantic Colors
 
-Additional colors may be introduced when they communicate a specific semantic meaning.
-
-Examples:
+Additional colors may be introduced strictly when they communicate semantic meaning:
 
 ```text
-Success → green
-Warning → amber/yellow
-Error   → red
-Info    → blue
+Success → emerald (#34D399 / emerald-400)
+Warning → amber (#FBBF24 / amber-400)
+Error   → red (#FCA5A5 / red-300 on bg-red-950/30 + border-red-500/40)
+Info    → zinc / platinum (#DDE1E5)
 ```
 
-Semantic colors should be:
-
-* Used only when their meaning is relevant
-* Muted rather than excessively saturated
-* Consistent across the application
-* Accessible against the dark surfaces
-
-Do not introduce arbitrary colors simply for visual variety.
-
-Destructive actions should continue to use the established subtle red treatment:
-
-```text
-border-red-500/30
-bg-red-500/10
-text-red-200
-```
+Semantic feedback must never rely on color alone: always pair status colors with explicit text labels and/or a clear icon (`AlertCircle`, `CheckCircle2`, etc.).
 
 ---
 
 ## 4.2 Legacy Color Deprecation and No-Purple Rule
 
-Any legacy purple or indigo values (such as `#04020E`, `#5E6AD2`, `#6366F1`, `#818CF8`, `#8D6FE8`, `#9A7EF0`) are **strictly deprecated and forbidden**.
-
-For all application features and screens, use the active IssueForge palette:
-
-```text
-#DDE1E5 (Primary Accent)
-#000000 (App Background)
-#18181B (Surface Background)
-#E2E8F0 (Primary Text)
-#94A3B8 (Secondary Text)
-```
-
-Never introduce or mix purple or indigo colors into the application.
+Legacy purple, indigo, or blue-slate dark tokens (`#04020E`, `#0F1115`, `#1A1D24`, `#222631`, `#5E6AD2`, `#6366F1`, `#818CF8`, `#8D6FE8`, `#9A7EF0`) are **deprecated and forbidden** on new and redesigned screens.
 
 ---
 
 # 5. Primary Actions
 
-New application screens (as established by the workspace overview, project, and dashboard views) use a **neutral gray primary action button** against the pitch-black canvas.
+Primary action styling depends on the surface's single focal point:
 
-Example:
+### Primary Submit / Key Accent CTAs
+
+Inside cards and primary headers, the single primary focal action uses a matte sky-tinted obsidian surface (`bg-[#299DE6]/15`, `border-[#299DE6]/50`) paired with `#EDEDED` primary text (`12.76:1` WCAG AAA contrast resting, `11.05:1` on hover) so buttons integrate smoothly into dark matte surfaces without harsh inverted color blocks:
 
 ```text
-bg-zinc-800
-text-white
-hover:bg-zinc-700
+border border-[#299DE6]/50
+bg-[#299DE6]/15
+text-[#EDEDED]
+font-medium
+hover:border-[#299DE6]
+hover:bg-[#299DE6]/25
+focus-visible:ring-2 focus-visible:ring-[#299DE6]
 ```
 
-Primary actions should generally use a moderate-contrast gray button rather than a stark white button.
+### Secondary & Neutral Operational Buttons
+
+Supporting actions use matte `#202020` with `#262626` borders (hovering to `#666666`):
+
+```text
+bg-[#202020]
+text-[#EDEDED]
+border border-[#262626]
+hover:border-[#666666]
+```
 
 Examples:
 
@@ -442,23 +320,17 @@ Save changes
 
 Primary button characteristics:
 
-* Neutral gray background (`#27272A`–`#3F3F46` range)
-* White/light text
-* Small to moderate radius
-* Clear, slightly lighter hover state
-* Clear disabled state
-* Moderate contrast against the pitch-black background
-* No unnecessary gradient
-
-The primary CTA should stand out through its gray surface and border against the pure black canvas, not through glow, excessive effects, or a stark white fill.
-
-The legacy white-background CTA (`bg-white` / `text-black`) remains valid only on the legacy authentication screen described in Section 26; all other primary actions should use the gray treatment above.
+* `h-10` (`40px`) standard height (`min-h-[44px]` where mobile tap-target spacing calls for it)
+* `rounded-lg` (`8px`) corner radius
+* `text-[13px]` or `text-sm`, `font-medium`
+* Distinct `:hover`, `:active`, `:focus-visible` (`ring-2 ring-[#DDE1E5]`), and `:disabled` states
+* No gradients, no glow, no decorative arrows
 
 ---
 
 # 6. Secondary Actions
 
-Secondary actions should use the dark surface itself or transparent backgrounds.
+Secondary actions sit quietly on `#141417` or transparent surfaces with a `1px` accessible border:
 
 Examples:
 
@@ -473,36 +345,30 @@ View details
 Preferred treatment:
 
 ```text
-bg-transparent
-border-white/10
-border-white/16
-text-white
-hover:bg-white/6
+bg-[#141417]
+border border-[#5E5E68]
+text-[#FAFAFA]
+hover:bg-[#1C1C20]
+hover:border-[#787882]
 ```
 
-Secondary actions should not compete visually with the primary action.
+Secondary actions must not compete visually with the primary action.
 
 ---
 
 # 7. Outline Buttons
 
-Outline buttons should use:
+Outline buttons (such as Google OAuth sign-in/sign-up or secondary toolbar actions) use:
 
 ```text
-border-white/16
-bg-transparent
-text-white
-hover:bg-white/6
+border border-[#5E5E68]
+bg-[#141417]
+text-[#FAFAFA]
+hover:bg-[#1C1C20]
+hover:border-[#787882]
 ```
 
-The current Google and Apple buttons are examples of this pattern.
-
-Outline buttons are appropriate for:
-
-* Secondary authentication providers
-* Secondary actions
-* Alternative actions
-* Toolbar actions
+This guarantees `>= 3:1` non-text boundary contrast against `#0C0C0E` cards while keeping the dark matte monochrome character.
 
 ---
 
@@ -512,12 +378,12 @@ Ghost buttons should be visually quiet.
 
 Use them primarily for:
 
-* Icon buttons
-* Close controls
+* Inline input actions (e.g., show/hide password toggle)
+* Close controls (`aria-label` required)
 * Toolbar actions
 * Low-emphasis interactions
 
-They should become more visible on hover.
+They should become more visible on hover and carry a visible `:focus-visible` ring.
 
 Avoid giving every button a visible border.
 
@@ -539,8 +405,8 @@ Remove member
 Use the established subtle error treatment:
 
 ```text
-border-red-500/30
-bg-red-500/10
+border-red-500/40
+bg-red-950/30
 text-red-200
 ```
 
@@ -550,32 +416,41 @@ Avoid bright red buttons unless the action requires strong emphasis.
 
 # 10. Inputs
 
-Inputs should follow the authentication screen's visual language.
+Inputs sit cleanly inside `#0B0B0D` cards using a soft dark charcoal surface (`#141418`) paired with an accessible `1px` boundary (`#5E5E68`, `>= 3:1` non-text contrast):
 
 Preferred base style:
 
 ```text
-bg-white/6
-border-white/12
-text-white
-placeholder:text-white/28
+bg-[#141418]
+border-[#5E5E68]
+text-[#F4F4F5]
+placeholder:text-[#8E8E98]
 ```
 
 Focused state:
 
 ```text
-border-white/30
-ring-white/12
+focus-visible:border-[#DDE1E5]
+focus-visible:ring-2
+focus-visible:ring-[#DDE1E5]/25
+focus-visible:outline-none
+```
+
+Error state:
+
+```text
+aria-invalid="true"
+border-red-500/70
 ```
 
 Inputs should:
 
-* Have consistent height
-* Have consistent padding
-* Use subtle borders
-* Have clear focus states
-* Use muted placeholders
-* Clearly communicate validation errors
+* Always be paired with a visible `<label htmlFor="...">` (`text-[13px] font-medium text-[#FAFAFA]`)
+* Have consistent height (`h-10`) and padding
+* Use subtle accessible borders (`#5E5E68`)
+* Have clear focus states (`#DDE1E5`)
+* Use contrast-verified placeholders (`#8A8A93`)
+* Clearly communicate validation errors with text + icon (`role="alert"`)
 
 Do not introduce a completely different input style on individual pages.
 
@@ -583,181 +458,115 @@ Do not introduce a completely different input style on individual pages.
 
 # 11. Input Height
 
-The authentication screen establishes approximately:
+Standard inputs and form buttons use:
 
 ```text
-h-11
+h-10 (40px)
+rounded-lg (8px)
 ```
 
-as the standard input/control height.
+as the default for normal application and authentication controls (`h-11` where extra touch comfort is needed).
 
-Use this as the default for normal application controls.
-
-Larger controls may be used when required by the context, but the default should remain compact.
+Keep control heights uniform within any given form or card.
 
 ---
 
 # 12. Border System
 
-Borders should be subtle.
+Borders carry the structural clarity of the pure-black obsidian UI:
 
-Preferred values:
+* **Structural containers & internal dividers:** `1px solid #1F1F23` (`border-[#1F1F23]`, `divide-[#1F1F23]`) for card outer edges, card header bottom borders, and horizontal row separators.
+* **Interactive control boundaries:** `1px solid #5E5E68` (`border-[#5E5E68]`) for inputs, outline buttons, and checkboxes so interactive edges maintain `>= 3:1` contrast (WCAG 1.4.11).
+* **Focus indicators:** `#DDE1E5` border + subtle ring (`ring-2 ring-[#DDE1E5]/25`).
 
-```text
-border-white/10
-border-white/12
-border-white/16
-```
-
-Use stronger borders only for:
-
-* Focus
-* Selected states
-* Important visual separation
-
-Borders should help establish structure without becoming visually dominant.
+Borders should establish crisp architectural structure without becoming visually loud.
 
 ---
 
 # 13. Surfaces
 
-Use subtle white overlays to create hierarchy against the pitch-black background.
-
-Preferred:
+Surfaces rely on crisp matte layering rather than translucent white washes:
 
 ```text
-bg-white/5
-bg-white/6
-bg-white/8
-bg-white/10
+#000000  → App & page canvas
+#08080A  → Recessed card footer band
+#0C0C0E  → Obsidian card & panel surface
+#141417  → Secondary control / hover surface
+#18181B  → Active navigation item / elevated popover surface
 ```
 
 Avoid introducing many different surface colors.
 
-Most UI hierarchy should come from:
+Most UI hierarchy comes from:
 
 ```text
-background
+#000000 canvas
 +
-subtle surface
+#0C0C0E card surface
 +
-border
+1px #1F1F23 structural & row borders
 +
-spacing
-+
-typography
+#FAFAFA / #A1A1AA typography
 ```
 
-rather than heavy shadows.
+rather than heavy shadows or blur.
 
 ---
 
 # 14. Shadows
 
-Shadows should be restrained.
+**The Flat-By-Default Rule.** Cards, inputs, sidebars, and panels sit completely flat (`shadow-none`) against `#000000`, using `#0C0C0E` surface contrast and `1px` `#1F1F23` borders instead of drop shadows.
 
-Do not use large shadows on every component.
+Shadows are permitted strictly for floating overlays that sit above the page plane:
 
-Use shadows only when they improve hierarchy, such as:
+* Modal dialogs
+* Floating menus and popovers
+* Toast notifications
 
-* Important dialogs
-* Floating menus
-* Large elevated surfaces
-
-Avoid excessive glow effects.
-
-The authentication hero image may use stronger visual treatment, but normal application components should remain subtle.
+Avoid glow effects.
 
 ---
 
 ## 14.1 Gradients Policy
 
-* **Real System / In-App UI: Strictly No Gradients.** All real system screens and components (including dashboard, workspaces, projects, issues, archive, profile, settings, navigation bars, sidebars, cards, and dialogs) must strictly use solid, flat colors (`#000000`, `#18181B`, `#27272A`, `#DDE1E5`). **No gradient of any color is permitted in the real system.**
+* **Real System & Auth Screens: Strictly No Gradients.** All real system screens and authentication screens (including `/login`, `/register`, `/auth/callback`, dashboard, workspaces, projects, issues, archive, profile, settings, navigation bars, sidebars, cards, and dialogs) must strictly use solid, flat colors (`#000000`, `#0C0C0E`, `#141417`, `#18181B`, `#1F1F23`, `#FAFAFA`, `#DDE1E5`). **No gradient of any color is permitted.**
 * **Landing / Marketing Pages Exception:** Subtle gradients are permissible exclusively on public landing or marketing pages (e.g., subtle dark neutral photographic overlays or vignette fades for depth). However, **even on landing pages, gradients in purple or indigo colors are strictly forbidden.**
 
 ---
 
 # 15. Border Radius
 
-IssueForge should use relatively restrained rounding.
-
-Preferred:
+IssueForge uses a restrained, purposeful radius hierarchy:
 
 ```text
-rounded-sm
-rounded-md
-rounded-lg
+rounded-xl (12px) → Structured cards, panels, dialogs
+rounded-lg (8px)  → Inputs, buttons, active nav pills, inline alert boxes
+rounded-md (6px)  → Compact badges, keycap hints, small icon buttons
+rounded-full      → Avatars, toggle thumbs, compact status dots
 ```
 
-Use:
-
-```text
-rounded-full
-```
-
-only where the shape naturally calls for it:
-
-* Avatars
-* Pills
-* Status indicators
-* Compact tags
-
-Buttons and inputs should generally use small/moderate radius rather than pill shapes.
-
-The current authentication form establishes `rounded-sm` as an important control style.
+Buttons, inputs, and cards should never be turned into full pills (`rounded-full`).
 
 ---
 
 # 16. Typography
 
-Typography should provide most of the visual hierarchy.
+Typography establishes calm, unmistakable hierarchy using `Inter` (`--font-inter` / `--font-sans`) for UI & headings, and `Geist Mono` (`--font-geist-mono`) strictly for issue keys, code, or tabular identifiers.
 
-Use the application's configured font consistently.
+### Hierarchy
 
-### Authentication page titles
+* **Page Title (`<h1>`):** `text-xl sm:text-2xl` (`20px–24px`), `font-medium` (500), `tracking-[-0.02em]`, `text-[#FAFAFA]`.
+* **Card Section Title (`<h2>`):** `text-[15px]`–`text-base` (`15px–16px`), `font-medium` (500), `tracking-[-0.01em]`, `text-[#FAFAFA]`.
+* **Field Labels / Row Titles:** `text-[13px]`–`text-sm`, `font-medium` (500), `text-[#FAFAFA]`.
+* **Body / Card Subtitles:** `text-[13px]`–`text-sm`, `font-normal` (400), `text-[#A1A1AA]`, `leading-relaxed`.
+* **Helper Text / Metadata:** `text-xs` (`12px`), `font-normal`, `text-[#A1A1AA]`.
 
-Authentication screens may use larger typography.
+### Rules
 
-Example:
-
-```text
-text-4xl
-sm:text-5xl
-tracking-tight
-```
-
-### Application page titles
-
-Use more restrained sizes:
-
-```text
-text-2xl
-text-3xl
-```
-
-### Body
-
-Prefer:
-
-```text
-text-sm
-text-base
-```
-
-### Metadata
-
-Prefer:
-
-```text
-text-xs
-text-sm
-```
-
-with reduced opacity.
-
-Do not use extremely large headings throughout the application.
-
-Large typography should be reserved for major entry points and important page headings.
+* Prefer `font-medium` (500) and `font-semibold` (600) over heavy `font-bold` blocks.
+* Keep headings restrained (`text-2xl` max inside app and auth views; only public landing heroes use larger display sizes).
+* Do not use decorative uppercase tracked eyebrows (`HOW IT WORKS`, `ACCOUNT`) above headings.
+* Do not use monospace fonts as decoration for headings or labels.
 
 ---
 
@@ -831,21 +640,35 @@ For example, issues should generally be represented as compact rows rather than 
 
 # 20. Cards
 
-Cards should be used when they provide meaningful grouping.
+Cards are structured obsidian containers (`#0C0C0E`) sitting directly on the `#000000` canvas, framed by a crisp `1px` hairline border (`#1F1F23`) and `rounded-xl` (`12px`) corners with zero drop shadow.
 
-Good uses:
+### Structured Obsidian Card Anatomy
 
-* Project summaries
-* Profile sections
-* Settings groups
-* Dashboard summaries
-* Important contextual information
+```text
+┌──────────────────────────────────────────────────────────┐  rounded-xl, bg-[#0C0C0E]
+│  Card Title (font-medium, #FAFAFA)               [icon]  │  border-[#1F1F23]
+│  Supporting 1-line subtitle (#A1A1AA)                    │
+├──────────────────────────────────────────────────────────┤  1px #1F1F23 divider
+│  Row / Control Group 1                                   │
+├──────────────────────────────────────────────────────────┤  1px #1F1F23 divider
+│  Row / Control Group 2                                   │
+├──────────────────────────────────────────────────────────┤  1px #1F1F23 divider
+│  Optional recessed footer band (bg-[#08080A])            │
+└──────────────────────────────────────────────────────────┘
+```
 
-Bad use:
+### Good uses
 
-Creating a separate large card for every small piece of information.
+* Authentication panels (`/login`, `/register`)
+* Settings and workspace configuration groups
+* Project and dashboard summaries
+* Notification or member preference matrices
 
-Cards should not become the default layout primitive for the entire application.
+### Rules
+
+* Keep card padding consistent (`px-5 py-4` header/footer bands, `px-5 py-4` or `px-5 py-5` content rows).
+* Use `1px` `#1F1F23` horizontal dividers inside a card rather than nesting cards inside cards.
+* Avoid creating a separate large card for every small piece of information; compact lists and tables remain preferred for high-density issue feeds.
 
 ---
 
@@ -950,52 +773,29 @@ Icon-only controls must have accessible labels.
 
 # 26. Authentication Screens
 
-Authentication screens establish a legacy visual reference for the product and are treated as an exception to the pitch-black/gray system described above.
+Authentication screens (`/login`, `/register`) use a photo-free sticky 42%/58% full-viewport split architecture (`lg:grid-cols-[42%_58%]`): the left column (`bg-[#151515]`, `lg:sticky lg:top-0 lg:h-screen`, `border-r border-[#262626]`) renders an architectural flat-matte IssueForge geometric composition (concentric `1px` `#262626` structural rings, matte `#111111`/`#1B5E8C` cycle nodes, `#299DE6` center beacon, and a seam node straddling the column divider, with zero gradients or glow) framing the centered welcome message and bottom workspace scope strip. The right column (`bg-[#101010]`) presents an open, un-boxed editorial workspace form (`max-w-[576px]`) with `#151515` inputs (`border-[#262626]`, hover `#666666`, focus `#299DE6`), responsive 2-column grouping on `/register`, and a paired bottom pill action row balancing secondary Google OAuth (`bg-[#151515] border-[#262626]`) on the left with primary submission (`bg-[#1B5E8C] border-[#299DE6]/45`, `5.93:1` AA contrast) on the right.
 
-The current register screen uses:
-
-```text
-#04020E
-+
-white typography
-+
-white primary CTA
-+
-subtle white borders
-+
-translucent white surfaces
-+
-dark photographic hero
-+
-neutral monochrome undertones
-```
-
-The desktop registration layout consists of:
+The authentication visual grammar uses:
 
 ```text
-┌──────────────────────┬──────────────────────┐
-│                      │                      │
-│    Hero Image        │    Registration      │
-│                      │       Form           │
-│                      │                      │
-│ IssueForge           │ Create an account    │
-│                      │                      │
-│ Work without        │ Inputs               │
-│ the chaos.           │                      │
-│                      │ Primary CTA          │
-│                      │                      │
-│                      │ Social providers     │
-└──────────────────────┴──────────────────────┘
+Left Sticky Hero Pane (lg+, 46%, h-screen, border-r #262626):
+  Top: IssueForge brand link (/)
+  Upper/Mid: Full-bleed unobstructed /Issueforgeimg.png
+  Bottom: Seamless fade into #08080A holding "Work without the noise." & capability strip
++
+Right Auth Column (#101010 Canvas, 54%):
+  Centered Auth Card (#151515, max-w-[440px], rounded-xl, 1px #262626 header/footer dividers)
+  Labeled #101010 Inputs (1px #262626 border, #666666 hover, #299DE6 focus ring; 2-2-1 grid on registration)
+  Deep Sky-Slate Submit CTA (bg-[#1B5E8C], border-[#299DE6]/45, text-[#EDEDED], 5.93:1 AA contrast) + quiet "or" divider + Google OAuth (#202020)
 ```
 
-Authentication screens may use:
+Authentication screen rules:
 
-* Larger typography
-* Hero imagery
-* More generous spacing
-* Marketing-style supporting copy
-
-Normal application pages should remain more information-dense and should follow Section 2's pitch-black/gray palette rather than the legacy `#04020E` authentication background.
+* **Full-height left image with faded bottom text zone:** Keep the upper/middle portion of `/Issueforgeimg.png` clear and fade smoothly into `#08080A` at the bottom so text sits directly inside the photograph's lower edge with high contrast.
+* **Single-viewport desktop fit:** Keep registration compact (`First name` + `Last name`, `Username` + `Email address`, full-width `Password`, primary CTA, `or` divider, Google OAuth, and `#111111` footer switch) so the entire form fits cleanly without vertical scrolling.
+* **Visible `<label htmlFor>` on every field:** Never rely on placeholders alone.
+* **Inline accessible error feedback:** Always render `errorMessage` inside the card (`role="alert"`) paired with an icon, in addition to any toast notification.
+* **Mobile behavior (`< lg`):** Left photographic pane collapses cleanly so mobile displays the top header (`IssueForge` + `Back to home`), centered `#151515` card (`max-w-[440px]`), full `44px` (`h-11`) touch targets, and no horizontal overflow.
 
 ---
 
@@ -1005,15 +805,15 @@ The authentication callback screen acts as the handoff exchange canvas while exc
 
 Visual & interaction rules:
 
-* **Canvas:** Pitch black background (`#000000` / `bg-black`), centered layout.
-* **Loading Spinner:** `Loader2` from `lucide-react` with `text-[#94A3B8]` and `animate-spin` (never use purple, indigo, or oversized spinners).
+* **Canvas & Card:** `#101010` canvas centering a structured `#151515` (`rounded-xl`, `border-[#262626]`) status card.
+* **Loading Spinner:** `Loader2` from `lucide-react` with `text-[#299DE6]`, `animate-spin`, and `motion-reduce:animate-none`.
 * **Typography Hierarchy:**
-  * Title: `#E2E8F0` (primary text), `text-xl font-medium tracking-tight`
-  * Description: `#94A3B8` (secondary text), `text-sm`
-  * Status/Redirect subtext: `#64748B` (muted text), `text-xs`
+  * Title: `#EDEDED` (primary text), `text-[16px] font-medium tracking-[-0.01em]`
+  * Description: `#929292` (secondary text), `text-[13px]`
+  * Status/Redirect subtext: `#929292` (secondary text), `text-[12px]`
 * **Error Presentation:**
-  * Header: `text-red-400`, `text-xl font-medium tracking-tight`
-  * Error description: `text-[#94A3B8]`, `text-sm`
+  * Header: `text-red-300`, `text-[16px] font-medium tracking-[-0.01em]`
+  * Error description: `text-[#EDEDED]`, `text-[13px]`
   * Auto-redirect to `/login` with an accompanying error toast via `toast.error()`.
 * **Execution Idempotency:** The handoff code is strictly single-use in Redis. The callback component must guard execution via a React `useRef` to guarantee that React 18 Strict Mode or double-mounting does not dispatch duplicate exchange requests.
 * **Strict Avoidance:** No gradients, no purple or indigo accents, no heavy shadows.
@@ -1022,16 +822,13 @@ Visual & interaction rules:
 
 # 27. Hero Images
 
-Large hero imagery may be used on authentication or marketing-oriented pages.
+Hero imagery is reserved for public marketing/landing pages (`/`) and the left-hand preview panel of desktop authentication screens (`/login`, `/register`).
 
-When using an image:
+When using a hero image:
 
-* Use a dark overlay when necessary
-* Preserve text readability
-* Avoid overly bright imagery
-* Maintain the dark IssueForge aesthetic
-
-The registration screen may use a dark neutral overlay to ensure readable white text (never use purple or indigo overlays).
+* Use a subtle dark neutral scrim (`rgba(17,17,17,...)`) to preserve WCAG AA text readability across the entire area
+* Avoid overly bright imagery and never use purple or indigo overlays
+* Omit decorative pagination dots or non-functional chrome over the image
 
 Do not add hero imagery to normal CRUD/application screens simply for decoration.
 
@@ -1299,22 +1096,19 @@ When implementing a new screen or component:
 
 1. Inspect existing screens before designing.
 2. Purple and indigo shades are strictly forbidden across the entire product.
-3. Use `#000000` (pitch black) as the primary application background for new application screens.
-4. Use a neutral gray (`bg-zinc-800` / `#27272A`, white text) as the default primary CTA for new application screens, rather than a stark white button, unless the feature has a specific reason to use another treatment.
-5. Use `#DDE1E5` as the primary accent sparingly and rarely for focus indicators and intentional highlights. Whenever `#DDE1E5` is used as a background or hover highlight, the text must be black (`text-black` / `#000000`). Strictly no purple or indigo.
-6. Use `#E2E8F0` (primary text) and `#94A3B8` (secondary text) for text hierarchy; reserve white opacity values (`white/5`–`white/20`) for subtle borders, hover states, and other transient treatments.
-7. Use subtle borders instead of heavy containers.
-8. Strictly no gradients of any color in the real system (landing pages may only use neutral dark gradients, never purple or indigo). Avoid excessive shadows.
-9. Use small/moderate corner radii.
-10. Reuse existing shadcn/ui primitives.
-11. Do not place application components in `components/ui/`.
-12. Keep information-dense screens compact and scannable.
-13. Always consider loading, empty, error, and success states.
-14. Ensure responsive behavior.
-15. Ensure accessibility.
-16. Do not redesign unrelated parts of the application.
-17. Do not introduce arbitrary colors or visual patterns.
-18. Prefer consistency with the existing product over personal design preference.
+3. Use `#101010` as the primary application canvas and `#111111` for the sidebar and top bar.
+4. Use structured cards (`#151515`, `rounded-xl`, `1px` `#262626` borders and internal row/column dividers, flat matte) for grouped settings, matrices, forms, and summaries.
+5. Use `#202020` for hover fills, active sidebar items, and secondary buttons; use subtle sky-tinted primary buttons (`border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED]`, hover `border-[#299DE6] bg-[#299DE6]/25`) and `#299DE6` for active toggles, active tab markers, subtle status indicators, and focus rings. Avoid loud multi-color pill clusters or harsh inverted neon CTAs; keep resting borders unified at `#262626` (hovering to `#666666`).
+6. Use `#EDEDED` (primary text), `#929292` (secondary text & placeholders, `5.87:1` on `#151515`), and `#666666` (subtle icons & non-text borders, `3.18:1` on `#151515`).
+7. Strictly no gradients, glassmorphism, drop shadows on resting cards, or glowing accents in the real system.
+8. Use `font-medium` (500) restrained typography with tight negative tracking (`-0.02em` on page titles, `-0.01em` on card titles); avoid oversized display headings or decorative uppercase eyebrows.
+9. Reuse existing shadcn/ui primitives; never place application components in `components/ui/`.
+10. Keep information-dense screens compact and scannable.
+11. Always consider loading, empty, error, and success states with non-color-only feedback.
+12. Ensure responsive behavior, keyboard navigation, visible focus states, and `<label htmlFor>` associations.
+13. Do not redesign unrelated parts of the application.
+14. Do not introduce arbitrary colors or visual patterns.
+15. Prefer consistency with the existing product over personal design preference.
 
 ---
 

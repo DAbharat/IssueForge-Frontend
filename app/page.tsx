@@ -1,28 +1,37 @@
 import type { Metadata } from "next"
-import { LandingHeader } from "@/features/landing/components/LandingHeader"
-import { HeroSection } from "@/features/landing/components/HeroSection"
-import { FeaturesSection } from "@/features/landing/components/FeaturesSection"
-import { WorkflowSection } from "@/features/landing/components/WorkflowSection"
-import { CtaSection } from "@/features/landing/components/CtaSection"
-import { LandingFooter } from "@/features/landing/components/LandingFooter"
+import { FeatureGrid } from "@/features/landing/components/FeatureGrid"
+import { FinalCta } from "@/features/landing/components/FinalCta"
+import { Footer } from "@/features/landing/components/Footer"
+import { Header } from "@/features/landing/components/Header"
+import { Hero } from "@/features/landing/components/Hero"
+import { HowItWorks } from "@/features/landing/components/HowItWorks"
+import { TechnicalCredibility } from "@/features/landing/components/TechnicalCredibility"
 
 export const metadata: Metadata = {
-  title: "IssueForge — Project management & issue tracking for engineering teams",
+  title: "IssueForge | Developer-first issue management",
   description:
-    "Organize projects, track issues, and keep your team aligned in one high-density, keyboard-friendly workspace.",
+    "Organize projects, track issues, manage your team, and keep engineering work moving in one focused workspace.",
+  openGraph: {
+    title: "IssueForge | Developer-first issue management",
+    description:
+      "Turn complex work into clear progress with isolated workspaces, Kanban issue tracking, role-based access, and automatic activity history.",
+    type: "website",
+    siteName: "IssueForge",
+  },
 }
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#000000] text-[#E2E8F0] selection:bg-[#DDE1E5] selection:text-black">
-      <LandingHeader />
-      <main className="pt-16">
-        <HeroSection />
-        <FeaturesSection />
-        <WorkflowSection />
-        <CtaSection />
+    <div className="min-h-screen overflow-x-clip bg-if-canvas text-if-ink">
+      <Header />
+      <main>
+        <Hero />
+        <FeatureGrid />
+        <HowItWorks />
+        <TechnicalCredibility />
+        <FinalCta />
       </main>
-      <LandingFooter />
+      <Footer />
     </div>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { Search, SlidersHorizontal, Plus, Globe, Copy, MoreVertical, UserPlus, Trash2, ArrowRightLeft, ChevronDown } from "lucide-react"
+import { Search, Plus, Trash2 } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useMemo, useState } from "react"
 import { useDebounce } from "@/hooks/use-debounce"
@@ -133,7 +133,7 @@ function WorkspaceContent() {
 
         if (!cancelled) {
           const projectList = Array.isArray(fetchedProjects) ? fetchedProjects : []
-          
+
           // Fetch stats for all projects concurrently
           const projectsWithStats = await Promise.all(
             projectList.map(async (p) => {
@@ -142,10 +142,10 @@ function WorkspaceContent() {
                   listProjectIssues(p.id).catch(() => []),
                   listProjectMembers(p.id).catch(() => [])
                 ])
-                return { 
-                  ...p, 
-                  issueCount: Array.isArray(issues) ? issues.length : 0, 
-                  memberCount: Array.isArray(members) ? members.length : 0 
+                return {
+                  ...p,
+                  issueCount: Array.isArray(issues) ? issues.length : 0,
+                  memberCount: Array.isArray(members) ? members.length : 0
                 }
               } catch {
                 return { ...p, issueCount: 0, memberCount: 0 }
@@ -249,10 +249,10 @@ function WorkspaceContent() {
               listProjectIssues(p.id).catch(() => []),
               listProjectMembers(p.id).catch(() => [])
             ])
-            return { 
-              ...p, 
-              issueCount: Array.isArray(issues) ? issues.length : 0, 
-              memberCount: Array.isArray(members) ? members.length : 0 
+            return {
+              ...p,
+              issueCount: Array.isArray(issues) ? issues.length : 0,
+              memberCount: Array.isArray(members) ? members.length : 0
             }
           } catch {
             return { ...p, issueCount: 0, memberCount: 0 }
@@ -285,7 +285,7 @@ function WorkspaceContent() {
   async function handleSaveWorkspaceDetails(name: string, description: string) {
     if (!workspaceId) return
     try {
-      await updateWorkspaceName(workspaceId, { 
+      await updateWorkspaceName(workspaceId, {
         name,
         description
       })
@@ -352,35 +352,33 @@ function WorkspaceContent() {
   }, [profileLoading, isLoadingMembers, members.length, isAdmin, activeTab])
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl space-y-6">
       {/* Header */}
-      <div className="mb-6">
-        {/* <div className="mb-4 flex items-center gap-2 text-sm">
-          <span className="text-[#94A3B8]">Workspaces</span>
-          <span className="text-[#3F3F46]">&gt;</span>
-          <span className="text-[#E2E8F0] font-medium">{workspaceName}</span>
-        </div> */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#DDE1E5] text-2xl font-semibold text-black">
-            {workspaceName.charAt(0).toUpperCase()}
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight text-[#E2E8F0] sm:text-2xl">{workspaceName}</h1>
-            <p className="mt-0.5 text-sm text-[#94A3B8]">{workspaceDetails?.description || "This is the main workspace for the team."}</p>
-          </div>
+      <div className="flex items-center gap-3.5">
+        <div
+          aria-hidden="true"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#151515] text-lg font-medium text-[#EDEDED]"
+        >
+          {workspaceName.charAt(0).toUpperCase()}
+        </div>
+        <div className="min-w-0">
+          <h1 className="truncate text-[22px] font-medium tracking-[-0.02em] text-[#EDEDED]">
+            {workspaceName}
+          </h1>
+          <p className="mt-0.5 truncate text-[14px] text-[#929292]">
+            {workspaceDetails?.description || "This is the main workspace for the team."}
+          </p>
         </div>
       </div>
 
-      <div className="mb-4 mt-3">
-        <WorkspaceTabs activeTab={activeTab} onTabChange={handleTabChange} isAdmin={isAdmin} />
-      </div>
+      <WorkspaceTabs activeTab={activeTab} onTabChange={handleTabChange} isAdmin={isAdmin} />
 
-      <section className="space-y-3">
+      <section className="space-y-6">
         {activeTab === "General" && (
-          <div className="flex flex-col gap-3">
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               {/* Workspace Details */}
-              <WorkspaceDetails 
+              <WorkspaceDetails
                 workspaceId={workspaceId}
                 initialName={workspaceName}
                 initialDescription={workspaceDetails?.description || ""}
@@ -407,42 +405,37 @@ function WorkspaceContent() {
             </div>
 
             {/* Workspace Actions */}
-            <div className="rounded-xl border border-[#27272A] bg-[#0E0E11] p-4">
-              <div className="mb-3">
-                <h2 className="text-base font-semibold text-[#E2E8F0]">Workspace Actions</h2>
-                <p className="mt-0.5 text-sm text-[#94A3B8]">These actions will affect the entire workspace.</p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                {/* Delete Action */}
-                <div className="flex items-start gap-3 rounded-lg border border-[#27272A] bg-[#09090B] p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-red-500">
-                    <Trash2 className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-medium text-[#E2E8F0]">Delete workspace</h3>
-                    <p className="mt-0.5 text-xs text-[#94A3B8] leading-relaxed">Permanently remove this workspace and all its data.</p>
-                    <button className="mt-3 rounded-md border border-red-500/20 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-500 transition-colors hover:bg-red-500/20">
-                      Delete workspace
-                    </button>
-                  </div>
+            {isAdmin && (
+              <section className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+                <div className="border-b border-[#262626] px-6 py-5">
+                  <h2 className="text-[15px] font-medium text-[#EDEDED]">Workspace Actions</h2>
+                  <p className="mt-1 text-[13px] text-[#929292]">
+                    Destructive actions affecting the entire workspace.
+                  </p>
                 </div>
 
-                {/* Transfer Action */}
-                <div className="flex items-start gap-3 rounded-lg border border-[#27272A] bg-[#09090B] p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DDE1E5]/10 text-[#DDE1E5]">
-                    <ArrowRightLeft className="h-4 w-4" />
+                <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 text-red-400">
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-[13.5px] font-medium text-[#EDEDED]">Delete workspace</h3>
+                      <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#929292]">
+                        Permanently remove this workspace and all its projects, issues, and members.
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-sm font-medium text-[#E2E8F0]">Transfer ownership</h3>
-                    <p className="mt-0.5 text-xs text-[#94A3B8] leading-relaxed">Transfer ownership to another member of this workspace.</p>
-                    <button className="mt-3 rounded-md border border-[#DDE1E5]/30 bg-transparent px-4 py-1.5 text-xs font-medium text-[#DDE1E5] transition-colors hover:bg-[#DDE1E5] hover:text-black">
-                      Transfer ownership
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowDeleteConfirm(true)}
+                    className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 px-4 text-[13px] font-medium text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
+                  >
+                    Delete workspace
+                  </button>
                 </div>
-              </div>
-            </div>
+              </section>
+            )}
           </div>
         )}
 
@@ -451,71 +444,80 @@ function WorkspaceContent() {
             members={members}
             activeCount={members.filter((member) => member.status === "active").length}
             pendingCount={members.filter((member) => member.status === "pending").length}
-            onSearchChange={() => undefined}
-            onStatusChange={() => undefined}
             onManageMembers={() => handleTabChange("Invitations")}
             onShowAllMembers={() => setShowMembersDialog(true)}
           />
         )}
 
         {activeTab === "Projects" && (
-          <div>
-            <div className="mb-6 flex items-start justify-between">
-              <div>
-                <h2 className="text-xl font-semibold text-[#E2E8F0]">Projects</h2>
-                <p className="mt-1 text-sm text-[#94A3B8]">Manage your projects in this workspace.</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowCreateProject(true)}
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-white px-4 text-sm font-medium text-black transition-colors hover:bg-gray-300"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Create project</span>
-              </button>
-            </div>
-
-            <div className="mb-6 flex w-full flex-col gap-4 sm:flex-row sm:items-center">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
-                <input
-                  type="text"
-                  placeholder="Search projects..."
-                  value={projectSearch}
-                  onChange={(e) => setProjectSearch(e.target.value)}
-                  className="h-10 w-full rounded-md border border-[#27272A] bg-[#0E0E11] pl-9 pr-4 text-sm text-[#E2E8F0] placeholder:text-[#94A3B8] transition-colors focus:border-[#3F3F46] focus:outline-none"
-                />
-              </div>
-
-              <div className="w-full sm:w-auto">
+          <div className="space-y-6">
+            <section className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+              <div className="flex flex-col gap-4 border-b border-[#262626] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="text-[15px] font-medium text-[#EDEDED]">Projects</h2>
+                  <p className="mt-1 text-[13px] text-[#929292]">
+                    Manage projects in this workspace.
+                  </p>
+                </div>
                 <button
                   type="button"
-                  className="flex h-10 w-full sm:w-auto items-center justify-between gap-2 rounded-md border border-[#27272A] bg-[#0E0E11] px-4 text-sm text-[#E2E8F0] transition-colors hover:bg-[#27272A]"
+                  onClick={() => setShowCreateProject(true)}
+                  className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
                 >
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[#94A3B8]">Sort by:</span>
-                    <span>Recently updated</span>
-                  </div>
-                  <ChevronDown className="h-4 w-4 text-[#94A3B8]" />
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span>Create project</span>
                 </button>
               </div>
-            </div>
+
+              <div className="px-6 py-4">
+                <div className="relative">
+                  <Search
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666666]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    aria-label="Search projects"
+                    placeholder="Search projects..."
+                    value={projectSearch}
+                    onChange={(e) => setProjectSearch(e.target.value)}
+                    className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-4 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+                  />
+                </div>
+              </div>
+            </section>
 
             {profileLoading || isLoadingProjects ? (
-              <div className="py-8 text-center text-sm text-[#94A3B8]">Loading projects...</div>
+              <div className="rounded-xl border border-[#262626] bg-[#151515] px-6 py-12 text-center text-[13px] text-[#929292]">
+                Loading projects...
+              </div>
             ) : emptyProjects ? (
-              <div className="py-12 text-center text-sm text-[#94A3B8]">No projects yet</div>
+              <div className="rounded-xl border border-[#262626] bg-[#151515] px-6 py-12 text-center">
+                <h3 className="text-[15px] font-medium text-[#EDEDED]">No projects yet</h3>
+                <p className="mt-1 text-[13px] text-[#929292]">
+                  Create your first project to organize issues and members.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowCreateProject(true)}
+                  className="mt-5 inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#262626] bg-[#202020] px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span>Create project</span>
+                </button>
+              </div>
             ) : filteredProjects.length === 0 ? (
-              <div className="py-12 text-center text-sm text-[#94A3B8]">No projects match your search</div>
+              <div className="rounded-xl border border-[#262626] bg-[#151515] px-6 py-12 text-center text-[13px] text-[#929292]">
+                No projects match your search.
+              </div>
             ) : (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {filteredProjects.map((project) => (
-                  <div
+                  <button
                     key={project.id}
+                    type="button"
                     onClick={() => router.push(`/projects/${project.id}`)}
-                    role="button"
-                    tabIndex={0}
-                    className="cursor-pointer"
+                    className="block w-full rounded-xl text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]"
                   >
                     <ProjectCard
                       id={project.id}
@@ -525,7 +527,7 @@ function WorkspaceContent() {
                       issueCount={project.issueCount || 0}
                       memberCount={project.memberCount || 0}
                     />
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
@@ -568,77 +570,79 @@ function WorkspaceContent() {
         )}
 
         {activeTab === "Danger Zone" && isAdmin && (
-          <div className="rounded-xl border border-red-500/20 bg-[#0E0E11] p-6">
-            <div className="mb-5">
-              <h2 className="text-lg font-medium text-red-500">Danger Zone</h2>
-              <p className="mt-1 text-sm text-[#94A3B8]">These actions cannot be undone.</p>
+          <section className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+            <div className="border-b border-[#262626] px-6 py-5">
+              <h2 className="text-[15px] font-medium text-red-400">Danger Zone</h2>
+              <p className="mt-1 text-[13px] text-[#929292]">These actions cannot be undone.</p>
             </div>
 
-            {/* Full-width Delete workspace card */}
-            <div className="flex items-center gap-4 rounded-lg border border-[#27272A] bg-[#09090B] p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-red-500">
-                <Trash2 className="h-5 w-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-medium text-[#E2E8F0]">Delete workspace</h3>
-                <p className="mt-0.5 text-xs text-[#94A3B8] leading-relaxed">
-                  Permanently remove this workspace and all its data. This action is irreversible.
-                </p>
+            <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 text-red-400">
+                  <Trash2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-[14px] font-medium text-[#EDEDED]">Delete workspace</h3>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-[#929292]">
+                    Permanently remove this workspace and all its data. This action is irreversible.
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(true)}
-                className="shrink-0 rounded-md border border-red-500/20 bg-red-500/10 px-4 py-2 text-xs font-medium text-red-500 transition-colors hover:bg-red-500/20"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 px-4 text-[13px] font-medium text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
               >
                 Delete workspace
               </button>
             </div>
-
-            {/* Confirmation dialog */}
-            <AlertDialog
-              open={showDeleteConfirm}
-              onOpenChange={(open) => {
-                if (!open && !isDeletingWorkspace) setShowDeleteConfirm(false)
-              }}
-            >
-              <AlertDialogContent className="border border-[#27272A] bg-[#0E0E11] text-[#E2E8F0] shadow-2xl">
-                <AlertDialogHeader>
-                  <AlertDialogTitle className="text-[#E2E8F0]">
-                    Delete workspace?
-                  </AlertDialogTitle>
-                  <AlertDialogDescription className="text-[#94A3B8]">
-                    Are you sure you want to permanently delete{" "}
-                    <span className="font-medium text-[#E2E8F0]">{workspaceName}</span>? This will
-                    remove all projects, issues, members, and data associated with this workspace.
-                    This action cannot be undone.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter className="border-t border-[#27272A] bg-[#09090B]">
-                  <AlertDialogCancel
-                    className="border border-[#27272A] bg-transparent text-[#94A3B8] hover:bg-[#18181B] hover:text-[#E2E8F0]"
-                    disabled={isDeletingWorkspace}
-                  >
-                    Keep workspace
-                  </AlertDialogCancel>
-                  <button
-                    type="button"
-                    disabled={isDeletingWorkspace}
-                    onClick={handleDeleteWorkspace}
-                    className="inline-flex h-9 items-center justify-center rounded-md border border-red-500/20 bg-red-500/10 px-4 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {isDeletingWorkspace ? "Deleting…" : "Yes, delete workspace"}
-                  </button>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          </div>
+          </section>
         )}
       </section>
 
-      {/* ── Create Project Modal Overlay ── */}
+      {isAdmin && (
+        <AlertDialog
+          open={showDeleteConfirm}
+          onOpenChange={(open) => {
+            if (!open && !isDeletingWorkspace) setShowDeleteConfirm(false)
+          }}
+        >
+          <AlertDialogContent className="overflow-hidden border border-[#262626] bg-[#151515] p-0 text-[#EDEDED] shadow-none">
+            <AlertDialogHeader className="px-6 pt-6">
+              <AlertDialogTitle className="text-[16px] font-medium text-[#EDEDED]">
+                Delete workspace?
+              </AlertDialogTitle>
+              <AlertDialogDescription className="text-[13px] text-[#929292]">
+                Are you sure you want to permanently delete{" "}
+                <span className="font-medium text-[#EDEDED]">{workspaceName}</span>? This will
+                remove all projects, issues, members, and data associated with this workspace.
+                This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className="mt-4 border-t border-[#262626] px-6 py-4">
+              <AlertDialogCancel
+                className="h-9 border border-[#262626] bg-[#202020] text-[13px] text-[#EDEDED] hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+                disabled={isDeletingWorkspace}
+              >
+                Keep workspace
+              </AlertDialogCancel>
+              <button
+                type="button"
+                disabled={isDeletingWorkspace}
+                onClick={handleDeleteWorkspace}
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 px-4 text-[13px] font-medium text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isDeletingWorkspace ? "Deleting..." : "Yes, delete workspace"}
+              </button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
+
+      {/* Create Project Modal Overlay */}
       {showCreateProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isCreating) {
               setShowCreateProject(false)
@@ -692,11 +696,11 @@ function WorkspaceContent() {
                         .slice(0, 2)
                         .map((p) => p.charAt(0).toUpperCase())
                         .join("") || "M"
-                    return { 
-                      id: m.user_id ?? m.id, 
-                      fullname, 
-                      username: m.username, 
-                      initials, 
+                    return {
+                      id: m.user_id ?? m.id,
+                      fullname,
+                      username: m.username,
+                      initials,
                       role: m.role,
                       status: "active" as const,
                       email: m.email,
@@ -729,11 +733,11 @@ function WorkspaceContent() {
                         .slice(0, 2)
                         .map((p) => p.charAt(0).toUpperCase())
                         .join("") || "M"
-                    return { 
-                      id: m.user_id ?? m.id, 
-                      fullname, 
-                      username: m.username, 
-                      initials, 
+                    return {
+                      id: m.user_id ?? m.id,
+                      fullname,
+                      username: m.username,
+                      initials,
                       role: m.role,
                       status: "active" as const,
                       email: m.email,
@@ -756,9 +760,9 @@ export default function WorkspacePage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-4 py-8 text-[#94A3B8]">
-          <div className="mb-4 h-8 w-48 animate-pulse rounded bg-[#18181B]" />
-          <div className="h-64 animate-pulse rounded-xl border border-[#27272A] bg-[#0E0E11]" />
+        <div className="mx-auto w-full max-w-6xl space-y-6 text-[#929292]">
+          <div className="h-11 w-56 animate-pulse rounded-xl border border-[#262626] bg-[#151515]" />
+          <div className="h-64 animate-pulse rounded-xl border border-[#262626] bg-[#151515]" />
         </div>
       }
     >

@@ -6,8 +6,8 @@ import AppShell from "@/components/layout/AppShell";
 import { Toaster } from "@/components/ui/toast";
 
 const Inter_Font = Inter({
-  variable: "--fonr-inter",
-  subsets: ["latin"]
+  variable: "--font-inter",
+  subsets: ["latin"],
 });
 
 const geistSans = Geist({
@@ -21,8 +21,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "IssueForge | Create an account",
-  description: "Create an IssueForge account",
+  title: "IssueForge",
+  description: "Project management and issue tracking for engineering teams.",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${Inter_Font.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className={`${Inter_Font.className} antialiased`}>
         <AppShell>{children}</AppShell>

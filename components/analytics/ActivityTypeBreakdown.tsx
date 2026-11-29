@@ -6,67 +6,54 @@ type ActivityTypeBreakdownProps = {
   data: ActivityTypeItem[]
 }
 
-const TYPE_CONFIG: Record<
-  string,
-  { label: string; color: string; dotClass: string; barColor: string }
-> = {
+const TYPE_CONFIG: Record<string, { label: string; colorClass: string }> = {
   ISSUE_CREATED: {
-    label: "Issues Created",
-    color: "#10B981",
-    dotClass: "bg-emerald-400",
-    barColor: "bg-emerald-400",
+    label: "Issues created",
+    colorClass: "bg-[#299DE6]",
   },
   ISSUE_STATUS_UPDATED: {
-    label: "Status Changed",
-    color: "#F59E0B",
-    dotClass: "bg-amber-400",
-    barColor: "bg-amber-400",
+    label: "Status changed",
+    colorClass: "bg-[#EDEDED]",
   },
   COMMENT_CREATED: {
-    label: "Comments Added",
-    color: "#DDE1E5",
-    dotClass: "bg-[#DDE1E5]",
-    barColor: "bg-[#DDE1E5]",
+    label: "Comments added",
+    colorClass: "bg-[#929292]",
   },
   ISSUE_ASSIGNED: {
-    label: "Assignee Updated",
-    color: "#38BDF8",
-    dotClass: "bg-sky-400",
-    barColor: "bg-sky-400",
+    label: "Assignee updated",
+    colorClass: "bg-[#4B9CD3]",
   },
   ISSUE_UNASSIGNED: {
     label: "Unassigned",
-    color: "#94A3B8",
-    dotClass: "bg-slate-400",
-    barColor: "bg-slate-400",
+    colorClass: "bg-[#666666]",
   },
   ISSUE_TITLE_UPDATED: {
-    label: "Title Edited",
-    color: "#71717A",
-    dotClass: "bg-zinc-500",
-    barColor: "bg-zinc-500",
+    label: "Title edited",
+    colorClass: "bg-[#B8B8B8]",
   },
   ISSUE_DESCRIPTION_UPDATED: {
-    label: "Description Edited",
-    color: "#71717A",
-    dotClass: "bg-zinc-500",
-    barColor: "bg-zinc-500",
+    label: "Description edited",
+    colorClass: "bg-[#7A7A7A]",
   },
   PROJECT_MEMBER_ADDED: {
-    label: "Member Added",
-    color: "#14B8A6",
-    dotClass: "bg-teal-400",
-    barColor: "bg-teal-400",
+    label: "Member added",
+    colorClass: "bg-[#1E6FA3]",
   },
   PROJECT_MEMBER_REMOVED: {
-    label: "Member Removed",
-    color: "#F43F5E",
-    dotClass: "bg-rose-500",
-    barColor: "bg-rose-500",
+    label: "Member removed",
+    colorClass: "bg-[#525252]",
   },
 }
 
-function formatActionType(action: string): { label: string; dotClass: string; barColor: string } {
+const FALLBACK_COLORS = [
+  "bg-[#299DE6]",
+  "bg-[#EDEDED]",
+  "bg-[#929292]",
+  "bg-[#4B9CD3]",
+  "bg-[#666666]",
+]
+
+function formatActionType(action: string, index: number): { label: string; colorClass: string } {
   if (action && TYPE_CONFIG[action]) {
     return TYPE_CONFIG[action]
   }
@@ -79,8 +66,7 @@ function formatActionType(action: string): { label: string; dotClass: string; ba
 
   return {
     label: formatted,
-    dotClass: "bg-zinc-400",
-    barColor: "bg-zinc-400",
+    colorClass: FALLBACK_COLORS[index % FALLBACK_COLORS.length],
   }
 }
 
@@ -95,68 +81,78 @@ export function ActivityTypeBreakdown({ data }: ActivityTypeBreakdownProps) {
   const sorted = [...validItems].sort((a, b) => b.count - a.count)
 
   return (
-    <div className="rounded-lg border border-[#27272A] bg-[#18181B] p-5 shadow-xs">
-      <div className="border-b border-[#27272A] pb-4">
-        <h3 className="text-sm font-medium text-[#E2E8F0]">Activity Breakdown</h3>
-        <p className="mt-0.5 text-xs text-[#94A3B8]">
-          Distribution of actions performed across the board
+    <section className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+      <div className="border-b border-[#262626] px-6 py-5">
+        <h3 className="text-[15px] font-medium tracking-[-0.01em] text-[#EDEDED]">
+          Activity breakdown
+        </h3>
+        <p className="mt-1 text-[13px] text-[#929292]">
+          Distribution of actions performed across the period.
         </p>
       </div>
 
       {sorted.length === 0 || total === 0 ? (
-        <div className="flex h-48 flex-col items-center justify-center text-center">
-          <p className="text-sm text-[#94A3B8]">No activity categories recorded</p>
+        <div className="flex h-52 flex-col items-center justify-center px-6 text-center">
+          <p className="text-[14px] font-medium text-[#EDEDED]">
+            No activity categories recorded
+          </p>
+          <p className="mt-1 text-[13px] text-[#929292]">
+            Action proportions will appear once activity is logged.
+          </p>
         </div>
       ) : (
-        <div className="mt-4 space-y-4">
-          {/* Proportional horizontal segmented bar */}
-          <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#27272A]">
-            {sorted.map((item) => {
-              const rawPct = total > 0 ? (item.count / total) * 100 : 0
-              const pct = Number.isFinite(rawPct) ? Math.max(rawPct, 0) : 0
-              const cfg = formatActionType(item.type)
-              return (
-                <div
-                  key={item.type}
-                  style={{ width: `${pct}%` }}
-                  title={`${cfg.label}: ${item.count} (${pct.toFixed(1)}%)`}
-                  className={`${cfg.barColor} transition-all duration-300`}
-                />
-              )
-            })}
+        <div>
+          <div className="border-b border-[#262626] px-6 py-4">
+            <div className="flex h-2.5 w-full divide-x divide-[#151515] overflow-hidden rounded-full border border-[#262626] bg-[#101010]">
+              {sorted.map((item, idx) => {
+                const rawPct = total > 0 ? (item.count / total) * 100 : 0
+                const pct = Number.isFinite(rawPct) ? Math.max(rawPct, 0) : 0
+                const cfg = formatActionType(item.type, idx)
+                return (
+                  <div
+                    key={item.type}
+                    style={{ width: `${pct}%` }}
+                    title={`${cfg.label}: ${item.count} (${pct.toFixed(1)}%)`}
+                    className={`${cfg.colorClass} transition-all duration-200`}
+                  />
+                )
+              })}
+            </div>
           </div>
 
-          {/* List of items */}
-          <div className="space-y-2.5 pt-1">
-            {sorted.map((item) => {
+          <ul className="divide-y divide-[#262626]">
+            {sorted.map((item, idx) => {
               const rawPct = total > 0 ? (item.count / total) * 100 : 0
               const pct = Number.isFinite(rawPct) ? Math.max(rawPct, 0) : 0
-              const cfg = formatActionType(item.type)
+              const cfg = formatActionType(item.type, idx)
 
               return (
-                <div
+                <li
                   key={item.type}
-                  className="flex items-center justify-between text-xs"
+                  className="flex items-center justify-between gap-4 px-6 py-3 text-[13px] transition-colors hover:bg-[#202020]"
                 >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className={`h-2 w-2 shrink-0 rounded-full ${cfg.dotClass}`} />
-                    <span className="truncate text-[#E2E8F0] font-medium">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${cfg.colorClass}`}
+                    />
+                    <span className="truncate font-medium text-[#EDEDED]">
                       {cfg.label}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono text-[#E2E8F0]">{item.count}</span>
-                    <span className="w-10 text-right font-mono text-[#94A3B8]">
+                  <div className="flex shrink-0 items-center gap-3 font-mono text-[12px] tabular-nums">
+                    <span className="font-medium text-[#EDEDED]">{item.count}</span>
+                    <span className="w-10 text-right text-[#929292]">
                       {pct.toFixed(0)}%
                     </span>
                   </div>
-                </div>
+                </li>
               )
             })}
-          </div>
+          </ul>
         </div>
       )}
-    </div>
+    </section>
   )
 }
