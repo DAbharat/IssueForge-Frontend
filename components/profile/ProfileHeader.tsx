@@ -9,56 +9,101 @@ type ProfileHeaderProps = {
   id: string
   fullname: string
   username: string
+  email?: string
   createdAt: string
   workspaceName: Workspace[]
+  workspaceCount?: number
+  projectCount?: number
+  issueCount?: number
+  isLoadingDetails?: boolean
 }
 
-function getMemberSince(createdAt: string) {
+function getMemberSince(createdAt: string): number | null {
   const date = new Date(createdAt)
-  return Number.isNaN(date.getTime()) ? "—" : date.getFullYear()
+  if (Number.isNaN(date.getTime()) || date.getFullYear() <= 1970) {
+    return null
+  }
+  return date.getFullYear()
 }
 
 export default function ProfileHeader({
   fullname,
   username,
+  email,
   createdAt,
+  workspaceCount = 0,
+  projectCount = 0,
+  issueCount = 0,
+  isLoadingDetails = false,
 }: ProfileHeaderProps) {
   const memberSince = getMemberSince(createdAt)
   const displayName = fullname?.trim() || "User"
-  const displayUsername = username?.trim() || ""
-  const initials = displayName
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("") || "U"
+  const displayUsername = username?.trim().replace(/^@/, "") || ""
+  const initials =
+    displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("") || "U"
 
   return (
-    <header className="w-full">
-      <div className="mx-auto flex w-full max-w-96 flex-col items-center text-center sm:max-w-100 lg:max-w-110">
-        <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-[#27272A] bg-[#DDE1E5] text-[1.8rem] font-semibold text-[#000000] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] sm:h-24 sm:w-24 sm:text-[2rem] lg:h-28 lg:w-28 lg:text-[2.2rem]">
-          {initials}
+    <section
+      aria-label="Account summary"
+      className="shrink-0 overflow-hidden rounded-xl border border-[#1E1E24] bg-[#0B0B0D]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E1E24] px-5 py-4">
+        <div className="flex min-w-0 items-center gap-3.5">
+          <div
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDE1E5] text-sm font-semibold text-[#09090B]"
+          >
+            {initials}
+          </div>
+
+          <div className="min-w-0">
+            <h2 className="truncate text-[16px] font-medium tracking-[-0.01em] text-[#F4F4F5]">
+              {displayName}
+            </h2>
+            {displayUsername ? (
+              <p className="truncate text-[13px] text-[#A1A1AA]">
+                @{displayUsername}
+              </p>
+            ) : null}
+          </div>
         </div>
 
-        <div className="w-full space-y-1">
-          <h1 className="text-[1.6rem] font-semibold tracking-[-0.04em] text-[#E2E8F0] sm:text-[1.8rem] lg:text-[2rem]">
-            {displayName}
-          </h1>
-
-          {displayUsername ? (
-            <p className="text-sm text-[#94A3B8] sm:text-[0.95rem]">{displayUsername}</p>
-          ) : null}
-
-          <p className="text-sm text-[#94A3B8] sm:text-[0.95rem]">Member since {memberSince}</p>
-        </div>
-
-        <button
-          type="button"
-          className="mt-5 inline-flex w-full items-center justify-center rounded-md border border-[#A8B0BE]/30 bg-transparent px-4 py-2.5 text-sm font-medium text-[#E2E8F0] transition-colors hover:border-[#DDE1E5]/40 hover:bg-white/5 sm:mt-6 sm:text-base"
-        >
-          Edit Profile
-        </button>
+        {memberSince ? (
+          <p className="text-[13px] tabular-nums text-[#A1A1AA]">
+            Member since {memberSince}
+          </p>
+        ) : null}
       </div>
-    </header>
+
+      <dl className="grid grid-cols-1 divide-y divide-[#1E1E24] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="px-5 py-3.5">
+          <dt className="text-xs text-[#A1A1AA]">Email</dt>
+          <dd className="mt-1 truncate text-[13.5px] font-medium text-[#F4F4F5]">
+            {email?.trim() || "Not provided"}
+          </dd>
+        </div>
+
+        <div className="px-5 py-3.5">
+          <dt className="text-xs text-[#A1A1AA]">Workspaces</dt>
+          <dd className="mt-1 font-mono text-[13.5px] font-medium tabular-nums text-[#F4F4F5]">
+            {workspaceCount}
+          </dd>
+        </div>
+
+        <div className="px-5 py-3.5">
+          <dt className="text-xs text-[#A1A1AA]">Projects and issues</dt>
+          <dd className="mt-1 text-[13.5px] font-medium tabular-nums text-[#F4F4F5]">
+            {isLoadingDetails
+              ? "Loading..."
+              : `${projectCount} ${projectCount === 1 ? "project" : "projects"}, ${issueCount} ${issueCount === 1 ? "issue" : "issues"}`}
+          </dd>
+        </div>
+      </dl>
+    </section>
   )
 }

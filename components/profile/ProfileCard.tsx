@@ -142,10 +142,6 @@ export default function ProfileCard({
 
   const formattedDate = formatCreatedAt(resolvedCreatedAt)
 
-  // Visibility rules for actions:
-  // 1. Must be a workspace admin (isAdmin is true or currentUserRole is admin/owner)
-  // 2. Must not already be a member of the workspace
-  // 3. Must not be the admin themselves (current user)
   const isViewerAdmin = Boolean(
     isAdmin ||
       (currentUserRole &&
@@ -191,50 +187,53 @@ export default function ProfileCard({
     <article
       onClick={onClick}
       className={[
-        "group relative flex w-full items-center justify-between rounded-xl border border-[#27272A] bg-[#101012] p-4 text-[#E2E8F0] transition-all hover:border-[#3F3F46] hover:bg-[#18181B]",
+        "group relative flex w-full items-center justify-between rounded-xl border border-[#1E1E24] bg-[#0B0B0D] p-4 text-[#F4F4F5] transition-colors hover:border-[#2E2E36] hover:bg-[#141418]",
         onClick ? "cursor-pointer" : "",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {/* ── Left & Center: Circle avatar + user metadata ── */}
       <div className="flex min-w-0 flex-1 items-center gap-3.5 pr-3">
         {resolvedAvatar ? (
           <img
             src={resolvedAvatar}
             alt={resolvedFullname}
-            className="h-11 w-11 shrink-0 rounded-full border border-[#27272A] object-cover"
+            width={44}
+            height={44}
+            className="h-11 w-11 shrink-0 rounded-full border border-[#1E1E24] object-cover"
           />
         ) : (
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#27272A] bg-[#DDE1E5] text-xs font-semibold text-[#000000] shadow-[0_0_0_1px_rgba(255,255,255,0.06)] sm:text-sm">
+          <div
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDE1E5] text-xs font-semibold text-[#09090B] sm:text-sm"
+          >
             {resolvedInitials}
           </div>
         )}
 
         <div className="min-w-0 flex-1 space-y-0.5">
-          <div className="flex items-center gap-2 flex-wrap">
-            <p className="truncate text-sm font-semibold tracking-tight text-[#E2E8F0]">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="truncate text-sm font-medium tracking-tight text-[#F4F4F5]">
               {resolvedFullname}
             </p>
             {badge}
           </div>
 
           {resolvedUsername ? (
-            <p className="truncate text-xs font-normal text-[#94A3B8]">
+            <p className="truncate text-xs font-normal text-[#A1A1AA]">
               @{resolvedUsername}
             </p>
           ) : null}
 
           {formattedDate ? (
-            <p className="truncate text-[11px] font-normal text-[#71717A]">
+            <p className="truncate text-[11.5px] font-normal tabular-nums text-[#8E8E98]">
               {formattedDate}
             </p>
           ) : null}
         </div>
       </div>
 
-      {/* ── Right-most corner: Cancel invitation button (when pending) ── */}
       {showCancelButton && (
         <div className="shrink-0">
           <TooltipProvider delay={150}>
@@ -244,12 +243,15 @@ export default function ProfileCard({
                 onClick={handleCancel}
                 disabled={isCancelling}
                 aria-label={cancelTooltipLabel}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#27272A] bg-[#18181B] text-[#94A3B8] transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 focus:outline-none focus:ring-1 focus:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#24242A] bg-[#141418] text-[#A1A1AA] transition-colors hover:border-red-500/40 hover:bg-red-950/30 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isCancelling ? (
-                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#27272A] border-t-red-500" />
+                  <span
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#24242A] border-t-red-400"
+                  />
                 ) : (
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 )}
               </TooltipTrigger>
               <TooltipContent side="top">
@@ -260,7 +262,6 @@ export default function ProfileCard({
         </div>
       )}
 
-      {/* ── Right-most corner: Send invite button with Tooltip ── */}
       {showInviteButton && (
         <div className="shrink-0">
           <TooltipProvider delay={150}>
@@ -270,12 +271,15 @@ export default function ProfileCard({
                 onClick={handleInvite}
                 disabled={isInviting}
                 aria-label={tooltipLabel}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#27272A] bg-[#18181B] text-[#94A3B8] transition-colors hover:border-[#3F3F46] hover:bg-[#27272A] hover:text-[#E2E8F0] focus:outline-none focus:ring-1 focus:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#24242A] bg-[#141418] text-[#A1A1AA] transition-colors hover:border-[#3A3A44] hover:bg-[#1B1B21] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isInviting ? (
-                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#27272A] border-t-[#DDE1E5]" />
+                  <span
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#24242A] border-t-[#DDE1E5]"
+                  />
                 ) : (
-                  <UserPlus className="h-4 w-4" />
+                  <UserPlus className="h-4 w-4" aria-hidden="true" />
                 )}
               </TooltipTrigger>
               <TooltipContent side="top">

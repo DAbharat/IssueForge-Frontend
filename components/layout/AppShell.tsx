@@ -101,7 +101,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           isMobile={isMobile}
           onMobileSidebarToggle={() => setMobileSidebarOpen((prev) => !prev)}
         />
-        <main className="flex-1 bg-[#000000] p-6 text-[#E2E8F0]">{children}</main>
+        <main className="flex flex-1 flex-col bg-[#000000] p-6 text-[#F4F4F5]">{children}</main>
       </div>
 
       <CreateWorkspaceDialog

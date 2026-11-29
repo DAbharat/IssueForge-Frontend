@@ -18,15 +18,22 @@ function LoginContent() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
   const executedCodeRef = useRef<string | null>(null)
+  const toastedErrorRef = useRef<string | null>(null)
+
+  const errorParam = searchParams.get("error")
+  const oauthErrorMessage = errorParam
+    ? errorParam === "access_denied"
+      ? "Google sign-in was canceled."
+      : "Google sign-in was not completed."
+    : ""
+  const displayedError = errorMessage || oauthErrorMessage
 
   useEffect(() => {
-    const errorParam = searchParams.get("error")
-    if (errorParam) {
-      const msg = errorParam === "access_denied"
-        ? "Google sign-in was canceled."
-        : "Google sign-in was not completed."
-      setErrorMessage(msg)
-      toast.error("Sign in failed", msg)
+    if (errorParam && oauthErrorMessage) {
+      if (toastedErrorRef.current !== errorParam) {
+        toastedErrorRef.current = errorParam
+        toast.error("Sign in failed", oauthErrorMessage)
+      }
       return
     }
 
@@ -74,11 +81,19 @@ function LoginContent() {
           setIsSubmitting(false)
         })
     }
-  }, [searchParams, setAuthTokens, router])
+  }, [searchParams, errorParam, oauthErrorMessage, setAuthTokens, router])
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
     setErrorMessage("")
+
+    if (!email.trim() || !password) {
+      const msg = "Please enter your email address and password."
+      setErrorMessage(msg)
+      toast.warning("Missing credentials", msg)
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -117,7 +132,7 @@ function LoginContent() {
       password={password}
       showPassword={showPassword}
       isSubmitting={isSubmitting}
-      errorMessage={errorMessage}
+      errorMessage={displayedError}
       onEmailChange={setEmail}
       onPasswordChange={setPassword}
       onTogglePassword={() => setShowPassword((current) => !current)}
@@ -130,8 +145,8 @@ function LoginContent() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <main className="flex min-h-screen items-center justify-center bg-[#000000] text-[#E2E8F0]">
-        <div className="text-sm text-[#94A3B8]">Loading...</div>
+      <main className="flex min-h-screen items-center justify-center bg-[#000000] text-[#FAFAFA]">
+        <div className="text-sm text-[#A1A1AA]">Loading sign-in form...</div>
       </main>
     }>
       <LoginContent />
