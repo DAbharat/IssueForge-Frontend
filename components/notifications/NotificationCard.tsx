@@ -24,51 +24,54 @@ export interface NotificationCardProps {
   onDelete: (id: number, e: React.MouseEvent) => void;
 }
 
-function getNotificationIcon(type: string) {
+function getNotificationIcon(type: string, isUnread: boolean) {
+  const accentClass = isUnread ? "text-[#299DE6]" : "text-[#929292]";
+  const neutralClass = "text-[#929292]";
+
   switch (type) {
     case "WORKSPACE_INVITATION_RECEIVED":
     case "WORKSPACE_MEMBER_ADDED":
-      return <UserPlus className="h-4 w-4 text-[#DDE1E5]" />;
+      return <UserPlus className={`h-4 w-4 ${accentClass}`} aria-hidden="true" />;
     case "WORKSPACE_INVITATION_ACCEPTED":
-      return <UserCheck className="h-4 w-4 text-[#DDE1E5]" />;
+      return <UserCheck className={`h-4 w-4 ${accentClass}`} aria-hidden="true" />;
     case "WORKSPACE_INVITATION_DECLINED":
     case "WORKSPACE_MEMBER_REMOVED":
-      return <UserMinus className="h-4 w-4 text-[#94A3B8]" />;
+      return <UserMinus className={`h-4 w-4 ${neutralClass}`} aria-hidden="true" />;
     case "WORKSPACE_DETAILS_UPDATED":
     case "WORKSPACE_ARCHIVED":
     case "WORKSPACE_RESTORED":
     case "WORKSPACE_DELETED":
-      return <Briefcase className="h-4 w-4 text-[#94A3B8]" />;
+      return <Briefcase className={`h-4 w-4 ${neutralClass}`} aria-hidden="true" />;
     case "NEW_PROJECT_CREATED":
     case "PROJECT_DETAILS_UPDATED":
     case "PROJECT_ARCHIVED":
     case "PROJECT_RESTORED":
     case "PROJECT_DELETED":
-      return <FolderGit2 className="h-4 w-4 text-[#94A3B8]" />;
+      return <FolderGit2 className={`h-4 w-4 ${neutralClass}`} aria-hidden="true" />;
     case "PROJECT_MEMBER_ADDED":
     case "PROJECT_MEMBER_REMOVED":
-      return <Users className="h-4 w-4 text-[#94A3B8]" />;
+      return <Users className={`h-4 w-4 ${neutralClass}`} aria-hidden="true" />;
     case "PROJECT_LEAD_CHANGED":
     case "PROJECT_LEAD_ADDED":
     case "PROJECT_LEAD_REMOVED":
-      return <Shield className="h-4 w-4 text-[#DDE1E5]" />;
+      return <Shield className={`h-4 w-4 ${accentClass}`} aria-hidden="true" />;
     case "NEW_ISSUE_CREATED":
     case "ISSUE_ASSIGNED_TO_YOU":
-      return <AlertCircle className="h-4 w-4 text-[#DDE1E5]" />;
+      return <AlertCircle className={`h-4 w-4 ${accentClass}`} aria-hidden="true" />;
     case "ISSUE_STATUS_CHANGED":
-      return <CheckCircle2 className="h-4 w-4 text-[#DDE1E5]" />;
+      return <CheckCircle2 className={`h-4 w-4 ${accentClass}`} aria-hidden="true" />;
     case "ISSUE_PRIORITY_CHANGED":
     case "ISSUE_DETAILS_UPDATED":
     case "ISSUE_ASSIGNEE_REMOVED":
     case "ISSUE_ARCHIVED":
     case "ISSUE_RESTORED":
     case "ISSUE_DELETED":
-      return <AlertCircle className="h-4 w-4 text-[#94A3B8]" />;
+      return <AlertCircle className={`h-4 w-4 ${neutralClass}`} aria-hidden="true" />;
     case "ISSUE_COMMENT_ADDED":
     case "COMMENT_REPLY":
-      return <MessageSquare className="h-4 w-4 text-[#DDE1E5]" />;
+      return <MessageSquare className={`h-4 w-4 ${accentClass}`} aria-hidden="true" />;
     default:
-      return <AlertCircle className="h-4 w-4 text-[#94A3B8]" />;
+      return <AlertCircle className={`h-4 w-4 ${neutralClass}`} aria-hidden="true" />;
   }
 }
 
@@ -102,91 +105,83 @@ export function NotificationCard({
 
   return (
     <div
-      role="button"
-      tabIndex={0}
-      onClick={() => onSelect(notification)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onSelect(notification);
-        }
-      }}
-      className={`group relative flex cursor-pointer items-start gap-3 rounded-md border p-3 text-left transition-colors ${
-        isUnread
-          ? "border-[#3F3F46] bg-[#18181B] hover:border-[#52525B] hover:bg-[#202024]"
-          : "border-[#27272A]/70 bg-[#0E0E11] hover:border-[#27272A] hover:bg-[#141418]"
-      }`}
+      className={[
+        "group flex items-stretch transition-colors",
+        isUnread ? "bg-[#151515]" : "bg-[#151515]",
+      ].join(" ")}
     >
-      {/* Icon badge */}
-      <div
-        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${
-          isUnread
-            ? "border-[#3F3F46] bg-[#27272A]"
-            : "border-[#27272A]/80 bg-[#18181B]"
-        }`}
+      <button
+        type="button"
+        onClick={() => onSelect(notification)}
+        className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#202020] focus-visible:bg-[#202020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#299DE6]"
       >
-        {getNotificationIcon(notification.notification_type)}
-      </div>
+        <div
+          aria-hidden="true"
+          className={[
+            "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
+            isUnread
+              ? "border-[#299DE6]/35 bg-[#299DE6]/10"
+              : "border-[#262626] bg-[#101010]",
+          ].join(" ")}
+        >
+          {getNotificationIcon(notification.notification_type, isUnread)}
+        </div>
 
-      {/* Content */}
-      <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-1.5 min-w-0">
-            {isUnread && (
-              <span
-                aria-label="Unread"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DDE1E5]"
-              />
-            )}
-            <h4
-              className={`truncate text-xs font-medium leading-tight ${
-                isUnread ? "text-[#E2E8F0]" : "text-[#94A3B8]"
-              }`}
-            >
-              {notification.title}
-            </h4>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-1.5">
+              {isUnread && (
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#299DE6]"
+                />
+              )}
+              <h4
+                className={[
+                  "truncate text-[13px] leading-snug",
+                  isUnread
+                    ? "font-medium text-[#EDEDED]"
+                    : "font-normal text-[#929292]",
+                ].join(" ")}
+              >
+                {notification.title}
+                {isUnread && <span className="sr-only"> (unread)</span>}
+              </h4>
+            </div>
+
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#929292]">
+              {formatRelativeTime(notification.created_at)}
+            </span>
           </div>
 
-          <span className="shrink-0 text-[10px] text-[#71717A]">
-            {formatRelativeTime(notification.created_at)}
-          </span>
+          <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#929292]">
+            {notification.message}
+          </p>
         </div>
+      </button>
 
-        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#94A3B8]">
-          {notification.message}
-        </p>
-
-        {/* Action buttons (always visible on touch, hover on desktop) */}
-        <div className="mt-2.5 flex items-center justify-end gap-1.5">
-          {isUnread && (
-            <button
-              type="button"
-              title="Mark as read"
-              aria-label="Mark as read"
-              onClick={(e) => {
-                e.stopPropagation();
-                onMarkAsRead(notification.id, e);
-              }}
-              className="flex h-6 items-center gap-1 rounded border border-[#27272A] bg-[#18181B] px-1.5 text-[10px] text-[#94A3B8] transition-colors hover:border-[#3F3F46] hover:bg-[#27272A] hover:text-[#E2E8F0]"
-            >
-              <Check className="h-3 w-3" />
-              <span>Mark read</span>
-            </button>
-          )}
-
+      <div className="flex shrink-0 items-center gap-1 border-l border-[#262626] px-2">
+        {isUnread && (
           <button
             type="button"
-            title="Delete notification"
-            aria-label="Delete notification"
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete(notification.id, e);
-            }}
-            className="flex h-6 w-6 items-center justify-center rounded border border-transparent text-[#71717A] transition-colors hover:border-[#27272A] hover:bg-[#18181B] hover:text-[#E2E8F0]"
+            title="Mark as read"
+            aria-label={`Mark "${notification.title}" as read`}
+            onClick={(e) => onMarkAsRead(notification.id, e)}
+            className="flex h-7 w-7 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
           >
-            <Trash2 className="h-3 w-3" />
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-        </div>
+        )}
+
+        <button
+          type="button"
+          title="Delete notification"
+          aria-label={`Delete "${notification.title}"`}
+          onClick={(e) => onDelete(notification.id, e)}
+          className="flex h-7 w-7 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-red-950/40 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+        >
+          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );
