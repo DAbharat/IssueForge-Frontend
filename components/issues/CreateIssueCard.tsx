@@ -10,11 +10,15 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import type { Label } from "@/services/labels.service"
-
-// ─── Types ────────────────────────────────────────────────────────────────────
+import {
+  ISSUE_PRIORITY_LABELS,
+  IssuePriorityBars,
+  IssueStatusIndicator,
+  type IssuePriorityValue,
+} from "./issue-indicators"
 
 export type CreateIssueMember = {
-  /** The user's numeric/string ID — sent to the backend as assigned_to */
+  /** The user's numeric/string ID sent to the backend as assigned_to */
   id: string | number
   /** Display name shown in the dropdown */
   name: string
@@ -25,7 +29,7 @@ export type CreateIssuePayload = {
   description: string
   /** undefined means Unassigned */
   assigned_to?: string | number
-  /** Always "TODO" — fixed at creation time */
+  /** Always "TODO" at creation time */
   status: "TODO"
   priority: "LOW" | "MEDIUM" | "HIGH"
   label_ids?: Array<string | number>
@@ -40,27 +44,9 @@ export type CreateIssueCardProps = {
   onCancel: () => void
   /** Disables the form while the parent is saving */
   isSubmitting?: boolean
-  /** Project labels available to assign after issue creation */
+  /** Project labels available to assign on creation */
   labels?: Label[]
 }
-
-// ─── Constants ────────────────────────────────────────────────────────────────
-
-type Priority = "LOW" | "MEDIUM" | "HIGH"
-
-const PRIORITY_LABELS: Record<Priority, string> = {
-  LOW: "Low",
-  MEDIUM: "Medium",
-  HIGH: "High",
-}
-
-const PRIORITY_DOTS: Record<Priority, string> = {
-  LOW: "bg-[#71717A]",
-  MEDIUM: "bg-[#CA8A04]",
-  HIGH: "bg-[#EF4444]",
-}
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function CreateIssueCard({
   members,
@@ -72,8 +58,10 @@ export default function CreateIssueCard({
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
   const [assigneeId, setAssigneeId] = useState<string>("unassigned")
-  const [priority, setPriority] = useState<Priority>("LOW")
-  const [selectedLabelIds, setSelectedLabelIds] = useState<Array<string | number>>([])
+  const [priority, setPriority] = useState<IssuePriorityValue>("LOW")
+  const [selectedLabelIds, setSelectedLabelIds] = useState<
+    Array<string | number>
+  >([])
 
   const canSubmit =
     title.trim().length >= 8 &&
@@ -86,8 +74,7 @@ export default function CreateIssueCard({
     onSubmit({
       title: title.trim(),
       description: description.trim(),
-      assigned_to:
-        assigneeId === "unassigned" ? undefined : assigneeId,
+      assigned_to: assigneeId === "unassigned" ? undefined : assigneeId,
       status: "TODO",
       priority,
       label_ids: selectedLabelIds,
@@ -95,64 +82,63 @@ export default function CreateIssueCard({
   }
 
   return (
-    <div className="w-full rounded-xl border border-[#27272A] bg-[#101012]">
-      {/* ── Header ── */}
-      <div className="border-b border-[#27272A] px-5 py-4">
-        <p className="text-sm font-semibold text-[#E2E8F0]">Create issue</p>
-        <p className="mt-0.5 text-xs text-[#94A3B8]">
+    <div className="w-full overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+      <div className="border-b border-[#262626] px-6 py-5">
+        <h2 className="text-[15px] font-medium tracking-[-0.01em] text-[#EDEDED]">
+          Create issue
+        </h2>
+        <p className="mt-1 text-[13px] text-[#929292]">
           Fill in the details below to open a new issue.
         </p>
       </div>
 
-      {/* ── Body ── */}
-      <div className="space-y-5 px-5 py-5">
-        {/* Title */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-[#94A3B8]">
-            Title <span className="text-[#EF4444]">*</span>
+      <div className="space-y-5 px-6 py-5">
+        <div className="space-y-2">
+          <label
+            htmlFor="create-issue-title"
+            className="block text-[13px] font-medium text-[#EDEDED]"
+          >
+            Title <span className="text-red-400" aria-hidden="true">*</span>
           </label>
           <input
+            id="create-issue-title"
             type="text"
+            required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             disabled={isSubmitting}
-            placeholder="e.g. Fix login bug"
-            className={[
-              "w-full rounded-md border border-[#27272A] bg-[#18181B]",
-              "px-3 py-2 text-sm text-[#E2E8F0] placeholder:text-[#52525B]",
-              "outline-none transition-colors",
-              "focus:border-[#3F3F46]",
-              "disabled:opacity-50 disabled:cursor-not-allowed",
-            ].join(" ")}
+            placeholder="e.g. Fix authentication redirect loop"
+            className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
           />
+          <p className="text-[12px] text-[#929292]">Minimum 8 characters.</p>
         </div>
 
-        {/* Description */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-[#94A3B8]">
-            Description
+        <div className="space-y-2">
+          <label
+            htmlFor="create-issue-description"
+            className="block text-[13px] font-medium text-[#EDEDED]"
+          >
+            Description <span className="text-red-400" aria-hidden="true">*</span>
           </label>
           <textarea
+            id="create-issue-description"
+            required
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             disabled={isSubmitting}
-            placeholder="Describe the issue…"
-            style={{ height: "110px" }}
-            className={[
-              "w-full resize-none rounded-md border border-[#27272A] bg-[#18181B]",
-              "px-3 py-2 text-sm text-[#E2E8F0] placeholder:text-[#52525B]",
-              "outline-none transition-colors leading-relaxed",
-              "focus:border-[#3F3F46]",
-              "disabled:opacity-50 disabled:cursor-not-allowed",
-            ].join(" ")}
+            placeholder="Describe steps to reproduce, context, and expected outcome..."
+            rows={4}
+            className="w-full resize-none rounded-lg border border-[#262626] bg-[#101010] px-3 py-2.5 text-[13px] leading-relaxed text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
           />
+          <p className="text-[12px] text-[#929292]">Minimum 10 characters.</p>
         </div>
 
-        {/* ── Two-column row: Assignee + Priority ── */}
-        <div className="grid grid-cols-2 gap-4">
-          {/* Assignee */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#94A3B8]">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
+            <label
+              htmlFor="create-issue-assignee"
+              className="block text-[13px] font-medium text-[#EDEDED]"
+            >
               Assignee
             </label>
             <Select
@@ -160,22 +146,30 @@ export default function CreateIssueCard({
               onValueChange={(v) => setAssigneeId(v ?? "unassigned")}
               disabled={isSubmitting}
             >
-              <SelectTrigger className="h-9 w-full border-[#27272A] bg-[#18181B] text-xs font-medium text-[#E2E8F0] hover:border-[#3F3F46] focus:ring-[#DDE1E5]/40">
-                <SelectValue placeholder="Select member" />
+              <SelectTrigger
+                id="create-issue-assignee"
+                className="h-10 w-full cursor-pointer rounded-lg border-[#262626] bg-[#101010] text-xs font-medium text-[#EDEDED] hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+              >
+                <SelectValue placeholder="Select member">
+                  {assigneeId === "unassigned"
+                    ? "Unassigned"
+                    : members.find((m) => String(m.id) === assigneeId)?.name ??
+                      "Select member"}
+                </SelectValue>
               </SelectTrigger>
-              <SelectContent className="border-[#27272A] bg-[#18181B]">
+              <SelectContent className="rounded-xl border-[#262626] bg-[#151515] text-[#EDEDED]">
                 {members.map((m) => (
                   <SelectItem
                     key={m.id}
                     value={String(m.id)}
-                    className="text-xs text-[#E2E8F0] focus:bg-[#27272A] focus:text-[#E2E8F0]"
+                    className="cursor-pointer rounded-lg text-xs text-[#EDEDED] focus:bg-[#202020] focus:text-[#EDEDED]"
                   >
                     {m.name}
                   </SelectItem>
                 ))}
                 <SelectItem
                   value="unassigned"
-                  className="text-xs text-[#94A3B8] focus:bg-[#27272A] focus:text-[#E2E8F0]"
+                  className="cursor-pointer rounded-lg text-xs text-[#929292] focus:bg-[#202020] focus:text-[#EDEDED]"
                 >
                   Unassigned
                 </SelectItem>
@@ -183,78 +177,92 @@ export default function CreateIssueCard({
             </Select>
           </div>
 
-          {/* Priority */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#94A3B8]">
+          <div className="space-y-2">
+            <label
+              htmlFor="create-issue-priority"
+              className="block text-[13px] font-medium text-[#EDEDED]"
+            >
               Priority
             </label>
             <Select
               value={priority}
-              onValueChange={(v) => setPriority((v ?? "LOW") as Priority)}
+              onValueChange={(v) => setPriority((v ?? "LOW") as IssuePriorityValue)}
               disabled={isSubmitting}
             >
-              <SelectTrigger className="h-9 w-full border-[#27272A] bg-[#18181B] text-xs font-medium text-[#E2E8F0] hover:border-[#3F3F46] focus:ring-[#DDE1E5]/40">
+              <SelectTrigger
+                id="create-issue-priority"
+                className="h-10 w-full cursor-pointer rounded-lg border-[#262626] bg-[#101010] text-xs font-medium text-[#EDEDED] hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+              >
                 <span className="flex items-center gap-2">
-                  <span
-                    className={`inline-block h-2 w-2 shrink-0 rounded-full ${PRIORITY_DOTS[priority]}`}
-                  />
-                  <SelectValue />
+                  <IssuePriorityBars priority={priority} />
+                  <SelectValue>{ISSUE_PRIORITY_LABELS[priority]}</SelectValue>
                 </span>
               </SelectTrigger>
-              <SelectContent className="border-[#27272A] bg-[#18181B]">
-                {(Object.keys(PRIORITY_LABELS) as Priority[]).map((key) => (
-                  <SelectItem
-                    key={key}
-                    value={key}
-                    className="text-xs text-[#E2E8F0] focus:bg-[#27272A] focus:text-[#E2E8F0]"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className={`inline-block h-2 w-2 shrink-0 rounded-full ${PRIORITY_DOTS[key]}`}
-                      />
-                      {PRIORITY_LABELS[key]}
-                    </span>
-                  </SelectItem>
-                ))}
+              <SelectContent className="rounded-xl border-[#262626] bg-[#151515] text-[#EDEDED]">
+                {(Object.keys(ISSUE_PRIORITY_LABELS) as IssuePriorityValue[]).map(
+                  (key) => (
+                    <SelectItem
+                      key={key}
+                      value={key}
+                      className="cursor-pointer rounded-lg text-xs text-[#EDEDED] focus:bg-[#202020] focus:text-[#EDEDED]"
+                    >
+                      <span className="flex items-center gap-2">
+                        <IssuePriorityBars priority={key} />
+                        <span>{ISSUE_PRIORITY_LABELS[key]}</span>
+                      </span>
+                    </SelectItem>
+                  )
+                )}
               </SelectContent>
             </Select>
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <label className="flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
-            <Tag className="h-3.5 w-3.5" />
-            Labels
-          </label>
+        <div className="space-y-2">
+          <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#EDEDED]">
+            <Tag className="h-3.5 w-3.5 text-[#929292]" aria-hidden="true" />
+            <span>Labels</span>
+          </span>
           {labels.length === 0 ? (
-            <p className="rounded-md border border-dashed border-[#27272A] px-3 py-2 text-xs text-[#52525B]">
+            <p className="rounded-lg border border-dashed border-[#262626] bg-[#101010] px-3.5 py-2.5 text-[12.5px] text-[#929292]">
               No project labels available. Create labels in Project Settings.
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2 rounded-md border border-[#27272A] bg-[#18181B] p-3">
+            <div className="flex flex-wrap gap-2 rounded-lg border border-[#262626] bg-[#101010] p-3">
               {labels.map((label) => {
-                const selected = selectedLabelIds.some((id) => String(id) === String(label.id))
+                const selected = selectedLabelIds.some(
+                  (id) => String(id) === String(label.id)
+                )
                 return (
                   <button
                     key={label.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => {
                       setSelectedLabelIds((current) =>
                         selected
-                          ? current.filter((id) => String(id) !== String(label.id))
+                          ? current.filter(
+                              (id) => String(id) !== String(label.id)
+                            )
                           : [...current, label.id]
                       )
                     }}
                     disabled={isSubmitting}
                     className={[
-                      "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                      "inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-50",
                       selected
-                        ? "border-[#DDE1E5] bg-[#DDE1E5]/15 text-[#E2E8F0]"
-                        : "border-[#27272A] bg-transparent text-[#94A3B8] hover:border-[#3F3F46] hover:text-[#E2E8F0]",
+                        ? "border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED]"
+                        : "border-[#262626] bg-[#151515] text-[#929292] hover:border-[#666666] hover:text-[#EDEDED]",
                     ].join(" ")}
                   >
-                    {label.color && <span className="h-2 w-2 rounded-full" style={{ backgroundColor: label.color }} />}
-                    {label.name}
+                    {label.color && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: label.color }}
+                      />
+                    )}
+                    <span>{label.name}</span>
                   </button>
                 )
               })}
@@ -262,37 +270,26 @@ export default function CreateIssueCard({
           )}
         </div>
 
-        {/* Status — read-only, always TODO */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-[#94A3B8]">Status</label>
-          <div
-            className={[
-              "flex h-9 w-full items-center justify-between rounded-md",
-              "border border-[#27272A] bg-[#18181B] px-3",
-              "cursor-not-allowed opacity-60",
-            ].join(" ")}
-          >
-            <span className="flex items-center gap-2 text-xs font-medium text-[#E2E8F0]">
-              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#71717A]" />
-              Todo
+        <div className="space-y-2">
+          <span className="block text-[13px] font-medium text-[#EDEDED]">
+            Initial status
+          </span>
+          <div className="flex h-10 w-full cursor-not-allowed items-center justify-between rounded-lg border border-[#262626] bg-[#101010] px-3 opacity-70 sm:h-9">
+            <span className="flex items-center gap-2 text-xs font-medium text-[#EDEDED]">
+              <IssueStatusIndicator status="TODO" />
+              <span>Todo</span>
             </span>
-            <Lock className="h-3 w-3 text-[#52525B]" />
+            <Lock className="h-3.5 w-3.5 text-[#929292]" aria-hidden="true" />
           </div>
         </div>
       </div>
 
-      {/* ── Footer actions ── */}
-      <div className="flex items-center justify-end gap-2 border-t border-[#27272A] px-5 py-4">
+      <div className="flex items-center justify-end gap-2.5 border-t border-[#262626] px-6 py-4">
         <button
           type="button"
           onClick={onCancel}
           disabled={isSubmitting}
-          className={[
-            "inline-flex items-center justify-center rounded-md px-4 py-2",
-            "border border-[#27272A] bg-transparent text-xs font-medium text-[#94A3B8]",
-            "transition-colors hover:border-[#3F3F46] hover:text-[#E2E8F0]",
-            "disabled:opacity-40 disabled:cursor-not-allowed",
-          ].join(" ")}
+          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
         >
           Cancel
         </button>
@@ -301,14 +298,9 @@ export default function CreateIssueCard({
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className={[
-            "inline-flex items-center justify-center rounded-md px-4 py-2",
-            "border border-[#3F3F46] bg-[#27272A] text-xs font-medium text-[#E2E8F0]",
-            "transition-colors hover:bg-[#3F3F46] hover:text-white",
-            "disabled:opacity-40 disabled:cursor-not-allowed",
-          ].join(" ")}
+          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
         >
-          {isSubmitting ? "Creating…" : "Create issue"}
+          {isSubmitting ? "Creating..." : "Create issue"}
         </button>
       </div>
     </div>

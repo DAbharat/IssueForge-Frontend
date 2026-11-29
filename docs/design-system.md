@@ -181,7 +181,7 @@ Use it for:
 #929292
 ```
 
-This is the secondary text color (`#929292`, `5.87:1` on `#151515`, `5.24:1` on `#202020` — passing WCAG AA `4.5:1`).
+This is the secondary text color (`#929292`, `5.87:1` on `#151515`, `5.24:1` on `#202020`, passing WCAG AA `4.5:1`).
 
 Use it for:
 
@@ -284,13 +284,15 @@ Primary action styling depends on the surface's single focal point:
 
 ### Primary Submit / Key Accent CTAs
 
-Inside cards and primary headers, the single primary focal action uses Sky Blue (`#299DE6`) paired with `#101010` dark text (`6.40:1` WCAG AA contrast):
+Inside cards and primary headers, the single primary focal action uses a matte sky-tinted obsidian surface (`bg-[#299DE6]/15`, `border-[#299DE6]/50`) paired with `#EDEDED` primary text (`12.76:1` WCAG AAA contrast resting, `11.05:1` on hover) so buttons integrate smoothly into dark matte surfaces without harsh inverted color blocks:
 
 ```text
-bg-[#299DE6]
-text-[#101010]
+border border-[#299DE6]/50
+bg-[#299DE6]/15
+text-[#EDEDED]
 font-medium
-hover:brightness-110
+hover:border-[#299DE6]
+hover:bg-[#299DE6]/25
 focus-visible:ring-2 focus-visible:ring-[#299DE6]
 ```
 
@@ -1116,7 +1118,7 @@ When implementing a new screen or component:
 2. Purple and indigo shades are strictly forbidden across the entire product.
 3. Use `#101010` as the primary application canvas and `#111111` for the sidebar and top bar.
 4. Use structured cards (`#151515`, `rounded-xl`, `1px` `#262626` borders and internal row/column dividers, flat matte) for grouped settings, matrices, forms, and summaries.
-5. Use `#202020` for hover fills, active sidebar items, and secondary buttons, and `#299DE6` (with `#101010` text on filled CTAs) for active toggles, primary CTAs, active tab markers, and focus rings.
+5. Use `#202020` for hover fills, active sidebar items, and secondary buttons; use subtle sky-tinted primary buttons (`border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED]`, hover `border-[#299DE6] bg-[#299DE6]/25`) and `#299DE6` for active toggles, active tab markers, subtle status indicators, and focus rings. Avoid loud multi-color pill clusters or harsh inverted neon CTAs; keep resting borders unified at `#262626` (hovering to `#666666`).
 6. Use `#EDEDED` (primary text), `#929292` (secondary text & placeholders, `5.87:1` on `#151515`), and `#666666` (subtle icons & non-text borders, `3.18:1` on `#151515`).
 7. Strictly no gradients, glassmorphism, drop shadows on resting cards, or glowing accents in the real system.
 8. Use `font-medium` (500) restrained typography with tight negative tracking (`-0.02em` on page titles, `-0.01em` on card titles); avoid oversized display headings or decorative uppercase eyebrows.

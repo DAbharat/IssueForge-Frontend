@@ -54,7 +54,7 @@ export default function RestoreConfirmationDialog({
             type="button"
             onClick={onConfirm}
             disabled={isRestoring}
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-9 items-center justify-center rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isRestoring ? "Restoring..." : "Restore item"}
           </button>

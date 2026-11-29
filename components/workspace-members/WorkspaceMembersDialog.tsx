@@ -186,7 +186,7 @@ function ConfirmDialog({
               "inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-50",
               confirmVariant === "danger"
                 ? "border border-red-500/40 bg-red-950/50 text-red-200 hover:bg-red-950/80"
-                : "bg-[#299DE6] text-[#101010] hover:brightness-110",
+                : "border border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED] hover:border-[#299DE6] hover:bg-[#299DE6]/25",
             ].join(" ")}
           >
             {isLoading ? "Please wait..." : confirmLabel}
@@ -305,7 +305,7 @@ export default function WorkspaceMembersDialog({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search members..."
                 autoFocus
-                className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25"
+                className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25"
               />
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function WorkspaceMembersDialog({
                           "shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium",
                           member.status === "pending"
                             ? "border-[#262626] bg-[#202020] text-[#929292]"
-                            : "border-emerald-500/30 bg-emerald-950/30 text-emerald-300",
+                            : "border-[#262626] bg-[#202020] text-[#EDEDED]",
                         ].join(" ")}
                       >
                         {member.status === "pending" ? "Pending" : "Active"}

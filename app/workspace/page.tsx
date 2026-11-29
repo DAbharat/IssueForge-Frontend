@@ -462,7 +462,7 @@ function WorkspaceContent() {
                 <button
                   type="button"
                   onClick={() => setShowCreateProject(true)}
-                  className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
+                  className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   <span>Create project</span>
@@ -481,7 +481,7 @@ function WorkspaceContent() {
                     placeholder="Search projects..."
                     value={projectSearch}
                     onChange={(e) => setProjectSearch(e.target.value)}
-                    className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-4 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+                    className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-4 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
                   />
                 </div>
               </div>

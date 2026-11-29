@@ -92,7 +92,7 @@ export default function ProjectOverview({
             <button
               type="button"
               onClick={onCreateIssue}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Create issue</span>

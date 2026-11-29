@@ -39,7 +39,7 @@ export default function ArchiveSearch({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={getPlaceholder()}
-        className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-9 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+        className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-9 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
       />
       {value ? (
         <button

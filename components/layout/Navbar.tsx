@@ -1,13 +1,13 @@
 "use client"
 
 import React, { useCallback, useEffect, useRef, useState } from "react"
-import { LogOut, PanelLeft, Search, User2, X } from "lucide-react"
+import { LogOut, PanelLeft, Search, User2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 import WorkspaceSwitcher, {
   type WorkspaceSwitcherItem,
 } from "@/components/layout/WorkspaceSwitcher"
-import ProfileCard from "@/components/profile/ProfileCard"
+import { UserSearchDialog } from "@/components/layout/UserSearchDialog"
 import { searchUsers, type SearchUserResult } from "@/services/account.service"
 import { listWorkspaceMembers } from "@/services/workspaceMembers.service"
 import {
@@ -86,6 +86,7 @@ export default function Navbar({
   const [searchQuery, setSearchQuery] = useState("")
   const debouncedQuery = useDebounce(searchQuery, 350)
   const [isLoading, setIsLoading] = useState(false)
+  const [searchError, setSearchError] = useState<string | null>(null)
   const [results, setResults] = useState<SearchUserResult[]>([])
   const [hasSearched, setHasSearched] = useState(false)
   const [workspaceMemberIds, setWorkspaceMemberIds] = useState<Set<string>>(
@@ -101,7 +102,7 @@ export default function Navbar({
     string | number | null
   >(null)
 
-  const searchInputRef = useRef<HTMLInputElement>(null)
+  const searchTriggerRef = useRef<HTMLButtonElement>(null)
   const lastExecutedQueryRef = useRef<string>("")
   const searchAbortRef = useRef<AbortController | null>(null)
 
@@ -123,7 +124,9 @@ export default function Navbar({
     setResults([])
     setHasSearched(false)
     setIsLoading(false)
+    setSearchError(null)
     lastExecutedQueryRef.current = ""
+    requestAnimationFrame(() => searchTriggerRef.current?.focus())
   }, [])
 
   useEffect(() => {
@@ -167,13 +170,6 @@ export default function Navbar({
       cancelled = true
     }
   }, [isSearchOpen, activeWorkspaceId])
-
-  useEffect(() => {
-    if (isSearchOpen) {
-      const timer = setTimeout(() => searchInputRef.current?.focus(), 60)
-      return () => clearTimeout(timer)
-    }
-  }, [isSearchOpen])
 
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
@@ -220,6 +216,7 @@ export default function Navbar({
 
     lastExecutedQueryRef.current = trimmed
     setIsLoading(true)
+    setSearchError(null)
     setHasSearched(true)
 
     try {
@@ -227,9 +224,12 @@ export default function Navbar({
       if (!controller.signal.aborted) {
         setResults(Array.isArray(users) ? users : [])
       }
-    } catch {
+    } catch (error) {
       if (!controller.signal.aborted) {
         setResults([])
+        setSearchError(
+          error instanceof Error ? error.message : "Failed to search users."
+        )
       }
     } finally {
       if (!controller.signal.aborted) {
@@ -245,18 +245,40 @@ export default function Navbar({
     executeSearch(trimmed)
   }, [debouncedQuery, isSearchOpen, executeSearch])
 
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault()
-      const trimmed = searchQuery.trim()
-      if (trimmed) {
-        executeSearch(trimmed)
+  const handleSearchQueryChange = useCallback((next: string) => {
+    setSearchQuery(next)
+    if (!next.trim()) {
+      if (searchAbortRef.current) {
+        searchAbortRef.current.abort()
+        searchAbortRef.current = null
       }
-    } else if (e.key === "Escape") {
-      e.preventDefault()
-      closeSearchModal()
+      setResults([])
+      setHasSearched(false)
+      setIsLoading(false)
+      setSearchError(null)
+      lastExecutedQueryRef.current = ""
     }
-  }
+  }, [])
+
+  const handleClearSearch = useCallback(() => {
+    if (searchAbortRef.current) {
+      searchAbortRef.current.abort()
+      searchAbortRef.current = null
+    }
+    setSearchQuery("")
+    setResults([])
+    setHasSearched(false)
+    setIsLoading(false)
+    setSearchError(null)
+    lastExecutedQueryRef.current = ""
+  }, [])
+
+  const handleSubmitSearch = useCallback(() => {
+    const trimmed = searchQuery.trim()
+    if (trimmed) {
+      executeSearch(trimmed)
+    }
+  }, [executeSearch, searchQuery])
 
   const handleSendInvite = async (
     userId: string | number,
@@ -366,10 +388,11 @@ export default function Navbar({
 
         <div className="flex w-full justify-end sm:justify-center">
           <button
+            ref={searchTriggerRef}
             type="button"
             onClick={() => setIsSearchOpen(true)}
             aria-label="Search users"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#262626] bg-[#151515] text-[#929292] transition-colors hover:border-[#666666] hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] sm:w-full sm:justify-between sm:px-3"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#262626] bg-[#151515] text-[#929292] transition-colors hover:border-[#666666] hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] sm:w-full sm:justify-between sm:px-3"
           >
             <span className="flex min-w-0 items-center gap-2">
               <Search
@@ -444,175 +467,27 @@ export default function Navbar({
         </div>
       </header>
 
-      {isSearchOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 sm:pt-20"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeSearchModal()
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Search users"
-            className="flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#262626] bg-[#151515] shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
-          >
-            <div className="flex items-center border-b border-[#262626] bg-[#111111] px-4 py-3">
-              <Search
-                className="h-4 w-4 shrink-0 text-[#666666]"
-                aria-hidden="true"
-              />
-              <input
-                ref={searchInputRef}
-                type="text"
-                aria-label="Search users by name or username"
-                value={searchQuery}
-                onChange={(e) => {
-                  const next = e.target.value
-                  setSearchQuery(next)
-                  if (!next.trim()) {
-                    if (searchAbortRef.current) {
-                      searchAbortRef.current.abort()
-                      searchAbortRef.current = null
-                    }
-                    setResults([])
-                    setHasSearched(false)
-                    setIsLoading(false)
-                    lastExecutedQueryRef.current = ""
-                  }
-                }}
-                onKeyDown={handleInputKeyDown}
-                placeholder="Search users by name or username..."
-                className="ml-3 flex-1 bg-transparent text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] focus:outline-none"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  aria-label="Clear search query"
-                  onClick={() => {
-                    if (searchAbortRef.current) {
-                      searchAbortRef.current.abort()
-                      searchAbortRef.current = null
-                    }
-                    setSearchQuery("")
-                    setResults([])
-                    setHasSearched(false)
-                    setIsLoading(false)
-                    lastExecutedQueryRef.current = ""
-                    searchInputRef.current?.focus()
-                  }}
-                  className="mr-2 flex h-7 w-7 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              )}
-
-              <button
-                type="button"
-                aria-label="Close search dialog"
-                onClick={closeSearchModal}
-                className="flex h-7 items-center justify-center rounded-md border border-[#262626] bg-[#202020] px-2 text-[11px] font-medium text-[#929292] transition-colors hover:border-[#666666] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
-              >
-                ESC
-              </button>
-            </div>
-
-            <div className="max-h-[460px] min-h-[160px] space-y-2.5 overflow-y-auto p-3.5 [scrollbar-width:thin] [scrollbar-color:#3F3F46_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#3F3F46]">
-              {isLoading ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#262626] border-t-[#299DE6]" />
-                  <p className="mt-3 text-xs text-[#929292]">
-                    Searching users...
-                  </p>
-                </div>
-              ) : !hasSearched && results.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <Search
-                    className="h-6 w-6 text-[#666666]"
-                    aria-hidden="true"
-                  />
-                  <p className="mt-2.5 text-xs text-[#929292]">
-                    Type a name or username to search users across IssueForge.
-                  </p>
-                </div>
-              ) : hasSearched && results.length === 0 ? (
-                <div className="py-12 text-center text-xs text-[#929292]">
-                  No users found matching &ldquo;
-                  <span className="text-[#EDEDED]">{searchQuery}</span>&rdquo;.
-                </div>
-              ) : (
-                results.map((user) => {
-                  const isMember = workspaceMemberIds.has(String(user.id))
-                  const isPending = pendingInvitationsMap.has(String(user.id))
-                  const invitationId = pendingInvitationsMap.get(String(user.id))
-                  const isSelf =
-                    profile?.id !== undefined &&
-                    String(user.id) === String(profile.id)
-
-                  return (
-                    <ProfileCard
-                      key={user.id}
-                      user={{
-                        id: user.id,
-                        fullname: user.fullname,
-                        username: user.username,
-                        created_at: user.created_at,
-                      }}
-                      isAdmin={isAdmin}
-                      currentUserRole={activeWorkspace?.role}
-                      isAlreadyMember={isMember}
-                      isInWorkspace={isMember}
-                      isCurrentUser={isSelf}
-                      isPendingInvite={isPending}
-                      onInvite={() =>
-                        handleSendInvite(
-                          user.id,
-                          user.fullname || user.username
-                        )
-                      }
-                      onCancelInvite={() => {
-                        if (invitationId !== undefined) {
-                          handleCancelInvite(
-                            user.id,
-                            invitationId,
-                            user.fullname || user.username
-                          )
-                        }
-                      }}
-                      isInviting={invitingUserId === user.id}
-                      isCancelling={cancellingUserId === user.id}
-                    />
-                  )
-                })
-              )}
-            </div>
-
-            <div className="flex items-center justify-between border-t border-[#262626] bg-[#111111] px-4 py-2.5 text-[11px] text-[#929292]">
-              <div className="flex items-center gap-3">
-                <span>
-                  <kbd className="rounded border border-[#262626] bg-[#202020] px-1.5 py-0.5 text-[10px] text-[#EDEDED]">
-                    ↵
-                  </kbd>{" "}
-                  to search
-                </span>
-                <span>
-                  <kbd className="rounded border border-[#262626] bg-[#202020] px-1.5 py-0.5 text-[10px] text-[#EDEDED]">
-                    ESC
-                  </kbd>{" "}
-                  to close
-                </span>
-              </div>
-
-              {results.length > 0 && (
-                <span>
-                  {results.length} {results.length === 1 ? "result" : "results"}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      <UserSearchDialog
+        isOpen={isSearchOpen}
+        query={searchQuery}
+        results={results}
+        hasSearched={hasSearched}
+        isLoading={isLoading}
+        error={searchError}
+        activeWorkspaceName={activeWorkspace?.name || workspaceName}
+        isAdmin={isAdmin}
+        currentUserId={profile?.id}
+        workspaceMemberIds={workspaceMemberIds}
+        pendingInvitationsMap={pendingInvitationsMap}
+        invitingUserId={invitingUserId}
+        cancellingUserId={cancellingUserId}
+        onQueryChange={handleSearchQueryChange}
+        onClear={handleClearSearch}
+        onSubmitSearch={handleSubmitSearch}
+        onClose={closeSearchModal}
+        onInvite={handleSendInvite}
+        onCancelInvite={handleCancelInvite}
+      />
 
       <AlertDialog
         open={isLogoutDialogOpen}

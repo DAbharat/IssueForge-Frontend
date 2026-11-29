@@ -104,7 +104,7 @@ export default function WorkspaceDetails({
             value={name}
             onChange={(e) => setName(e.target.value)}
             disabled={!isEditing}
-            className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13.5px] text-[#EDEDED] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:border-[#262626] disabled:bg-[#101010] disabled:text-[#EDEDED]"
+            className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13.5px] text-[#EDEDED] transition-colors enabled:hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:border-[#262626] disabled:bg-[#101010] disabled:text-[#EDEDED]"
           />
         </div>
 
@@ -127,7 +127,7 @@ export default function WorkspaceDetails({
             onChange={(e) => setDescription(e.target.value)}
             disabled={!isEditing}
             placeholder="Describe what your team manages in this workspace"
-            className="w-full resize-none rounded-lg border border-[#666666] bg-[#101010] px-3 py-2.5 text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:border-[#262626] disabled:bg-[#101010] disabled:text-[#929292]"
+            className="w-full resize-none rounded-lg border border-[#262626] bg-[#101010] px-3 py-2.5 text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] transition-colors enabled:hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:border-[#262626] disabled:bg-[#101010] disabled:text-[#929292]"
           />
         </div>
 
@@ -193,7 +193,7 @@ export default function WorkspaceDetails({
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving || !name.trim()}
-                className="inline-flex h-10 items-center rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:opacity-50 sm:h-9"
+                className="inline-flex h-10 items-center rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:opacity-50 sm:h-9"
               >
                 {isSaving ? "Saving..." : "Save changes"}
               </button>

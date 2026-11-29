@@ -105,7 +105,7 @@ export default function WorkspaceMembersCard({
                     <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[#929292]">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#299DE6]"
                       />
                       Active
                     </span>

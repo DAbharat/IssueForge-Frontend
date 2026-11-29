@@ -65,7 +65,7 @@ export function NotificationPopover() {
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#299DE6] px-1 text-[9.5px] font-semibold leading-none text-[#101010] ring-2 ring-[#111111]"
+            className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-[#299DE6]/60 bg-[#151515] px-1 text-[9.5px] font-semibold leading-none text-[#299DE6] ring-2 ring-[#111111]"
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>

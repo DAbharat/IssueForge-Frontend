@@ -4,24 +4,12 @@ import { Check, CornerDownLeft, Pencil, Trash2, X } from "lucide-react"
 import { useState, type ReactNode } from "react"
 import type { Attachment } from "@/services/attachments.service"
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export type CommentCardProps = {
-  /** Author's display name */
   authorName: string
-  /** Author's username — shown as @handle */
   authorUsername: string
-  /** Two-letter initials rendered inside the avatar circle */
   authorInitials: string
-  /** Optional avatar image URL; falls back to initials when absent */
   authorAvatar?: string
-  /** The comment body text */
   content: string
-  /**
-   * Pre-formatted relative time string.
-   * The parent/hook is responsible for formatting (e.g. "1 hr ago", "2 days ago").
-   * This component is purely presentational.
-   */
   relativeTime: string
   commentId: string | number
   isAuthor?: boolean
@@ -33,13 +21,10 @@ export type CommentCardProps = {
   onToggleReplies?: () => void
   replyComposer?: ReactNode
   children?: ReactNode
-  /** Called when the user clicks the Reply button */
   onReply?: () => void
   onEdit?: (commentId: string | number, content: string) => Promise<void>
   onDelete?: (commentId: string | number) => Promise<void>
 }
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function CommentCard({
   authorName,
@@ -72,84 +57,137 @@ export default function CommentCard({
   }
 
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-3 flex flex-col gap-2.5">
-      {/* ── Header: avatar + author + time ── */}
+    <article className="flex flex-col gap-3 rounded-xl border border-[#262626] bg-[#151515] px-5 py-4">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          {/* Avatar */}
+        <div className="flex min-w-0 items-center gap-2.5">
           {authorAvatar ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={authorAvatar}
               alt={authorName}
-              className="h-7 w-7 rounded-full object-cover border border-white/10 shrink-0"
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 rounded-full border border-[#262626] object-cover"
             />
           ) : (
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-zinc-800 text-[10px] font-semibold text-[#E2E8F0] select-none">
+            <div
+              aria-hidden="true"
+              className="flex h-7 w-7 shrink-0 select-none items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-[10px] font-medium text-[#EDEDED]"
+            >
               {authorInitials}
             </div>
           )}
 
-          {/* Name + username */}
-          <span className="text-xs font-semibold text-[#E2E8F0]">{authorName}</span>
-          <span className="text-[11px] text-[#94A3B8]">@{authorUsername}</span>
+          <span className="truncate text-[13px] font-medium text-[#EDEDED]">
+            {authorName}
+          </span>
+          <span className="truncate text-[12px] text-[#929292]">
+            @{authorUsername}
+          </span>
         </div>
 
-        {/* Time */}
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] text-[#94A3B8] shrink-0">{relativeTime}</span>
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="font-mono text-[11px] tabular-nums text-[#929292]">
+            {relativeTime}
+          </span>
           {isAuthor && !isEditing && (
             <>
-              <button type="button" aria-label="Edit comment" onClick={() => setIsEditing(true)} disabled={isUpdating} className="text-[#71717A] hover:text-[#E2E8F0] disabled:opacity-40">
-                <Pencil className="h-3 w-3" />
+              <button
+                type="button"
+                aria-label="Edit comment"
+                onClick={() => setIsEditing(true)}
+                disabled={isUpdating}
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-              <button type="button" aria-label="Delete comment" onClick={() => onDelete?.(commentId)} disabled={isUpdating} className="text-[#71717A] hover:text-red-400 disabled:opacity-40">
-                <Trash2 className="h-3 w-3" />
+              <button
+                type="button"
+                aria-label="Delete comment"
+                onClick={() => onDelete?.(commentId)}
+                disabled={isUpdating}
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-red-950/40 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </>
           )}
         </div>
       </div>
 
-      {/* ── Content ── */}
       {isEditing ? (
-        <div className="space-y-2">
-          <textarea value={editContent} onChange={(event) => setEditContent(event.target.value)} disabled={isUpdating} className="min-h-20 w-full resize-y rounded-md border border-[#27272A] bg-[#18181B] px-3 py-2 text-sm text-[#E2E8F0] outline-none focus:border-[#3F3F46]" />
+        <div className="space-y-2.5">
+          <textarea
+            aria-label="Edit comment text"
+            value={editContent}
+            onChange={(event) => setEditContent(event.target.value)}
+            disabled={isUpdating}
+            className="min-h-20 w-full resize-y rounded-lg border border-[#262626] bg-[#101010] px-3 py-2 text-[13.5px] text-[#EDEDED] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none"
+          />
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => { setEditContent(content); setIsEditing(false) }} className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[#94A3B8] hover:text-[#E2E8F0]"><X className="h-3 w-3" />Cancel</button>
-            <button type="button" onClick={handleEdit} disabled={isUpdating || editContent.trim().length < 3} className="inline-flex items-center gap-1 rounded-md border border-[#3F3F46] bg-[#27272A] px-2 py-1 text-[11px] text-[#E2E8F0] disabled:opacity-40"><Check className="h-3 w-3" />Save</button>
+            <button
+              type="button"
+              onClick={() => {
+                setEditContent(content)
+                setIsEditing(false)
+              }}
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[#262626] bg-[#202020] px-3 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
+            >
+              <X className="h-3 w-3" aria-hidden="true" />
+              <span>Cancel</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleEdit}
+              disabled={isUpdating || editContent.trim().length < 3}
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-3 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Check className="h-3 w-3" aria-hidden="true" />
+              <span>Save</span>
+            </button>
           </div>
         </div>
       ) : (
-        <p className="text-sm text-[#E2E8F0]/90 leading-relaxed whitespace-pre-wrap break-words">
-          {content} {isEdited && <span className="text-[11px] text-[#71717A]">(edited)</span>}
+        <p className="whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-[#EDEDED]">
+          {content}{" "}
+          {isEdited && (
+            <span className="text-[11.5px] text-[#929292]">(edited)</span>
+          )}
         </p>
       )}
 
       {attachments.length > 0 && (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {attachments.map((attachment) => attachment.url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={attachment.id} src={attachment.url} alt="Comment attachment" className="max-h-40 w-full rounded-md border border-[#27272A] object-cover" />
-          ))}
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {attachments.map(
+            (attachment) =>
+              attachment.url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={attachment.id}
+                  src={attachment.url}
+                  alt={attachment.original_name || "Comment attachment"}
+                  className="max-h-40 w-full rounded-lg border border-[#262626] bg-[#101010] object-cover"
+                />
+              )
+          )}
         </div>
       )}
 
-      {/* ── Reply ── */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 pt-0.5">
         <button
           type="button"
           onClick={onReply}
-          className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] text-[#94A3B8] transition-colors hover:bg-white/6 hover:text-[#E2E8F0]"
+          className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[12px] font-medium text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
         >
-          <CornerDownLeft className="h-3.5 w-3.5" />
-          Reply
+          <CornerDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Reply</span>
         </button>
+
         {replyCount > 0 && (
           <button
             type="button"
             onClick={onToggleReplies}
-            className="rounded-md px-1.5 py-1 text-[11px] text-[#94A3B8] transition-colors hover:bg-white/6 hover:text-[#E2E8F0]"
+            className="inline-flex h-7 cursor-pointer items-center rounded-md px-2 text-[12px] font-medium text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
           >
             {replyCount} {replyCount === 1 ? "reply" : "replies"}
           </button>
@@ -157,11 +195,12 @@ export default function CommentCard({
       </div>
 
       {replyComposer}
+
       {isRepliesOpen && children && (
-        <div className="ml-3 border-l border-[#27272A] pl-3 sm:ml-6 sm:pl-4">
+        <div className="ml-3 border-l border-[#262626] pl-3 sm:ml-6 sm:pl-4">
           <div className="space-y-3">{children}</div>
         </div>
       )}
-    </div>
+    </article>
   )
 }

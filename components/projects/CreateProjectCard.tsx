@@ -84,7 +84,7 @@ export default function CreateProjectCard({
             disabled={isSubmitting}
             placeholder="e.g. IssueForge Web"
             autoFocus
-            className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
 
@@ -108,7 +108,7 @@ export default function CreateProjectCard({
             maxLength={MAX_DESCRIPTION_LENGTH}
             placeholder="Describe what this project tracks..."
             rows={4}
-            className="w-full resize-none rounded-lg border border-[#666666] bg-[#101010] px-3 py-2.5 text-[13px] leading-relaxed text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full resize-none rounded-lg border border-[#262626] bg-[#101010] px-3 py-2.5 text-[13px] leading-relaxed text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
       </div>
@@ -125,7 +125,7 @@ export default function CreateProjectCard({
         <button
           type="submit"
           disabled={!canSubmit}
-          className="inline-flex h-10 items-center justify-center rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
+          className="inline-flex h-10 items-center justify-center rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
         >
           {isSubmitting ? "Creating..." : "Create project"}
         </button>

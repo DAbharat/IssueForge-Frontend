@@ -10,8 +10,8 @@ type MemberActivityLeaderboardProps = {
 
 export function MemberActivityLeaderboard({
   members,
-  title = "Most Active Members",
-  description = "Ranked by total issues, status updates, and comments",
+  title = "Most active members",
+  description = "Ranked by issues, status updates, and comments.",
 }: MemberActivityLeaderboardProps) {
   const items = Array.isArray(members) ? members : []
   const safeItems = items.map((m) => {
@@ -23,31 +23,48 @@ export function MemberActivityLeaderboard({
     }
   })
 
-  const maxCount = safeItems.length > 0 ? Math.max(...safeItems.map((m) => m.safeCount), 1) : 1
+  const maxCount =
+    safeItems.length > 0 ? Math.max(...safeItems.map((m) => m.safeCount), 1) : 1
 
   return (
-    <div className="rounded-lg border border-[#27272A] bg-[#18181B] p-5 shadow-xs">
-      <div className="border-b border-[#27272A] pb-4">
-        <h3 className="text-sm font-medium text-[#E2E8F0]">{title}</h3>
-        <p className="mt-0.5 text-xs text-[#94A3B8]">{description}</p>
+    <section className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]">
+      <div className="border-b border-[#262626] px-6 py-5">
+        <h3 className="text-[15px] font-medium tracking-[-0.01em] text-[#EDEDED]">
+          {title}
+        </h3>
+        <p className="mt-1 text-[13px] text-[#929292]">{description}</p>
       </div>
 
       {safeItems.length === 0 ? (
-        <div className="flex h-48 flex-col items-center justify-center text-center">
-          <p className="text-sm text-[#94A3B8]">No member activity recorded yet</p>
+        <div className="flex h-52 flex-col items-center justify-center px-6 text-center">
+          <p className="text-[14px] font-medium text-[#EDEDED]">
+            No member activity recorded yet
+          </p>
+          <p className="mt-1 text-[13px] text-[#929292]">
+            Contributor rankings appear once team activity is recorded.
+          </p>
         </div>
       ) : (
-        <div className="mt-4 space-y-3.5">
+        <ul className="divide-y divide-[#262626]">
           {safeItems.map((m, index) => {
             const rawPct = maxCount > 0 ? (m.safeCount / maxCount) * 100 : 0
             const pct = Number.isFinite(rawPct) ? Math.min(Math.max(rawPct, 4), 100) : 4
             const initial = (m.fullname || m.username || "U").charAt(0).toUpperCase()
+            const isLeader = index === 0
 
             return (
-              <div key={m.user_id || index} className="group flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-[10px] font-mono font-medium text-[#94A3B8]">
+              <li
+                key={m.user_id || index}
+                className="flex flex-col gap-2.5 px-6 py-3.5 transition-colors hover:bg-[#202020]"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={[
+                        "flex h-5 w-6 shrink-0 items-center justify-center font-mono text-[11px] font-medium tabular-nums",
+                        isLeader ? "text-[#299DE6]" : "text-[#929292]",
+                      ].join(" ")}
+                    >
                       #{index + 1}
                     </span>
 
@@ -55,44 +72,50 @@ export function MemberActivityLeaderboard({
                       <img
                         src={m.avatar_url}
                         alt={m.fullname || m.username}
-                        className="h-6 w-6 shrink-0 rounded-full object-cover border border-[#27272A]"
+                        width={28}
+                        height={28}
+                        className="h-7 w-7 shrink-0 rounded-full border border-[#262626] object-cover"
                       />
                     ) : (
-                      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#27272A] text-[11px] font-medium text-[#E2E8F0]">
+                      <div
+                        aria-hidden="true"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-[11px] font-medium text-[#EDEDED]"
+                      >
                         {initial}
                       </div>
                     )}
 
-                    <div className="truncate">
-                      <span className="font-medium text-[#E2E8F0]">
+                    <div className="min-w-0 truncate text-[13px]">
+                      <span className="font-medium text-[#EDEDED]">
                         {m.fullname || m.username}
                       </span>
                       {m.username && (
-                        <span className="ml-1.5 text-[#71717A]">@{m.username}</span>
+                        <span className="ml-1.5 text-[12px] text-[#929292]">
+                          @{m.username}
+                        </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0 font-mono">
-                    <span className="font-medium text-[#E2E8F0]">
-                      {m.safeCount}
-                    </span>
-                    <span className="text-[#71717A]">actions</span>
+                  <div className="flex shrink-0 items-center gap-1.5 font-mono text-[12px] tabular-nums">
+                    <span className="font-medium text-[#EDEDED]">{m.safeCount}</span>
+                    <span className="text-[#929292]">actions</span>
                   </div>
                 </div>
 
-                {/* Relative progress bar */}
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#27272A]/70">
+                <div className="h-1.5 w-full overflow-hidden rounded-full border border-[#262626] bg-[#101010]">
                   <div
                     style={{ width: `${pct}%` }}
-                    className="h-full rounded-full bg-[#DDE1E5] transition-all duration-300"
+                    className={`h-full rounded-full transition-all duration-200 ${
+                      isLeader ? "bg-[#299DE6]" : "bg-[#929292]"
+                    }`}
                   />
                 </div>
-              </div>
+              </li>
             )
           })}
-        </div>
+        </ul>
       )}
-    </div>
+    </section>
   )
 }

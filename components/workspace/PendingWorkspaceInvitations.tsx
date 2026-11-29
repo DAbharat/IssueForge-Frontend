@@ -116,7 +116,7 @@ export default function PendingWorkspaceInvitations({
                     type="button"
                     disabled={isUpdating}
                     onClick={() => handleAccept(invitation.id)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#299DE6] px-3.5 text-xs font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40 sm:h-8"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-3.5 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40 sm:h-8"
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Accept</span>

@@ -156,7 +156,7 @@ export default function ProjectSettings({
                   onChange={(event) => setName(event.target.value)}
                   disabled={!isLead || isSaving}
                   placeholder="e.g. IssueForge Web"
-                  className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors enabled:hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
@@ -179,7 +179,7 @@ export default function ProjectSettings({
                   disabled={!isLead || isSaving}
                   placeholder="Describe what this project tracks..."
                   rows={3}
-                  className="w-full resize-y rounded-lg border border-[#666666] bg-[#101010] px-3 py-2.5 text-[13px] leading-relaxed text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full resize-y rounded-lg border border-[#262626] bg-[#101010] px-3 py-2.5 text-[13px] leading-relaxed text-[#EDEDED] placeholder:text-[#929292] transition-colors enabled:hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function ProjectSettings({
               <button
                 type="submit"
                 disabled={!isLead || isSaving || !name.trim()}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
               >
                 <Save className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isSaving ? "Saving..." : "Save changes"}</span>
@@ -246,7 +246,7 @@ export default function ProjectSettings({
                 value={leadId}
                 onChange={handleLeadChange}
                 disabled={!isLead || isSaving || members.length === 0}
-                className="h-10 w-full min-w-52 shrink-0 rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13px] text-[#EDEDED] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-auto"
+                className="h-10 w-full min-w-52 shrink-0 rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13px] text-[#EDEDED] transition-colors enabled:hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-auto"
               >
                 <option value="">Select a member</option>
                 {members.map((member) => (
@@ -284,13 +284,13 @@ export default function ProjectSettings({
                       disabled={!isLead || isUpdatingLabels}
                       placeholder="New label name (3+ chars)"
                       maxLength={20}
-                      className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
+                      className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors enabled:hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
                     />
                   </div>
 
                   <label
                     htmlFor="project-label-color"
-                    className="flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#666666] bg-[#101010] px-3 text-[12.5px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] sm:h-9"
+                    className="flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#262626] bg-[#101010] px-3 text-[12.5px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] sm:h-9"
                   >
                     <input
                       id="project-label-color"

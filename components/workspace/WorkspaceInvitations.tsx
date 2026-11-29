@@ -178,7 +178,7 @@ export default function WorkspaceInvitations({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${filterLabels[filter].toLowerCase()} invitations...`}
-              className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-8 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+              className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-8 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
             />
             {searchQuery && (
               <button
@@ -217,7 +217,7 @@ export default function WorkspaceInvitations({
                   className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#EDEDED] hover:bg-[#202020] focus:bg-[#202020]"
                 >
                   <div className="flex items-center gap-2">
-                    <Clock className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                    <Clock className="h-3.5 w-3.5 text-[#929292]" aria-hidden="true" />
                     <span>Pending</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export default function WorkspaceInvitations({
                   className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#EDEDED] hover:bg-[#202020] focus:bg-[#202020]"
                 >
                   <div className="flex items-center gap-2">
-                    <UserCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                    <UserCheck className="h-3.5 w-3.5 text-[#299DE6]" aria-hidden="true" />
                     <span>Accepted</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ export default function WorkspaceInvitations({
                   className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#EDEDED] hover:bg-[#202020] focus:bg-[#202020]"
                 >
                   <div className="flex items-center gap-2">
-                    <UserX className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                    <UserX className="h-3.5 w-3.5 text-[#929292]" aria-hidden="true" />
                     <span>Rejected</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -317,7 +317,8 @@ export default function WorkspaceInvitations({
                     isCancelling={cancellingId === inv.id}
                     cancelTooltipLabel="Cancel invitation"
                     badge={
-                      <span className="inline-flex items-center rounded-md border border-amber-500/30 bg-amber-950/30 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#262626] bg-[#202020] px-2 py-0.5 text-[11px] font-medium text-[#EDEDED]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#299DE6]" aria-hidden="true" />
                         Pending
                       </span>
                     }
@@ -351,7 +352,7 @@ export default function WorkspaceInvitations({
                     isAlreadyMember={true}
                     currentUserId={currentUserId}
                     badge={
-                      <span className="inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-950/30 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                      <span className="inline-flex items-center rounded-md border border-[#299DE6]/35 bg-[#299DE6]/10 px-2 py-0.5 text-[11px] font-medium text-[#299DE6]">
                         Accepted
                       </span>
                     }
@@ -396,7 +397,7 @@ export default function WorkspaceInvitations({
                   isInviting={invitingId === (inv.invited_user_id ?? inv.id)}
                   tooltipLabel="Re-send invitation"
                   badge={
-                    <span className="inline-flex items-center rounded-md border border-red-500/30 bg-red-950/30 px-2 py-0.5 text-[11px] font-medium text-red-300">
+                    <span className="inline-flex items-center rounded-md border border-[#262626] bg-[#101010] px-2 py-0.5 text-[11px] font-medium text-[#929292]">
                       Rejected
                     </span>
                   }

@@ -97,7 +97,7 @@ export default function WorkspaceMembersOverview({
                 placeholder={searchPlaceholder}
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+                className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
               />
             </div>
 
@@ -115,7 +115,7 @@ export default function WorkspaceMembersOverview({
               <button
                 type="button"
                 onClick={onManageMembers}
-                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Invitations</span>
@@ -170,13 +170,12 @@ export default function WorkspaceMembersOverview({
                     </td>
                     <td className="border-l border-[#262626] px-6 py-4">
                       <span
-                        className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-medium ${
-                          roleLower === "owner"
+                        className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-medium ${roleLower === "owner"
                             ? "border-[#299DE6]/40 bg-[#299DE6]/10 text-[#299DE6]"
                             : roleLower === "admin"
-                              ? "border-emerald-500/30 bg-emerald-950/30 text-emerald-300"
+                              ? "border-[#262626] bg-[#202020] text-[#EDEDED]"
                               : "border-[#262626] bg-[#101010] text-[#929292]"
-                        }`}
+                          }`}
                       >
                         {roleLabel}
                       </span>
@@ -204,7 +203,7 @@ export default function WorkspaceMembersOverview({
         </div>
       </section>
 
-      <section
+      {/* <section
         aria-labelledby="role-permissions-heading"
         className="overflow-hidden rounded-xl border border-[#262626] bg-[#151515]"
       >
@@ -257,20 +256,20 @@ export default function WorkspaceMembersOverview({
             </div>
 
             <div className="p-6">
-              <span className="inline-flex rounded-md border border-emerald-500/30 bg-emerald-950/30 px-2.5 py-0.5 text-[11.5px] font-medium text-emerald-300">
+              <span className="inline-flex rounded-md border border-[#262626] bg-[#202020] px-2.5 py-0.5 text-[11.5px] font-medium text-[#EDEDED]">
                 Admin
               </span>
               <ul className="mt-4 space-y-2.5 text-[13px] text-[#EDEDED]">
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#EDEDED]" aria-hidden="true" />
                   <span>Manage projects and issues</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#EDEDED]" aria-hidden="true" />
                   <span>Manage members and invites</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#EDEDED]" aria-hidden="true" />
                   <span>Edit workspace details</span>
                 </li>
               </ul>
@@ -297,7 +296,7 @@ export default function WorkspaceMembersOverview({
             </div>
           </div>
         )}
-      </section>
+      </section> */}
     </div>
   )
 }

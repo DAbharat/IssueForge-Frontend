@@ -130,7 +130,7 @@ export default function ProjectMembers({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search members..."
-                className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-9 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
+                className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-9 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 sm:h-9"
               />
               {searchQuery && (
                 <button
@@ -151,7 +151,7 @@ export default function ProjectMembers({
               className={[
                 "inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] sm:h-9",
                 isLead
-                  ? "bg-[#299DE6] text-[#101010] hover:brightness-110"
+                  ? "border border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED] hover:border-[#299DE6] hover:bg-[#299DE6]/25"
                   : "cursor-not-allowed border border-[#262626] bg-[#202020] text-[#929292] opacity-50",
               ].join(" ")}
             >
@@ -298,7 +298,7 @@ export default function ProjectMembers({
                   onChange={(e) => setPickerSearch(e.target.value)}
                   placeholder="Search people by name or username..."
                   autoFocus
-                  className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25"
+                  className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus:border-[#299DE6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25"
                 />
               </div>
             </div>

@@ -11,6 +11,7 @@ type AnalyticsMetricCardProps = {
     label: string
     isPositive?: boolean
   }
+  standalone?: boolean
 }
 
 export function AnalyticsMetricCard({
@@ -19,29 +20,38 @@ export function AnalyticsMetricCard({
   subtext,
   icon: Icon,
   trend,
+  standalone = false,
 }: AnalyticsMetricCardProps) {
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-[#27272A] bg-[#18181B] p-5 shadow-xs transition-colors hover:border-[#3F3F46]">
+    <div
+      className={[
+        "flex flex-col justify-between bg-[#151515] px-6 py-5 transition-colors hover:bg-[#202020]/50",
+        standalone ? "rounded-xl border border-[#262626]" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">
+        <span className="text-[13px] font-medium text-[#929292]">
           {title}
         </span>
         {Icon && (
-          <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#27272A] bg-black/40 text-[#DDE1E5]">
-            <Icon className="h-4 w-4" />
-          </div>
+          <Icon className="h-4 w-4 shrink-0 text-[#666666]" aria-hidden="true" />
         )}
       </div>
 
-      <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-2xl font-semibold tracking-tight text-[#E2E8F0]">
+      <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
+        <span className="text-[24px] font-medium leading-none tracking-[-0.02em] tabular-nums text-[#EDEDED]">
           {value}
         </span>
         {trend && (
           <span
-            className={`text-xs font-medium ${
-              trend.isPositive ? "text-emerald-400" : "text-amber-400"
-            }`}
+            className={[
+              "inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium",
+              trend.isPositive
+                ? "border-[#299DE6]/35 bg-[#299DE6]/10 text-[#299DE6]"
+                : "border-[#262626] bg-[#202020] text-[#EDEDED]",
+            ].join(" ")}
           >
             {trend.label}
           </span>
@@ -49,7 +59,7 @@ export function AnalyticsMetricCard({
       </div>
 
       {subtext && (
-        <p className="mt-1 text-xs text-[#94A3B8]">{subtext}</p>
+        <p className="mt-2 text-[12px] text-[#929292]">{subtext}</p>
       )}
     </div>
   )

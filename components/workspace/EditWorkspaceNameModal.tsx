@@ -94,7 +94,7 @@ export default function EditWorkspaceNameModal({
               disabled={isSaving}
               maxLength={80}
               placeholder="Enter workspace name"
-              className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:opacity-50"
+              className="h-10 w-full rounded-lg border border-[#262626] bg-[#101010] px-3 text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] transition-colors hover:border-[#666666] focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:opacity-50"
             />
             {error && (
               <p role="alert" className="text-xs text-red-300">
@@ -133,7 +133,7 @@ export default function EditWorkspaceNameModal({
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="inline-flex h-9 items-center rounded-lg bg-[#299DE6] px-4 text-xs font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:pointer-events-none disabled:opacity-40"
+                className="inline-flex h-9 items-center rounded-lg border border-[#299DE6]/50 bg-[#299DE6]/15 px-4 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#299DE6] hover:bg-[#299DE6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:pointer-events-none disabled:opacity-40"
               >
                 {isSaving ? "Saving..." : "Save"}
               </button>

@@ -22,7 +22,7 @@ export function AnalyticsDateFilter({
 }: AnalyticsDateFilterProps) {
   return (
     <div
-      className="inline-flex items-center rounded-md border border-[#27272A] bg-[#18181B] p-1"
+      className="inline-flex items-center gap-1 rounded-lg border border-[#262626] bg-[#101010] p-1"
       role="group"
       aria-label="Analytics date range filter"
     >
@@ -34,12 +34,13 @@ export function AnalyticsDateFilter({
             key={range.value}
             type="button"
             disabled={disabled}
+            aria-pressed={isSelected}
             onClick={() => onSelect(range.value)}
             className={[
-              "rounded px-3 py-1 text-xs font-medium transition-colors",
+              "inline-flex h-8 items-center justify-center rounded-md border px-2.5 text-[12.5px] font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] sm:h-7",
               isSelected
-                ? "bg-[#27272A] text-[#E2E8F0] shadow-xs"
-                : "text-[#94A3B8] hover:text-[#E2E8F0]",
+                ? "border-[#299DE6]/50 bg-[#299DE6]/15 text-[#EDEDED]"
+                : "border-transparent text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]",
               disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
             ].join(" ")}
           >
