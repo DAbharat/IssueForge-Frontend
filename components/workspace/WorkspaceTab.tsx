@@ -60,7 +60,7 @@ export default function WorkspaceTabs({
     <div
       role="tablist"
       aria-label="Workspace sections"
-      className="flex items-center gap-6 overflow-x-auto border-b border-[#1E1E24]"
+      className="flex items-center gap-6 overflow-x-auto border-b border-[#262626]"
     >
       {visibleTabs.map((tab, index) => {
         const isActive = activeTab === tab
@@ -80,10 +80,10 @@ export default function WorkspaceTabs({
             onClick={() => onTabChange(tab)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
-              "relative -mb-px inline-flex h-11 shrink-0 items-center whitespace-nowrap border-b-2 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]",
+              "relative -mb-px inline-flex h-11 shrink-0 items-center whitespace-nowrap border-b-2 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]",
               isActive
-                ? "border-[#F4F4F5] text-[#F4F4F5]"
-                : "border-transparent text-[#A1A1AA] hover:text-[#F4F4F5]",
+                ? "border-[#299DE6] text-[#EDEDED]"
+                : "border-transparent text-[#929292] hover:text-[#EDEDED]",
             ].join(" ")}
           >
             {tab}

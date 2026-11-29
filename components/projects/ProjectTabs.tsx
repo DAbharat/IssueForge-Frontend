@@ -1,6 +1,15 @@
 "use client"
 
-export const PROJECT_TABS = ["Overview", "Issues", "Members", "Activity", "Analytics", "Settings"] as const
+import { useRef } from "react"
+
+export const PROJECT_TABS = [
+  "Overview",
+  "Issues",
+  "Members",
+  "Activity",
+  "Analytics",
+  "Settings",
+] as const
 
 export type ProjectTabKey = (typeof PROJECT_TABS)[number]
 
@@ -22,31 +31,65 @@ export default function ProjectTabs({
     return true
   })
 
-  return (
-    <div className="overflow-x-auto" role="tablist" aria-label="Project sections">
-      <div className="flex min-w-[36rem] items-end border-b border-[#27272A] pb-2">
-        {visibleTabs.map((tab) => {
-          const isActive = activeTab === tab
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
-          return (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => onTabChange(tab)}
-              className={[
-                "relative flex flex-1 items-center justify-center pb-2 text-sm font-medium transition-colors",
-                isActive ? "text-[#E2E8F0]" : "text-[#94A3B8] hover:text-[#E2E8F0]",
-              ].join(" ")}
-            >
-              {tab}
-              {isActive && <span className="absolute inset-x-5 -bottom-2.25 h-0.5 rounded-full bg-[#E2E8F0]" />}
-            </button>
-          )
-        })}
-      </div>
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex = index
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % visibleTabs.length
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + visibleTabs.length) % visibleTabs.length
+    } else if (event.key === "Home") {
+      nextIndex = 0
+    } else if (event.key === "End") {
+      nextIndex = visibleTabs.length - 1
+    } else {
+      return
+    }
+
+    event.preventDefault()
+    const nextTab = visibleTabs[nextIndex]
+    onTabChange(nextTab)
+    tabRefs.current[nextIndex]?.focus()
+  }
+
+  return (
+    <div
+      role="tablist"
+      aria-label="Project sections"
+      className="flex items-center gap-6 overflow-x-auto border-b border-[#262626]"
+    >
+      {visibleTabs.map((tab, index) => {
+        const isActive = activeTab === tab
+
+        return (
+          <button
+            key={tab}
+            ref={(el) => {
+              tabRefs.current[index] = el
+            }}
+            id={`project-tab-${tab.toLowerCase().replace(/\s+/g, "-")}`}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            aria-controls={`project-panel-${tab.toLowerCase().replace(/\s+/g, "-")}`}
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onTabChange(tab)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
+            className={[
+              "relative -mb-px inline-flex h-11 shrink-0 items-center whitespace-nowrap border-b-2 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]",
+              isActive
+                ? "border-[#299DE6] text-[#EDEDED]"
+                : "border-transparent text-[#929292] hover:text-[#EDEDED]",
+            ].join(" ")}
+          >
+            {tab}
+          </button>
+        )
+      })}
     </div>
   )
 }
-

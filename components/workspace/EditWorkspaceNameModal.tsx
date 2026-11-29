@@ -57,12 +57,12 @@ export default function EditWorkspaceNameModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="rename-workspace-title"
-        className="w-full max-w-md overflow-hidden rounded-xl border border-[#24242A] bg-[#0B0B0D] shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
+        className="w-full max-w-md overflow-hidden rounded-xl border border-[#262626] bg-[#151515]"
       >
-        <div className="flex items-center justify-between border-b border-[#1E1E24] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#262626] px-6 py-4">
           <h2
             id="rename-workspace-title"
-            className="text-[15px] font-medium text-[#F4F4F5]"
+            className="text-[15px] font-medium text-[#EDEDED]"
           >
             Rename workspace
           </h2>
@@ -71,17 +71,17 @@ export default function EditWorkspaceNameModal({
             aria-label="Close rename workspace dialog"
             disabled={isSaving}
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:pointer-events-none"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:pointer-events-none"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="space-y-2 px-5 py-5">
+          <div className="space-y-2 px-6 py-5">
             <label
               htmlFor="workspace-name-input"
-              className="block text-[12.5px] font-medium text-[#D4D4D8]"
+              className="block text-[13px] font-medium text-[#EDEDED]"
             >
               Workspace name
             </label>
@@ -94,7 +94,7 @@ export default function EditWorkspaceNameModal({
               disabled={isSaving}
               maxLength={80}
               placeholder="Enter workspace name"
-              className="h-10 w-full rounded-lg border border-[#5E5E68] bg-[#141418] px-3 text-[13.5px] text-[#F4F4F5] placeholder:text-[#8E8E98] transition-colors focus-visible:border-[#DDE1E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]/20 disabled:opacity-50"
+              className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:opacity-50"
             />
             {error && (
               <p role="alert" className="text-xs text-red-300">
@@ -103,7 +103,7 @@ export default function EditWorkspaceNameModal({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1E1E24] bg-[#08080A] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#262626] px-6 py-4">
             {onManageMembers ? (
               <button
                 type="button"
@@ -112,9 +112,9 @@ export default function EditWorkspaceNameModal({
                   onClose()
                   onManageMembers()
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#5E5E68] bg-[#141418] px-3 text-xs font-medium text-[#E4E4E7] transition-colors hover:border-[#747480] hover:bg-[#1B1B21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:pointer-events-none disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#262626] bg-[#202020] px-3 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:pointer-events-none disabled:opacity-50"
               >
-                <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <Users className="h-3.5 w-3.5 shrink-0 text-[#929292]" aria-hidden="true" />
                 <span>Manage members</span>
               </button>
             ) : (
@@ -126,14 +126,14 @@ export default function EditWorkspaceNameModal({
                 type="button"
                 disabled={isSaving}
                 onClick={onClose}
-                className="inline-flex h-9 items-center rounded-lg border border-[#5E5E68] bg-[#141418] px-3 text-xs font-medium text-[#E4E4E7] transition-colors hover:border-[#747480] hover:bg-[#1B1B21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:pointer-events-none disabled:opacity-50"
+                className="inline-flex h-9 items-center rounded-lg border border-[#262626] bg-[#202020] px-3.5 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:pointer-events-none disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="inline-flex h-9 items-center rounded-lg bg-[#DDE1E5] px-3.5 text-xs font-medium text-[#09090B] transition-colors hover:bg-[#EAEEF2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:pointer-events-none disabled:opacity-40"
+                className="inline-flex h-9 items-center rounded-lg bg-[#299DE6] px-4 text-xs font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:pointer-events-none disabled:opacity-40"
               >
                 {isSaving ? "Saving..." : "Save"}
               </button>

@@ -11,7 +11,7 @@ import {
 import CreateWorkspaceCard, {
     type CreateWorkspacePayload,
 } from "@/components/workspaces/CreateWorkspaceCard"
-import { createWorkspace, type Workspace } from "@/services/workspaces.service"
+import { createWorkspace } from "@/services/workspaces.service"
 import { toast } from "@/components/ui/toast"
 
 export type CreateWorkspaceDialogProps = {
@@ -56,7 +56,7 @@ export default function CreateWorkspaceDialog({
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
             <DialogContent
-                className="max-w-xl border-none bg-transparent p-0 text-[#E2E8F0] shadow-none outline-none"
+                className="max-w-xl border-none bg-transparent p-0 text-[#EDEDED] shadow-none outline-none"
                 showCloseButton={false}
             >
                 {/* Accessible DialogHeader for screen readers and Base UI */}

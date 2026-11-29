@@ -34,16 +34,16 @@ export type AppSidebarProps = {
 }
 
 const ROW_BASE =
-  "group relative flex h-10 w-full items-center rounded-lg text-left text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+  "group relative flex h-10 w-full items-center rounded-lg text-left text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
 
-const ROW_ACTIVE = "bg-[#18181B] text-[#F4F4F5]"
-const ROW_IDLE = "text-[#A1A1AA] hover:bg-[#111114] hover:text-[#F4F4F5]"
+const ROW_ACTIVE = "bg-[#202020] text-[#EDEDED]"
+const ROW_IDLE = "text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]"
 
 const SUB_ROW_BASE =
-  "flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+  "flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
 
-const SUB_ROW_ACTIVE = "bg-[#18181B] font-medium text-[#F4F4F5]"
-const SUB_ROW_IDLE = "font-normal text-[#A1A1AA] hover:bg-[#111114] hover:text-[#F4F4F5]"
+const SUB_ROW_ACTIVE = "bg-[#202020] font-medium text-[#EDEDED]"
+const SUB_ROW_IDLE = "font-normal text-[#929292] hover:bg-[#202020] hover:text-[#EDEDED]"
 
 function TreeList({
   className = "",
@@ -56,7 +56,7 @@ function TreeList({
     <div className={["relative pt-1", className].join(" ")}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 h-1 w-px bg-[#2A2A32]"
+        className="pointer-events-none absolute left-0 top-0 h-1 w-px bg-[#262626]"
       />
       {children}
     </div>
@@ -75,12 +75,12 @@ function TreeNode({
       {!last && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 top-0 w-px bg-[#2A2A32]"
+          className="pointer-events-none absolute bottom-0 left-0 top-0 w-px bg-[#262626]"
         />
       )}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 h-[21px] w-3.5 rounded-bl-[7px] border-b border-l border-[#2A2A32]"
+        className="pointer-events-none absolute left-0 top-0 h-[21px] w-3.5 rounded-bl-[7px] border-b border-l border-[#262626]"
       />
       {children}
     </div>
@@ -117,7 +117,7 @@ function SidebarLink({
         aria-hidden="true"
         className={[
           "h-4 w-4 shrink-0 transition-colors",
-          active ? "text-[#F4F4F5]" : "text-[#8E8E98] group-hover:text-[#F4F4F5]",
+          active ? "text-[#EDEDED]" : "text-[#666666] group-hover:text-[#EDEDED]",
         ].join(" ")}
       />
       {!collapsed && <span className="truncate">{label}</span>}
@@ -169,8 +169,8 @@ function SidebarSection({
           className={[
             "h-4 w-4 shrink-0 transition-colors",
             active && collapsed
-              ? "text-[#F4F4F5]"
-              : "text-[#8E8E98] group-hover:text-[#F4F4F5]",
+              ? "text-[#EDEDED]"
+              : "text-[#666666] group-hover:text-[#EDEDED]",
           ].join(" ")}
         />
         {!collapsed && (
@@ -179,7 +179,7 @@ function SidebarSection({
             <ChevronDown
               aria-hidden="true"
               className={[
-                "h-3.5 w-3.5 shrink-0 text-[#8E8E98] transition-transform duration-150",
+                "h-3.5 w-3.5 shrink-0 text-[#666666] transition-transform duration-150",
                 isOpen ? "rotate-180" : "",
               ].join(" ")}
             />
@@ -373,7 +373,7 @@ export function AppSidebar({
               <TreeList className="ml-3">
                 {workspaces.length === 0 ? (
                   <TreeNode last>
-                    <div className="flex h-9 items-center px-2.5 text-xs text-[#8E8E98]">
+                    <div className="flex h-9 items-center px-2.5 text-xs text-[#929292]">
                       No workspaces yet
                     </div>
                   </TreeNode>
@@ -416,7 +416,7 @@ export function AppSidebar({
   )
 
   const utilityNav = (
-    <div className="shrink-0 space-y-1.5 border-t border-[#1E1E24] p-3">
+    <div className="shrink-0 space-y-1.5 border-t border-[#262626] p-3">
       <SidebarLink
         icon={Archive}
         label="Archive"
@@ -439,12 +439,12 @@ export function AppSidebar({
       <aside
         aria-label="Sidebar navigation"
         className={[
-          "fixed inset-y-0 left-0 z-50 flex h-dvh w-[82vw] max-w-[280px] flex-col border-r border-[#1E1E24] bg-[#000000] text-[#F4F4F5] transition-transform duration-200 ease-out",
+          "fixed inset-y-0 left-0 z-50 flex h-dvh w-[82vw] max-w-[280px] flex-col border-r border-[#262626] bg-[#111111] text-[#EDEDED] transition-transform duration-200 ease-out",
           isOpen ? "translate-x-0" : "-translate-x-full",
         ].join(" ")}
       >
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#1E1E24] px-4">
-          <span className="text-[14.5px] font-medium tracking-[-0.01em] text-[#F4F4F5]">
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#262626] px-4">
+          <span className="text-[14.5px] font-medium tracking-[-0.01em] text-[#EDEDED]">
             IssueForge
           </span>
 
@@ -452,7 +452,7 @@ export function AppSidebar({
             type="button"
             aria-label="Close sidebar"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -468,18 +468,18 @@ export function AppSidebar({
     <aside
       aria-label="Sidebar navigation"
       className={[
-        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#1E1E24] bg-[#000000] text-[#F4F4F5] transition-[width] duration-200 md:flex",
+        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#262626] bg-[#111111] text-[#EDEDED] transition-[width] duration-200 md:flex",
         collapsed ? "w-[60px]" : "w-[248px]",
       ].join(" ")}
     >
       <div
         className={[
-          "flex h-14 shrink-0 items-center border-b border-[#1E1E24]",
+          "flex h-14 shrink-0 items-center border-b border-[#262626]",
           collapsed ? "justify-center px-2" : "justify-between px-4",
         ].join(" ")}
       >
         {!collapsed && (
-          <span className="pl-1.5 text-[14.5px] font-medium tracking-[-0.01em] text-[#F4F4F5]">
+          <span className="pl-1.5 text-[14.5px] font-medium tracking-[-0.01em] text-[#EDEDED]">
             IssueForge
           </span>
         )}
@@ -488,7 +488,7 @@ export function AppSidebar({
           type="button"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           onClick={onToggle}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
         >
           <PanelLeft className="h-4 w-4" aria-hidden="true" />
         </button>

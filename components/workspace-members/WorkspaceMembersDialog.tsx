@@ -4,8 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { MoreHorizontal, Search, ShieldCheck, Trash2, X } from "lucide-react"
 import { useDebounce } from "@/hooks/use-debounce"
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export type WorkspaceMemberDialogItem = {
   id?: string | number
   user_id?: string | number
@@ -21,7 +19,7 @@ export type WorkspaceMembersDialogProps = {
   onClose: () => void
   /** Whether the currently-logged-in user has admin/owner rights in this workspace */
   isAdmin?: boolean
-  /** The id of the currently-logged-in user — their row will not show the menu */
+  /** The id of the currently-logged-in user (their row will not show the menu) */
   currentUserId?: string | number
   /** Show a loading spinner instead of the member list */
   isLoading?: boolean
@@ -31,9 +29,6 @@ export type WorkspaceMembersDialogProps = {
   onRemove?: (member: WorkspaceMemberDialogItem) => Promise<void>
 }
 
-// ─── MemberRowMenu ─────────────────────────────────────────────────────────────
-// The "..." button and its dropdown for a single member row.
-
 type MemberRowMenuProps = {
   member: WorkspaceMemberDialogItem
   isAlreadyAdmin: boolean
@@ -41,7 +36,12 @@ type MemberRowMenuProps = {
   onRemoveClick: () => void
 }
 
-function MemberRowMenu({ member, isAlreadyAdmin, onPromoteClick, onRemoveClick }: MemberRowMenuProps) {
+function MemberRowMenu({
+  member,
+  isAlreadyAdmin,
+  onPromoteClick,
+  onRemoveClick,
+}: MemberRowMenuProps) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -57,7 +57,10 @@ function MemberRowMenu({ member, isAlreadyAdmin, onPromoteClick, onRemoveClick }
   useEffect(() => {
     if (!open) return
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false)
+      if (e.key === "Escape") {
+        e.stopPropagation()
+        setOpen(false)
+      }
     }
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
@@ -68,16 +71,21 @@ function MemberRowMenu({ member, isAlreadyAdmin, onPromoteClick, onRemoveClick }
       <button
         type="button"
         aria-label={`Actions for ${member.fullname}`}
+        aria-expanded={open}
         onClick={() => setOpen((p) => !p)}
-        className="flex h-7 w-7 items-center justify-center rounded-md text-[#52525B] transition-colors hover:bg-[#27272A] hover:text-[#E2E8F0] focus:outline-none"
+        className="flex h-8 w-8 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#262626] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
       >
-        <MoreHorizontal className="h-4 w-4" />
+        <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-1 min-w-[170px] overflow-hidden rounded-lg border border-[#27272A] bg-[#101012] shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+        <div
+          role="menu"
+          className="absolute right-0 top-full z-50 mt-1 min-w-[180px] overflow-hidden rounded-lg border border-[#262626] bg-[#151515] p-1 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
+        >
           <button
             type="button"
+            role="menuitem"
             disabled={isAlreadyAdmin}
             onClick={() => {
               if (isAlreadyAdmin) return
@@ -85,37 +93,36 @@ function MemberRowMenu({ member, isAlreadyAdmin, onPromoteClick, onRemoveClick }
               onPromoteClick()
             }}
             className={[
-              "flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition-colors",
+              "flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]",
               isAlreadyAdmin
-                ? "cursor-not-allowed text-[#3F3F46]"
-                : "text-[#A1A1AA] hover:bg-[#18181B] hover:text-[#E2E8F0]",
+                ? "cursor-not-allowed text-[#929292] opacity-50"
+                : "text-[#EDEDED] hover:bg-[#202020]",
             ].join(" ")}
           >
-            <ShieldCheck className={["h-3.5 w-3.5", isAlreadyAdmin ? "text-[#3F3F46]" : "text-[#DDE1E5]"].join(" ")} />
-            Promote to Admin
-            {isAlreadyAdmin && (
-              <span className="ml-auto text-[9px] text-[#3F3F46]">Already admin</span>
-            )}
+            <ShieldCheck
+              className={`h-3.5 w-3.5 ${isAlreadyAdmin ? "text-[#666666]" : "text-[#299DE6]"}`}
+              aria-hidden="true"
+            />
+            <span>Promote to Admin</span>
           </button>
-          <div className="mx-2 my-0.5 border-t border-[#27272A]" />
+          <div className="my-1 border-t border-[#262626]" />
           <button
             type="button"
+            role="menuitem"
             onClick={() => {
               setOpen(false)
               onRemoveClick()
             }}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs text-[#F87171] transition-colors hover:bg-[#18181B] hover:text-red-400"
+            className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-xs text-red-400 transition-colors hover:bg-red-950/30 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
           >
-            <Trash2 className="h-3.5 w-3.5" />
-            Remove Member
+            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Remove Member</span>
           </button>
         </div>
       )}
     </div>
   )
 }
-
-// ─── ConfirmDialog ──────────────────────────────────────────────────────────────
 
 type ConfirmDialogProps = {
   title: string
@@ -138,26 +145,36 @@ function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 px-4"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isLoading) onCancel()
       }}
     >
-      <div className="w-full max-w-sm rounded-xl border border-[#27272A] bg-[#101012] shadow-2xl">
-        <div className="border-b border-[#27272A] px-5 py-4">
-          <p className="text-sm font-semibold text-[#E2E8F0]">{title}</p>
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="member-action-confirm-title"
+        className="w-full max-w-sm overflow-hidden rounded-xl border border-[#262626] bg-[#151515]"
+      >
+        <div className="border-b border-[#262626] px-6 py-4">
+          <h3
+            id="member-action-confirm-title"
+            className="text-[15px] font-medium text-[#EDEDED]"
+          >
+            {title}
+          </h3>
         </div>
 
-        <div className="px-5 py-4">
-          <p className="text-xs leading-relaxed text-[#94A3B8]">{description}</p>
+        <div className="px-6 py-4">
+          <p className="text-[13px] leading-relaxed text-[#929292]">{description}</p>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-[#27272A] px-5 py-3">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#262626] px-6 py-4">
           <button
             type="button"
             disabled={isLoading}
             onClick={onCancel}
-            className="inline-flex items-center justify-center rounded-md border border-[#27272A] bg-transparent px-4 py-2 text-xs font-medium text-[#94A3B8] transition-colors hover:border-[#3F3F46] hover:text-[#E2E8F0] disabled:opacity-50"
+            className="inline-flex h-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-4 text-xs font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-50"
           >
             Cancel
           </button>
@@ -166,21 +183,19 @@ function ConfirmDialog({
             disabled={isLoading}
             onClick={onConfirm}
             className={[
-              "inline-flex items-center justify-center rounded-md px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-50",
+              "inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-50",
               confirmVariant === "danger"
-                ? "bg-red-600 text-white hover:bg-red-700"
-                : "bg-[#DDE1E5] text-black hover:bg-[#DDE1E5]/90 hover:text-black",
+                ? "border border-red-500/40 bg-red-950/50 text-red-200 hover:bg-red-950/80"
+                : "bg-[#299DE6] text-[#101010] hover:brightness-110",
             ].join(" ")}
           >
-            {isLoading ? "Please wait…" : confirmLabel}
+            {isLoading ? "Please wait..." : confirmLabel}
           </button>
         </div>
       </div>
     </div>
   )
 }
-
-// ─── WorkspaceMembersDialog ─────────────────────────────────────────────────────
 
 type PendingAction =
   | { type: "promote"; member: WorkspaceMemberDialogItem }
@@ -199,6 +214,19 @@ export default function WorkspaceMembersDialog({
   const debouncedSearch = useDebounce(search, 300)
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null)
   const [isActioning, setIsActioning] = useState(false)
+
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (e.key !== "Escape") return
+      if (pendingAction) {
+        if (!isActioning) setPendingAction(null)
+      } else {
+        onClose()
+      }
+    }
+    document.addEventListener("keydown", handleKey)
+    return () => document.removeEventListener("keydown", handleKey)
+  }, [pendingAction, isActioning, onClose])
 
   const filtered = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase()
@@ -229,139 +257,139 @@ export default function WorkspaceMembersDialog({
   return (
     <>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4"
         onClick={(e) => {
           if (e.target === e.currentTarget && !pendingAction) onClose()
         }}
       >
-        <div className="w-full max-w-lg rounded-xl border border-[#27272A] bg-[#101012] shadow-2xl">
-
-          {/* ── Header ── */}
-          <div className="flex items-center justify-between border-b border-[#27272A] px-5 py-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="workspace-members-dialog-title"
+          className="w-full max-w-lg overflow-hidden rounded-xl border border-[#262626] bg-[#151515]"
+        >
+          {/* Header */}
+          <div className="flex items-start justify-between gap-4 border-b border-[#262626] px-6 py-5">
             <div>
-              <p className="text-sm font-semibold text-[#E2E8F0]">
+              <h2
+                id="workspace-members-dialog-title"
+                className="text-[15px] font-medium text-[#EDEDED]"
+              >
                 Workspace Members
-              </p>
-              <p className="mt-0.5 text-xs text-[#94A3B8]">
-                {members.length} {members.length === 1 ? "member" : "members"} in this workspace
+              </h2>
+              <p className="mt-1 text-[13px] text-[#929292]">
+                {members.length} {members.length === 1 ? "member" : "members"} in this workspace.
               </p>
             </div>
             <button
               type="button"
+              aria-label="Close workspace members dialog"
               onClick={onClose}
-              className="flex h-7 w-7 items-center justify-center rounded-md text-[#71717A] transition-colors hover:bg-[#18181B] hover:text-[#E2E8F0]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* ── Search ── */}
-          <div className="border-b border-[#27272A] px-5 py-3">
+          {/* Search */}
+          <div className="border-b border-[#262626] px-6 py-3.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52525B]" />
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666666]"
+                aria-hidden="true"
+              />
               <input
                 type="text"
+                aria-label="Search workspace members"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search members…"
+                placeholder="Search members..."
                 autoFocus
-                className="w-full rounded-md border border-[#27272A] bg-[#18181B] py-2 pl-8 pr-3 text-xs text-[#E2E8F0] placeholder:text-[#52525B] outline-none transition-colors focus:border-[#3F3F46]"
+                className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25"
               />
             </div>
           </div>
 
-          {/* ── Member List ── */}
-          <div
-            className="max-h-[420px] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#101012] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#27272A] hover:[&::-webkit-scrollbar-thumb]:bg-[#3F3F46]"
-            style={{ scrollbarColor: "#27272A #101012", scrollbarWidth: "thin" }}
-          >
+          {/* Member List */}
+          <div className="max-h-[420px] overflow-y-auto">
             {isLoading ? (
               <div className="flex flex-col items-center justify-center gap-2 py-12">
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#27272A] border-t-[#DDE1E5]" />
-                <p className="text-xs text-[#52525B]">Loading members…</p>
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#262626] border-t-[#299DE6]" />
+                <p className="text-xs text-[#929292]">Loading members...</p>
               </div>
             ) : filtered.length === 0 ? (
-              <div className="py-10 text-center text-xs text-[#52525B]">
+              <div className="px-6 py-10 text-center text-[13px] text-[#929292]">
                 No members match your search.
               </div>
             ) : (
-              <ul className="divide-y divide-[#18181B]">
+              <ul className="divide-y divide-[#262626]">
                 {filtered.map((member) => {
                   const memberId = member.user_id ?? member.id
-                  const isSelf = currentUserId !== undefined && String(memberId) === String(currentUserId)
-                  const isElevated = (member.role ?? "").toLowerCase() === "admin" || (member.role ?? "").toLowerCase() === "owner"
+                  const isSelf =
+                    currentUserId !== undefined &&
+                    String(memberId) === String(currentUserId)
+                  const r = (member.role || "MEMBER").toLowerCase()
+                  const isElevated = r === "admin" || r === "owner"
                   const showMenu = isAdmin && !isSelf && !isElevated
 
                   return (
                     <li
                       key={member.id ?? member.username}
-                      className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[#18181B]"
+                      className="flex items-center gap-3 px-6 py-3.5 transition-colors hover:bg-[#202020]"
                     >
-                      {/* Avatar */}
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#000] bg-[#DDE1E5] text-xs font-semibold text-[#000] shadow-[0_0_0_2px_rgba(0,0,0,0.8)]">
+                      <div
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-xs font-medium text-[#EDEDED]"
+                      >
                         {member.initials}
                       </div>
 
-                      {/* Name / username */}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-[#E2E8F0]">
+                        <p className="truncate text-[13.5px] font-medium text-[#EDEDED]">
                           {member.fullname}
                           {isSelf && (
-                            <span className="ml-1.5 text-[10px] font-normal text-[#52525B]">(you)</span>
+                            <span className="ml-1.5 text-[11px] font-normal text-[#929292]">
+                              (you)
+                            </span>
                           )}
                         </p>
-                        <p className="truncate text-[11px] text-[#71717A]">
+                        <p className="truncate text-[12px] text-[#929292]">
                           @{member.username}
                         </p>
                       </div>
 
-                      {/* Role badge — indigo tint for admin/owner, neutral for regular members */}
-                      {(() => {
-                        const r = (member.role || "MEMBER").toLowerCase()
-                        const isElevated = r === "admin" || r === "owner"
-                        return (
-                          <span
-                            className={[
-                              "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
-                              isElevated
-                                ? "border border-[#DDE1E5]/40 bg-[#DDE1E5]/10 text-[#DDE1E5]"
-                                : "border border-[#27272A] bg-transparent text-[#52525B]",
-                            ].join(" ")}
-                          >
-                            {member.role || "MEMBER"}
-                          </span>
-                        )
-                      })()}
-
-                      {/* Status badge */}
                       <span
                         className={[
-                          "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                          "shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide",
+                          isElevated
+                            ? "border-[#299DE6]/40 bg-[#299DE6]/10 text-[#299DE6]"
+                            : "border-[#262626] bg-[#101010] text-[#929292]",
+                        ].join(" ")}
+                      >
+                        {member.role || "MEMBER"}
+                      </span>
+
+                      <span
+                        className={[
+                          "shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium",
                           member.status === "pending"
-                            ? "bg-[#27272A] text-[#94A3B8]"
-                            : "bg-[#1A2B1A] text-[#4ADE80]",
+                            ? "border-[#262626] bg-[#202020] text-[#929292]"
+                            : "border-emerald-500/30 bg-emerald-950/30 text-emerald-300",
                         ].join(" ")}
                       >
                         {member.status === "pending" ? "Pending" : "Active"}
                       </span>
 
-                      {/* ··· Actions menu (admin only, not for self) */}
                       {showMenu && (
                         <MemberRowMenu
                           member={member}
-                          isAlreadyAdmin={(() => {
-                            const r = (member.role ?? "").toLowerCase()
-                            return r === "admin" || r === "owner"
-                          })()}
+                          isAlreadyAdmin={isElevated}
                           onPromoteClick={() => setPendingAction({ type: "promote", member })}
                           onRemoveClick={() => setPendingAction({ type: "remove", member })}
                         />
                       )}
 
-                      {/* Placeholder spacer for non-admin / self rows to keep layout consistent */}
-                      {!showMenu && isAdmin && (
-                        <div className="h-7 w-7 shrink-0" />
-                      )}
+                      {!showMenu && isAdmin && <div className="h-8 w-8 shrink-0" />}
                     </li>
                   )
                 })}
@@ -369,13 +397,12 @@ export default function WorkspaceMembersDialog({
             )}
           </div>
 
-
-          {/* ── Footer ── */}
-          <div className="flex justify-end border-t border-[#27272A] px-5 py-3">
+          {/* Footer */}
+          <div className="flex justify-end border-t border-[#262626] px-6 py-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-md border border-[#27272A] bg-transparent px-4 py-2 text-xs font-medium text-[#94A3B8] transition-colors hover:border-[#3F3F46] hover:text-[#E2E8F0]"
+              className="inline-flex h-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
             >
               Close
             </button>
@@ -383,7 +410,6 @@ export default function WorkspaceMembersDialog({
         </div>
       </div>
 
-      {/* ── Confirm Alert Dialog ── */}
       {pendingAction && (
         <ConfirmDialog
           title={

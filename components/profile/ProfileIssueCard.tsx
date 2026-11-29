@@ -44,7 +44,7 @@ export default function ProfileIssueCard({
     workspace || labels.length > 0 ? (
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         {workspace ? (
-          <span className="truncate text-[12.5px] text-[#A1A1AA]">
+          <span className="truncate text-[12.5px] text-[#929292]">
             {workspace}
           </span>
         ) : null}
@@ -52,7 +52,7 @@ export default function ProfileIssueCard({
         {labels.map((label) => (
           <span
             key={String(label.id || label.name)}
-            className="inline-flex max-w-32 items-center gap-1.5 truncate rounded-md border border-[#24242A] bg-[#141418] px-2 py-0.5 text-[11px] font-medium text-[#D4D4D8]"
+            className="inline-flex max-w-32 items-center gap-1.5 truncate rounded-md border border-[#262626] bg-[#101010] px-2 py-0.5 text-[11px] font-medium text-[#EDEDED]"
           >
             {label.color ? (
               <span

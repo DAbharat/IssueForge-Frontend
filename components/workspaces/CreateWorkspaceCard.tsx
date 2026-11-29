@@ -43,26 +43,26 @@ export default function CreateWorkspaceCard({
 
   return (
     <div
-      className="w-full max-w-xl overflow-hidden rounded-xl border border-[#24242A] bg-[#0B0B0D]"
+      className="w-full max-w-xl overflow-hidden rounded-xl border border-[#262626] bg-[#151515]"
       onKeyDown={handleKeyDown}
     >
-      <div className="border-b border-[#1E1E24] px-5 py-4">
-        <h2 className="text-[15px] font-medium tracking-[-0.01em] text-[#F4F4F5]">
+      <div className="border-b border-[#262626] px-6 py-5">
+        <h2 className="text-[16px] font-medium tracking-[-0.01em] text-[#EDEDED]">
           Create workspace
         </h2>
-        <p className="mt-0.5 text-[13px] text-[#A1A1AA]">
+        <p className="mt-1 text-[13px] text-[#929292]">
           Create a new workspace to organize your projects and collaborate with your team.
         </p>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="space-y-4 px-5 py-5">
-          <div className="space-y-1.5">
+        <div className="space-y-4 px-6 py-5">
+          <div className="space-y-2">
             <label
               htmlFor="workspace-name-input"
-              className="block text-[12.5px] font-medium text-[#D4D4D8]"
+              className="block text-[13px] font-medium text-[#EDEDED]"
             >
-              Workspace name <span className="text-red-400">*</span>
+              Workspace name <span className="text-red-400" aria-hidden="true">*</span>
             </label>
             <input
               id="workspace-name-input"
@@ -74,11 +74,11 @@ export default function CreateWorkspaceCard({
               autoFocus
               maxLength={30}
               aria-describedby="workspace-name-help"
-              className="h-10 w-full rounded-lg border border-[#5E5E68] bg-[#141418] px-3 text-[13.5px] text-[#F4F4F5] placeholder:text-[#8E8E98] transition-colors focus-visible:border-[#DDE1E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]/20 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-10 w-full rounded-lg border border-[#666666] bg-[#101010] px-3 text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] transition-colors focus-visible:border-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]/25 disabled:cursor-not-allowed disabled:opacity-50"
             />
             <div
               id="workspace-name-help"
-              className="flex items-center justify-between text-xs text-[#A1A1AA]"
+              className="flex items-center justify-between text-xs text-[#929292]"
             >
               <span>Must be between 3 and 30 characters.</span>
               <span className="font-mono tabular-nums">{trimmedName.length}/30</span>
@@ -86,19 +86,19 @@ export default function CreateWorkspaceCard({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-[#1E1E24] bg-[#08080A] px-5 py-3.5">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#262626] px-6 py-4">
           <button
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-[#5E5E68] bg-[#141418] px-3.5 text-xs font-medium text-[#E4E4E7] transition-colors hover:border-[#747480] hover:bg-[#1B1B21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] px-4 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={!canSubmit}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#DDE1E5] px-4 text-xs font-medium text-[#09090B] transition-colors hover:bg-[#EAEEF2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#299DE6] px-4 text-[13px] font-medium text-[#101010] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
           >
             {isSubmitting ? "Creating..." : "Create workspace"}
           </button>

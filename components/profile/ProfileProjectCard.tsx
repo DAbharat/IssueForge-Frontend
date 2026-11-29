@@ -42,7 +42,7 @@ export default function ProfileProjectCard({
     <ProfileRowItem
       title={projectName}
       subtitle={
-        <p className="truncate text-[12.5px] text-[#A1A1AA]">{subtitleText}</p>
+        <p className="truncate text-[12.5px] text-[#929292]">{subtitleText}</p>
       }
       id={id}
       date={formattedDate}

@@ -1,6 +1,6 @@
 "use client"
 
-import { FolderKanban, MoreVertical, CircleDot, Users } from "lucide-react"
+import { ChevronRight, CircleDot, Users } from "lucide-react"
 
 type ProjectCardProps = {
   id?: string | number
@@ -30,81 +30,92 @@ export default function ProjectCard({
   memberCount = 0,
   onClick,
 }: ProjectCardProps) {
-  // Extract initials for the avatar
+  const safeTitle = title?.trim() || "Untitled project"
+  const projectInitial = safeTitle.charAt(0).toUpperCase()
+  const leadLabel = lead_name || "Unknown lead"
   const leadInitials = lead_name
     ? lead_name
         .split(/\s+/)
         .filter(Boolean)
         .slice(0, 2)
-        .map((p) => p.charAt(0).toUpperCase())
+        .map((part) => part.charAt(0).toUpperCase())
         .join("")
     : "U"
 
-  return (
-    <article
-      id={id ? String(id) : undefined}
-      className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-[#27272A] bg-[#0E0E11] p-5 text-[#E2E8F0] transition-all duration-200 hover:border-[#3F3F46] focus:outline-none focus:ring-2 focus:ring-[#E2E8F0]/30 min-h-[220px]"
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if ((event.key === "Enter" || event.key === " ") && onClick) {
-          event.preventDefault()
-          onClick()
-        }
-      }}
-      role="button"
-      tabIndex={0}
-    >
-      {/* Top highlight stroke */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-to-r_from-transparent_via-white/10_to-transparent]" />
-
-      <header className="flex items-start justify-between">
-        <div className="flex flex-col gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#27272A]">
-            <FolderKanban className="h-5 w-5 text-[#E2E8F0]" />
+  const cardBody = (
+    <>
+      <div className="flex flex-1 flex-col px-5 py-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#262626] bg-[#101010] text-[13px] font-medium text-[#EDEDED]"
+            >
+              {projectInitial}
+            </span>
+            <h3 className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em] text-[#EDEDED]">
+              {safeTitle}
+            </h3>
           </div>
-          <h3 className="min-w-0 truncate text-base font-semibold leading-snug tracking-tight text-[#E2E8F0]">
-            {title || "Project Title"}
-          </h3>
+          <ChevronRight
+            aria-hidden="true"
+            className="mt-1.5 h-4 w-4 shrink-0 text-[#666666] transition-transform group-hover:translate-x-0.5 group-hover:text-[#299DE6]"
+          />
         </div>
-        <button
-          type="button"
-          className="text-[#94A3B8] transition-colors hover:text-[#E2E8F0]"
-          onClick={(e) => {
-            e.stopPropagation()
-            // Three dots menu placeholder
-          }}
-        >
-          <MoreVertical className="h-5 w-5" />
-        </button>
-      </header>
 
-      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#94A3B8]">
-        {truncateText(description, 110)}
-      </p>
+        <p className="mt-2.5 line-clamp-2 text-[13px] leading-relaxed text-[#929292]">
+          {truncateText(description, 110)}
+        </p>
+      </div>
 
-      <div className="flex-1" />
-
-      <footer className="mt-6 flex flex-col gap-4">
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#27272A] text-xs font-medium text-[#E2E8F0]">
+      <div className="flex items-center justify-between gap-3 border-t border-[#262626] px-5 py-3 text-[12px] text-[#929292]">
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-[10px] font-medium text-[#EDEDED]"
+          >
             {leadInitials}
           </span>
-          <span className="text-sm text-[#94A3B8]">
-            Lead: <span className="text-[#E2E8F0]">{lead_name || "Unknown lead"}</span>
+          <span className="truncate">
+            Lead: <span className="text-[#EDEDED]">{leadLabel}</span>
           </span>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-medium text-[#94A3B8]">
-          <div className="flex items-center gap-1.5">
-            <CircleDot className="h-4 w-4" />
-            <span>{issueCount} issues</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Users className="h-4 w-4" />
-            <span>{memberCount} members</span>
-          </div>
+        <div className="flex shrink-0 items-center gap-3.5 tabular-nums text-[#929292]">
+          <span className="inline-flex items-center gap-1">
+            <CircleDot className="h-3.5 w-3.5 text-[#666666]" aria-hidden="true" />
+            <span>{issueCount}</span>
+            <span className="sr-only">issues</span>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Users className="h-3.5 w-3.5 text-[#666666]" aria-hidden="true" />
+            <span>{memberCount}</span>
+            <span className="sr-only">members</span>
+          </span>
         </div>
-      </footer>
+      </div>
+    </>
+  )
+
+  const containerClasses =
+    "group flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#262626] bg-[#151515] text-left transition-colors hover:border-[#666666] hover:bg-[#202020]"
+
+  if (onClick) {
+    return (
+      <button
+        id={id ? String(id) : undefined}
+        type="button"
+        onClick={onClick}
+        className={`${containerClasses} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]`}
+      >
+        {cardBody}
+      </button>
+    )
+  }
+
+  return (
+    <article id={id ? String(id) : undefined} className={containerClasses}>
+      {cardBody}
     </article>
   )
 }

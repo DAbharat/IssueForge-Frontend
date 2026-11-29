@@ -327,7 +327,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="grid h-14 shrink-0 grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-[#1E1E24] bg-[#000000] px-4 text-[#F4F4F5] sm:grid-cols-[1fr_minmax(240px,420px)_1fr] md:px-6">
+      <header className="grid h-14 shrink-0 grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-[#262626] bg-[#111111] px-4 text-[#EDEDED] sm:grid-cols-[1fr_minmax(240px,420px)_1fr] md:px-6">
         <div className="flex min-w-0 items-center gap-2 justify-self-start">
           {isMobile && (
             <>
@@ -335,14 +335,14 @@ export default function Navbar({
                 type="button"
                 aria-label="Open navigation"
                 onClick={onMobileSidebarToggle}
-                className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+                className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
               >
                 <PanelLeft className="h-4 w-4" aria-hidden="true" />
               </button>
-              <span className="shrink-0 text-[14px] font-medium tracking-[-0.01em] text-[#F4F4F5]">
+              <span className="shrink-0 text-[14px] font-medium tracking-[-0.01em] text-[#EDEDED]">
                 IssueForge
               </span>
-              <span aria-hidden="true" className="shrink-0 text-[#3F3F46]">
+              <span aria-hidden="true" className="shrink-0 text-[#666666]">
                 /
               </span>
             </>
@@ -358,7 +358,7 @@ export default function Navbar({
               />
             </div>
           ) : workspaceName ? (
-            <span className="truncate text-[13.5px] font-medium text-[#A1A1AA]">
+            <span className="truncate text-[13.5px] font-medium text-[#929292]">
               {workspaceName}
             </span>
           ) : null}
@@ -369,18 +369,18 @@ export default function Navbar({
             type="button"
             onClick={() => setIsSearchOpen(true)}
             aria-label="Search users"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#24242A] bg-[#0B0B0D] text-[#A1A1AA] transition-colors hover:border-[#3A3A44] hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] sm:w-full sm:justify-between sm:px-3"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#262626] bg-[#151515] text-[#929292] transition-colors hover:border-[#666666] hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] sm:w-full sm:justify-between sm:px-3"
           >
             <span className="flex min-w-0 items-center gap-2">
               <Search
-                className="h-3.5 w-3.5 shrink-0 text-[#8E8E98]"
+                className="h-3.5 w-3.5 shrink-0 text-[#666666]"
                 aria-hidden="true"
               />
               <span className="hidden truncate text-[13px] sm:inline">
                 Search users...
               </span>
             </span>
-            <kbd className="hidden items-center gap-0.5 rounded border border-[#24242A] bg-[#141418] px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-[#A1A1AA] sm:inline-flex">
+            <kbd className="hidden items-center gap-0.5 rounded border border-[#262626] bg-[#202020] px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-[#929292] sm:inline-flex">
               Ctrl K
             </kbd>
           </button>
@@ -395,7 +395,7 @@ export default function Navbar({
           >
             <DropdownMenuTrigger
               aria-label="Account menu"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
             >
               <User2 className="h-4 w-4" aria-hidden="true" />
             </DropdownMenuTrigger>
@@ -403,15 +403,15 @@ export default function Navbar({
             <DropdownMenuContent
               align="end"
               sideOffset={8}
-              className="w-52 rounded-xl border border-[#24242A] bg-[#0B0B0D] p-1 text-[#F4F4F5] shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
+              className="w-52 rounded-xl border border-[#262626] bg-[#151515] p-1 text-[#EDEDED] shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
             >
               {(profile?.fullname || profile?.username) && (
-                <div className="mb-1 border-b border-[#1E1E24] px-2.5 py-2">
-                  <p className="truncate text-[13px] font-medium text-[#F4F4F5]">
+                <div className="mb-1 border-b border-[#262626] px-2.5 py-2">
+                  <p className="truncate text-[13px] font-medium text-[#EDEDED]">
                     {profile.fullname || profile.username || userName}
                   </p>
                   {profile.email && (
-                    <p className="truncate text-[11.5px] text-[#A1A1AA]">
+                    <p className="truncate text-[11.5px] text-[#929292]">
                       {profile.email}
                     </p>
                   )}
@@ -423,9 +423,9 @@ export default function Navbar({
                   setIsProfileMenuOpen(false)
                   router.push("/profile")
                 }}
-                className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-[#D4D4D8] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus:bg-[#141418] focus:text-[#F4F4F5]"
+                className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors hover:bg-[#202020] focus:bg-[#202020]"
               >
-                <User2 className="h-4 w-4 text-[#8E8E98]" aria-hidden="true" />
+                <User2 className="h-4 w-4 text-[#666666]" aria-hidden="true" />
                 <span>Profile</span>
               </DropdownMenuItem>
 
@@ -455,11 +455,11 @@ export default function Navbar({
             role="dialog"
             aria-modal="true"
             aria-label="Search users"
-            className="flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#24242A] bg-[#0B0B0D] shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
+            className="flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#262626] bg-[#151515] shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
           >
-            <div className="flex items-center border-b border-[#1E1E24] bg-[#08080A] px-4 py-3">
+            <div className="flex items-center border-b border-[#262626] bg-[#111111] px-4 py-3">
               <Search
-                className="h-4 w-4 shrink-0 text-[#8E8E98]"
+                className="h-4 w-4 shrink-0 text-[#666666]"
                 aria-hidden="true"
               />
               <input
@@ -483,7 +483,7 @@ export default function Navbar({
                 }}
                 onKeyDown={handleInputKeyDown}
                 placeholder="Search users by name or username..."
-                className="ml-3 flex-1 bg-transparent text-[13.5px] text-[#F4F4F5] placeholder:text-[#8E8E98] focus:outline-none"
+                className="ml-3 flex-1 bg-transparent text-[13.5px] text-[#EDEDED] placeholder:text-[#929292] focus:outline-none"
               />
 
               {searchQuery && (
@@ -502,7 +502,7 @@ export default function Navbar({
                     lastExecutedQueryRef.current = ""
                     searchInputRef.current?.focus()
                   }}
-                  className="mr-2 flex h-7 w-7 items-center justify-center rounded-md text-[#A1A1AA] transition-colors hover:bg-[#141418] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+                  className="mr-2 flex h-7 w-7 items-center justify-center rounded-md text-[#929292] transition-colors hover:bg-[#202020] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -512,7 +512,7 @@ export default function Navbar({
                 type="button"
                 aria-label="Close search dialog"
                 onClick={closeSearchModal}
-                className="flex h-7 items-center justify-center rounded-md border border-[#24242A] bg-[#141418] px-2 text-[11px] font-medium text-[#A1A1AA] transition-colors hover:border-[#3A3A44] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+                className="flex h-7 items-center justify-center rounded-md border border-[#262626] bg-[#202020] px-2 text-[11px] font-medium text-[#929292] transition-colors hover:border-[#666666] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
               >
                 ESC
               </button>
@@ -521,25 +521,25 @@ export default function Navbar({
             <div className="max-h-[460px] min-h-[160px] space-y-2.5 overflow-y-auto p-3.5 [scrollbar-width:thin] [scrollbar-color:#3F3F46_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#3F3F46]">
               {isLoading ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#1E1E24] border-t-[#DDE1E5]" />
-                  <p className="mt-3 text-xs text-[#A1A1AA]">
+                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#262626] border-t-[#299DE6]" />
+                  <p className="mt-3 text-xs text-[#929292]">
                     Searching users...
                   </p>
                 </div>
               ) : !hasSearched && results.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
                   <Search
-                    className="h-6 w-6 text-[#5E5E68]"
+                    className="h-6 w-6 text-[#666666]"
                     aria-hidden="true"
                   />
-                  <p className="mt-2.5 text-xs text-[#A1A1AA]">
+                  <p className="mt-2.5 text-xs text-[#929292]">
                     Type a name or username to search users across IssueForge.
                   </p>
                 </div>
               ) : hasSearched && results.length === 0 ? (
-                <div className="py-12 text-center text-xs text-[#A1A1AA]">
+                <div className="py-12 text-center text-xs text-[#929292]">
                   No users found matching &ldquo;
-                  <span className="text-[#F4F4F5]">{searchQuery}</span>&rdquo;.
+                  <span className="text-[#EDEDED]">{searchQuery}</span>&rdquo;.
                 </div>
               ) : (
                 results.map((user) => {
@@ -588,16 +588,16 @@ export default function Navbar({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#1E1E24] bg-[#08080A] px-4 py-2.5 text-[11px] text-[#A1A1AA]">
+            <div className="flex items-center justify-between border-t border-[#262626] bg-[#111111] px-4 py-2.5 text-[11px] text-[#929292]">
               <div className="flex items-center gap-3">
                 <span>
-                  <kbd className="rounded border border-[#24242A] bg-[#141418] px-1.5 py-0.5 text-[10px] text-[#D4D4D8]">
+                  <kbd className="rounded border border-[#262626] bg-[#202020] px-1.5 py-0.5 text-[10px] text-[#EDEDED]">
                     ↵
                   </kbd>{" "}
                   to search
                 </span>
                 <span>
-                  <kbd className="rounded border border-[#24242A] bg-[#141418] px-1.5 py-0.5 text-[10px] text-[#D4D4D8]">
+                  <kbd className="rounded border border-[#262626] bg-[#202020] px-1.5 py-0.5 text-[10px] text-[#EDEDED]">
                     ESC
                   </kbd>{" "}
                   to close
@@ -618,26 +618,26 @@ export default function Navbar({
         open={isLogoutDialogOpen}
         onOpenChange={setIsLogoutDialogOpen}
       >
-        <AlertDialogContent className="max-w-sm rounded-xl border border-[#24242A] bg-[#0B0B0D] p-5 text-[#F4F4F5] shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
+        <AlertDialogContent className="max-w-sm rounded-xl border border-[#262626] bg-[#151515] p-5 text-[#EDEDED] shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
           <AlertDialogHeader className="space-y-2 text-left">
-            <AlertDialogTitle className="text-[15px] font-medium tracking-[-0.01em] text-[#F4F4F5]">
+            <AlertDialogTitle className="text-[15px] font-medium tracking-[-0.01em] text-[#EDEDED]">
               Log out of IssueForge?
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-[13px] leading-relaxed text-[#A1A1AA]">
+            <AlertDialogDescription className="text-[13px] leading-relaxed text-[#929292]">
               You will need to sign in again to access your account and workspaces.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="mt-5 flex flex-row items-center justify-end gap-2 border-t border-[#1E1E24] pt-3">
+          <AlertDialogFooter className="mt-5 flex flex-row items-center justify-end gap-2 border-t border-[#262626] pt-3">
             <AlertDialogCancel
               disabled={isLoggingOut}
-              className="h-9 rounded-lg border border-[#5E5E68] bg-[#141418] px-3.5 text-[13px] font-medium text-[#E4E4E7] transition-colors hover:bg-[#1B1B21] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5]"
+              className="h-9 rounded-lg border border-[#262626] bg-[#202020] px-3.5 text-[13px] font-medium text-[#EDEDED] transition-colors hover:border-[#666666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6]"
             >
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleConfirmLogout}
               disabled={isLoggingOut}
-              className="h-9 rounded-lg border border-red-500/40 bg-red-950/50 px-3.5 text-[13px] font-medium text-red-200 transition-colors hover:bg-red-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:opacity-50"
+              className="h-9 rounded-lg border border-red-500/40 bg-red-950/50 px-3.5 text-[13px] font-medium text-red-200 transition-colors hover:bg-red-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:opacity-50"
             >
               {isLoggingOut ? "Logging out..." : "Log out"}
             </AlertDialogAction>

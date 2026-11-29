@@ -187,7 +187,7 @@ export default function ProfileCard({
     <article
       onClick={onClick}
       className={[
-        "group relative flex w-full items-center justify-between rounded-xl border border-[#1E1E24] bg-[#0B0B0D] p-4 text-[#F4F4F5] transition-colors hover:border-[#2E2E36] hover:bg-[#141418]",
+        "group relative flex w-full items-center justify-between rounded-xl border border-[#262626] bg-[#151515] p-4 text-[#EDEDED] transition-colors hover:border-[#666666] hover:bg-[#202020]",
         onClick ? "cursor-pointer" : "",
         className,
       ]
@@ -201,12 +201,12 @@ export default function ProfileCard({
             alt={resolvedFullname}
             width={44}
             height={44}
-            className="h-11 w-11 shrink-0 rounded-full border border-[#1E1E24] object-cover"
+            className="h-11 w-11 shrink-0 rounded-full border border-[#262626] object-cover"
           />
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDE1E5] text-xs font-semibold text-[#09090B] sm:text-sm"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#202020] text-xs font-medium text-[#EDEDED] sm:text-sm"
           >
             {resolvedInitials}
           </div>
@@ -214,20 +214,20 @@ export default function ProfileCard({
 
         <div className="min-w-0 flex-1 space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="truncate text-sm font-medium tracking-tight text-[#F4F4F5]">
+            <p className="truncate text-sm font-medium tracking-tight text-[#EDEDED]">
               {resolvedFullname}
             </p>
             {badge}
           </div>
 
           {resolvedUsername ? (
-            <p className="truncate text-xs font-normal text-[#A1A1AA]">
+            <p className="truncate text-xs font-normal text-[#929292]">
               @{resolvedUsername}
             </p>
           ) : null}
 
           {formattedDate ? (
-            <p className="truncate text-[11.5px] font-normal tabular-nums text-[#8E8E98]">
+            <p className="truncate text-[11.5px] font-normal tabular-nums text-[#929292]">
               {formattedDate}
             </p>
           ) : null}
@@ -243,12 +243,12 @@ export default function ProfileCard({
                 onClick={handleCancel}
                 disabled={isCancelling}
                 aria-label={cancelTooltipLabel}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#24242A] bg-[#141418] text-[#A1A1AA] transition-colors hover:border-red-500/40 hover:bg-red-950/30 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] text-[#929292] transition-colors hover:border-red-500/40 hover:bg-red-950/30 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isCancelling ? (
                   <span
                     aria-hidden="true"
-                    className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#24242A] border-t-red-400"
+                    className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#262626] border-t-red-400"
                   />
                 ) : (
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -271,12 +271,12 @@ export default function ProfileCard({
                 onClick={handleInvite}
                 disabled={isInviting}
                 aria-label={tooltipLabel}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#24242A] bg-[#141418] text-[#A1A1AA] transition-colors hover:border-[#3A3A44] hover:bg-[#1B1B21] hover:text-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#262626] bg-[#202020] text-[#929292] transition-colors hover:border-[#299DE6] hover:text-[#299DE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isInviting ? (
                   <span
                     aria-hidden="true"
-                    className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#24242A] border-t-[#DDE1E5]"
+                    className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#262626] border-t-[#299DE6]"
                   />
                 ) : (
                   <UserPlus className="h-4 w-4" aria-hidden="true" />

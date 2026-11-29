@@ -50,7 +50,7 @@ export default function WorkspaceCard({
     <ProfileRowItem
       title={workspaceName}
       subtitle={
-        <p className="truncate text-[12.5px] capitalize text-[#A1A1AA]">
+        <p className="truncate text-[12.5px] capitalize text-[#929292]">
           {subtitleText}
         </p>
       }

@@ -46,7 +46,7 @@ export default function ProfileTabs({
     <div
       role="tablist"
       aria-label="Profile sections"
-      className="inline-flex w-full items-center gap-1 rounded-lg border border-[#1E1E24] bg-[#141418] p-1 sm:w-auto"
+      className="inline-flex w-full items-center gap-1 rounded-lg border border-[#262626] bg-[#101010] p-1 sm:w-auto"
     >
       {PROFILE_TABS.map((tab, index) => {
         const isActive = activeTab === tab
@@ -67,10 +67,10 @@ export default function ProfileTabs({
             onClick={() => onTabChange(tab)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
-              "flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE1E5] sm:h-8 sm:flex-initial",
+              "flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#299DE6] sm:h-8 sm:flex-initial",
               isActive
-                ? "bg-[#1F1F26] text-[#F4F4F5]"
-                : "text-[#A1A1AA] hover:text-[#F4F4F5]",
+                ? "bg-[#202020] text-[#EDEDED]"
+                : "text-[#929292] hover:text-[#EDEDED]",
             ].join(" ")}
           >
             <span>{tab}</span>
@@ -78,7 +78,7 @@ export default function ProfileTabs({
               <span
                 className={[
                   "font-mono text-[11px] tabular-nums",
-                  isActive ? "text-[#D4D4D8]" : "text-[#8E8E98]",
+                  isActive ? "text-[#299DE6]" : "text-[#929292]",
                 ].join(" ")}
               >
                 {count}

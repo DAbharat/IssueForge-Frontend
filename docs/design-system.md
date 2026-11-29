@@ -2,9 +2,9 @@
 
 This document defines the visual language, UI patterns, interaction principles, and design rules for the IssueForge frontend.
 
-The **Pure-Black Obsidian Card** aesthetic is the primary visual direction across the entire product, including authentication, settings, workspace, and issue views.
+The **Matte Charcoal & Sky-Blue Accent** aesthetic is the primary visual direction across the entire product, including navigation, workspaces, projects, settings, and issue views.
 
-The overall aesthetic is **pitch-black, minimal, matte, high-precision, and typography-driven**.
+The overall aesthetic is **deep matte charcoal, minimal, crisp, calm, and high-precision**.
 
 The design should feel like a quiet, exact instrument for developers and engineering teams rather than a generic SaaS dashboard.
 
@@ -14,28 +14,30 @@ The design should feel like a quiet, exact instrument for developers and enginee
 
 IssueForge should feel:
 
-* Pitch-black and matte
+* Deep matte charcoal (`#101010` / `#151515`) and calm
 * Minimal and architectural
-* Technical and calm
-* Structured through hairline dividers
-* Information-dense yet uncluttered
+* Technical and uncluttered
+* Structured through `1px` `#262626` borders and dividers
+* Information-dense yet readable
 * Consistent across every surface
 
 The interface should prioritize **clarity, contrast, and structural precision over decoration**.
 
-The application uses a restrained monochromatic visual language where matte surface steps, crisp `1px` hairline borders, internal row dividers, and medium-weight typography establish hierarchy.
+The application uses a restrained charcoal visual language where subtle matte surface steps (`#101010` -> `#111111` -> `#151515` -> `#202020`), crisp `1px` `#262626` borders, clean typography, and focused `#299DE6` accents establish hierarchy.
 
 ### Prefer
 
-* Pure black canvas (`#000000`)
-* Deep obsidian card surfaces (`#0C0C0E`) and subtle dark control surfaces (`#141417`)
-* Crisp `1px` hairline borders (`#1F1F23`) and internal row dividers
-* WCAG-compliant interactive boundaries (`#5E5E68`) and focus rings (`#DDE1E5`)
+* Deep charcoal app canvas (`#101010`)
+* Sidebar surface (`#111111`)
+* Card and panel surface (`#151515`)
+* Hover and active control surface (`#202020`)
+* Crisp `1px` borders and internal dividers (`#262626`)
 * Restrained `font-medium` typography with tight negative tracking
-* Crisp off-white primary text (`#FAFAFA`) and neutral ash secondary text (`#A1A1AA`)
+* Crisp primary text (`#EDEDED`) and balanced secondary text (`#929292`)
+* Muted non-text boundaries / icons (`#666666`)
 * Flat, zero-shadow containers
 * Moderate corner radii (`rounded-xl` cards, `rounded-lg` controls)
-* Restrained use of color (neutral monochrome with rare `#DDE1E5` platinum highlights)
+* Restrained, intentional use of `#299DE6` accent
 
 ### Avoid
 
@@ -55,102 +57,100 @@ The application should feel **intentional, quiet, and razor-sharp**.
 
 # 2. Core Color Palette
 
-IssueForge uses a pure-black monochromatic color system designed for a serious issue and project management application.
+IssueForge uses a unified matte charcoal color system with `#299DE6` as the sole brand accent across the entire application.
 
-The following tokens form the **primary IssueForge design palette** and should be treated as the source of truth when implementing new UI.
+The following 9 tokens form the **primary IssueForge design palette** and are the source of truth across all UI:
 
-| Role                        | Color     | Usage                                                                        |
-| --------------------------- | --------- | ---------------------------------------------------------------------------- |
-| App Background              | `#000000` | Main pitch-black application and authentication canvas                       |
-| Obsidian Card Surface       | `#0B0B0D` | Primary structured cards, settings panels, auth card, side panels            |
-| Elevated Control Surface    | `#141418` | Inputs, secondary/OAuth buttons, active nav backgrounds, hover rows          |
-| Hairline Border / Divider   | `#1E1E24` | `1px` internal header borders, row dividers, split-card divider (`#24242A` frame) |
-| Interactive Control Border  | `#5E5E68` | Accessible (`>= 3:1`) `1px` border on inputs, outline buttons, and controls  |
-| Primary Text                | `#F4F4F5` | Page titles, card titles, primary content (soft off-white, low glare)        |
-| Label Text                  | `#D4D4D8` | Form field labels and secondary headings (`13.30:1` on `#0B0B0D`)            |
-| Secondary Text              | `#A1A1AA` | Subtitles, descriptions, metadata, timestamps, helper text                   |
-| Muted Placeholder Text      | `#8E8E98` | Input placeholders and subtle helper labels (`5.66:1` on `#141418`)          |
-| Primary Accent              | `#DDE1E5` | Satin platinum auth primary CTA (`#09090B` text), focus rings, rare highlights |
+| Role               | Color     | Usage                                                                        |
+| ------------------ | --------- | ---------------------------------------------------------------------------- |
+| App background     | `#101010` | Main application canvas (`<main>`, page backgrounds)                         |
+| Sidebar background | `#111111` | Left navigation rail and top shell surfaces                                  |
+| Card background    | `#151515` | Primary cards, panels, dialogs, settings sections, and form containers       |
+| Hover background   | `#202020` | Hovered rows, active nav pills, secondary buttons, and elevated control fills|
+| Border             | `#262626` | `1px` card frames, header/footer dividers, table row hairlines               |
+| Primary text       | `#EDEDED` | Page titles, card headings, form labels, and primary content (`15.60:1` on `#151515`) |
+| Secondary text     | `#929292` | Subtitles, descriptions, metadata, timestamps, helper copy (`5.87:1` on `#151515`) |
+| Muted text / edge  | `#666666` | Subtle icon strokes, non-text boundaries (`3.18:1` on `#151515`)             |
+| Accent             | `#299DE6` | Active indicators, toggles, focus rings, and primary actions (`#101010` text = `6.40:1`) |
 
-These colors should be reused consistently rather than replaced with arbitrary Tailwind slate/blue-gray shades.
+These colors should be reused consistently rather than replaced with arbitrary Tailwind slate/zinc shades.
 
 ---
 
 ## 2.1 Primary Accent
 
 ```text
-#DDE1E5
+#299DE6
 ```
 
-Light Platinum (`#DDE1E5`) is the primary IssueForge accent color.
+Sky Blue (`#299DE6`) is the primary IssueForge accent color.
 
 Use it sparingly for:
 
+* Active toggles, active tabs/markers, and key primary CTAs
 * Keyboard `:focus-visible` outlines and focus rings
-* Active navigation edge indicators or selected markers
 * Intentional interactive emphasis
 
-**Important Contrast Rule:** Whenever `#DDE1E5` is used as a background or hover highlight fill (e.g., `bg-[#DDE1E5]` or `hover:bg-[#DDE1E5]`), the text color **must be black** (`text-black` / `#000000`) so that light text is never hidden against the platinum surface.
+**Important Contrast Rule:** On `#299DE6` solid fills (such as primary buttons), `#101010` dark text achieves `6.40:1` WCAG AA contrast, whereas `#FFFFFF` measures `2.97:1` and fails AA. Always pair `#299DE6` button fills with `#101010` text (or restrict `#299DE6` to accents/toggles/borders/focus rings where `#299DE6` on `#151515` is `6.14:1`).
 
 **Strict Prohibition of Purple and Indigo:** There is strictly **no use of purple or indigo color** anywhere in the application (including buttons, borders, highlights, or icons).
-
-The accent should be used intentionally and rarely — it is not the color of everyday buttons or controls. Everyday interactive controls (in-app primary buttons, active navigation, secondary buttons) use the neutral charcoal/obsidian system, reserving `#DDE1E5` for focus states and key indicators.
 
 ---
 
 ## 2.2 App Background
 
 ```text
-#000000
+#101010
 ```
 
-This is the primary application and authentication canvas: a pure pitch-black background.
+This is the primary application canvas: a deep matte charcoal background.
 
 Use it for:
 
 * Main application backgrounds
-* Page backgrounds (including `/login` and `/register`)
+* Page backgrounds
 * Empty surrounding space
-* Application shell and navigation rails
 
-The background must be pure `#000000` (`bg-[#000000]` / `bg-black`) so that `#0C0C0E` obsidian cards and `#1F1F23` hairline borders read cleanly without heavy contrast jumps or drop shadows.
+The background `#101010` ensures `#151515` cards and `1px` `#262626` borders separate cleanly without harsh contrast jumps or drop shadows.
 
 ---
 
 ## 2.3 Surface Background
 
 ```text
-#0C0C0E (Obsidian Card) / #141417 (Elevated Control)
+#111111 (Sidebar & Header) / #151515 (Card) / #202020 (Hover & Secondary Control)
 ```
 
-`#0C0C0E` is the signature matte card surface sitting on `#000000`, bordered by a crisp `1px` `#1F1F23` hairline.
+`#151515` is the signature matte card surface sitting on `#101010`, bordered by a crisp `1px` `#262626` hairline.
 
-Use `#0C0C0E` for:
+Use `#111111` for:
 
-* Structured settings and workspace cards
+* Left navigation sidebar and top header bar
+
+Use `#151515` for:
+
+* Structured settings, workspace, and project cards
 * Authentication cards
-* Sidebar panels and kanban columns
-* Dropdown and dialog containers
+* Kanban columns and dialogs
 
-Use `#141417` (and `#18181B` for hover/active steps) for:
+Use `#202020` for:
 
 * Secondary and outline button fills
 * Active sidebar item pills
 * Nested interactive list rows on hover
-* Recessed footer bands (`#08080A`) inside structured cards
 
 Avoid creating many different surface colors.
 
 The primary visual hierarchy is always:
 
 ```text
-#000000 (Pure Black Canvas)
+#101010 (App Canvas)
      ↓
-#0C0C0E (Obsidian Card) + 1px #1F1F23 Hairline Border
+#151515 (Card Surface) + 1px #262626 Border
      ↓
-1px #1F1F23 Internal Header & Row Dividers
+1px #262626 Internal Header, Column, & Row Dividers
      ↓
-#FAFAFA / #A1A1AA Typography Hierarchy
+#EDEDED / #929292 Typography + #299DE6 Accent
 ```
 
 rather than relying on heavy shadows or translucent blurs.
@@ -160,10 +160,10 @@ rather than relying on heavy shadows or translucent blurs.
 ## 2.4 Primary Text
 
 ```text
-#FAFAFA
+#EDEDED
 ```
 
-This is the primary text color (`#FAFAFA`, `20.12:1` on `#000000`, `18.72:1` on `#0C0C0E`).
+This is the primary text color (`#EDEDED`, `15.60:1` on `#151515`).
 
 Use it for:
 
@@ -173,27 +173,25 @@ Use it for:
 * Issue titles and row headings
 * Primary navigation active labels
 
-Prefer `text-[#FAFAFA]` (or `text-foreground` mapped to `#FAFAFA`) for primary application text. Legacy screens using `#E2E8F0` should migrate toward `#FAFAFA` as they are updated.
-
 ---
 
 ## 2.5 Secondary Text
 
 ```text
-#A1A1AA
+#929292
 ```
 
-This is the secondary/muted text color (`#A1A1AA`, `7.63:1` on `#0C0C0E`, `7.17:1` on `#141417` — comfortably passing WCAG AA).
+This is the secondary text color (`#929292`, `5.87:1` on `#151515`, `5.24:1` on `#202020` — passing WCAG AA `4.5:1`).
 
 Use it for:
 
 * Page and card subtitles
 * Metadata, timestamps, breadcrumbs
-* Form helper descriptions and password rules
+* Form helper descriptions and input placeholders
 * Inactive navigation labels
 * Supporting row descriptions
 
-For input placeholders and tertiary micro-labels, use `#8A8A93` (`5.37:1` on `#141417`, passing WCAG AA 4.5:1). Avoid darker greys like `#71717A` or `#555555` for normal body copy, as they fail 4.5:1 on dark surfaces.
+Reserve `#666666` (`3.18:1` on `#151515`) strictly for subtle icons, muted non-text indicators, and resting control borders (`>= 3:1` non-text contrast).
 
 ---
 
@@ -202,36 +200,37 @@ For input placeholders and tertiary micro-labels, use `#8A8A93` (`5.37:1` on `#1
 The general color hierarchy follows:
 
 ```text
-                    #FAFAFA
+                    #EDEDED
                   Primary Text
                        ↑
                        |
-#DDE1E5 ←──── Focus Ring / Rare Accent (paired with text-black on fills)
+#299DE6 ←──── Accent / Focus Ring / Active Toggles (#101010 text on fills)
                        |
                        ↓
-                    #A1A1AA
+                    #929292
                  Secondary Text
 
-#141417 ←──── Elevated Interactive Controls / Active Nav Fill
-#0C0C0E ←──── Obsidian Card Surface (1px #1F1F23 border)
-#000000 ←──── Application Canvas (Pure Black)
+#202020 ←──── Hover Row / Active Nav / Secondary Control
+#151515 ←──── Card Surface (1px #262626 border)
+#111111 ←──── Sidebar & Header Surface
+#101010 ←──── Application Canvas
 ```
 
 ---
 
 ## 2.7 Navbar and Sidebar Colors
 
-The top navbar and left sidebar share the `#000000` pitch-black canvas and use crisp `1px` `#1F1F23` hairline borders to separate shell regions cleanly.
+The top navbar and left sidebar share the `#111111` matte rail background and use crisp `1px` `#262626` borders to separate shell regions cleanly.
 
 | Element                     | Color     | Usage / Visual Detail                                                          |
 | --------------------------- | --------- | ------------------------------------------------------------------------------ |
-| Top Navbar                  | `#000000` | Pure black, separated from main canvas by a `1px` `#1F1F23` bottom border.     |
-| Left Sidebar                | `#000000` | Pure black, separated from main canvas by a `1px` `#1F1F23` right border.      |
-| Active Nav Item (BG)        | `#18181B` | Subtle rounded (`rounded-lg`) dark charcoal fill for the active nav item.      |
-| Active Nav Item (Text/Icon) | `#FAFAFA` | High-contrast crisp white label and icon on the active item.                   |
-| Active Nav Accent Indicator | `#DDE1E5` | Optional thin edge marker or badge accent; never purple or indigo.             |
-| Hover Nav Item (BG)         | `#141417` | Quiet hover fill for inactive nav items.                                       |
-| Dividers & Borders          | `#1F1F23` | `1px` solid hairline border separating rails, sidebars, and nav groups.        |
+| Top Navbar                  | `#111111` | Separated from main canvas by a `1px` `#262626` bottom border.                 |
+| Left Sidebar                | `#111111` | Separated from main canvas by a `1px` `#262626` right border.                  |
+| Active Nav Item (BG)        | `#202020` | Subtle rounded (`rounded-lg`) dark charcoal fill for the active nav item.      |
+| Active Nav Item (Text/Icon) | `#EDEDED` | High-contrast crisp label and icon on the active item.                         |
+| Inactive Nav Icons          | `#666666` | Subtle icon strokes transitioning to `#EDEDED` on hover.                       |
+| Hover Nav Item (BG)         | `#202020` | Quiet hover fill for inactive nav items.                                       |
+| Dividers & Borders          | `#262626` | `1px` solid hairline border separating rails, sidebars, and nav groups.        |
 
 Usage notes:
 
@@ -283,26 +282,27 @@ Legacy purple, indigo, or blue-slate dark tokens (`#04020E`, `#0F1115`, `#1A1D24
 
 Primary action styling depends on the surface's single focal point:
 
-### Focused Entry & Form Submit CTAs (e.g., Auth Sign In / Create Account)
+### Primary Submit / Key Accent CTAs
 
-Inside an obsidian auth card, the primary submit CTA uses soft satin platinum (`#DDE1E5`) with near-black text (`#09090B`, `15.14:1` contrast) so there is **one unmistakable, eye-soothing focal action** without stark `#FFFFFF` OLED glare:
+Inside cards and primary headers, the single primary focal action uses Sky Blue (`#299DE6`) paired with `#101010` dark text (`6.40:1` WCAG AA contrast):
 
 ```text
-bg-[#DDE1E5]
-text-[#09090B]
-hover:bg-[#EAEEF2]
-active:bg-[#CFD5DB]
+bg-[#299DE6]
+text-[#101010]
+font-medium
+hover:brightness-110
+focus-visible:ring-2 focus-visible:ring-[#299DE6]
 ```
 
-### In-App Operational Primary CTAs (Workspaces, Projects, Issues)
+### Secondary & Neutral Operational Buttons
 
-Inside dense application screens, primary actions use restrained charcoal against the pitch-black canvas:
+Supporting actions use matte `#202020` with `#262626` borders (hovering to `#666666`):
 
 ```text
-bg-[#27272A]
-text-[#FAFAFA]
-border border-[#3F3F46]
-hover:bg-[#3F3F46]
+bg-[#202020]
+text-[#EDEDED]
+border border-[#262626]
+hover:border-[#666666]
 ```
 
 Examples:
@@ -1114,20 +1114,19 @@ When implementing a new screen or component:
 
 1. Inspect existing screens before designing.
 2. Purple and indigo shades are strictly forbidden across the entire product.
-3. Use `#000000` (pure black) as the primary application and authentication canvas.
-4. Use structured obsidian cards (`#0B0B0D`, `rounded-xl`/`rounded-2xl`, `1px` `#1E1E24`/`#24242A` hairline borders, flat matte) for grouped settings, forms, and summaries.
-5. Use soft satin platinum (`#DDE1E5` with `#09090B` text) for focused single-CTA auth submit buttons and neutral charcoal (`#27272A`, `#F4F4F5` text) for in-app operational primary actions.
-6. Use `#DDE1E5` as the primary accent sparingly for `:focus-visible` rings, active markers, and intentional highlights. Whenever `#DDE1E5` is used as a background or hover fill, the text must be `#09090B` / `#000000`.
-7. Use `#F4F4F5` (primary text), `#D4D4D8` (labels), `#A1A1AA` (secondary text), and `#8E8E98` (placeholders) so every pairing comfortably clears WCAG AA (4.5:1) with low eye strain. Use `#5E5E68` (`>= 3:1`) for interactive control boundaries.
-8. Strictly no gradients, glassmorphism, drop shadows on resting cards, or glowing accents in the real system.
-9. Use `font-medium` (500) restrained typography with tight negative tracking (`-0.02em` on page titles, `-0.01em` on card titles); avoid oversized display headings or decorative uppercase eyebrows.
-10. Reuse existing shadcn/ui primitives; never place application components in `components/ui/`.
-11. Keep information-dense screens compact and scannable.
-12. Always consider loading, empty, error, and success states with non-color-only feedback.
-13. Ensure responsive behavior, keyboard navigation, visible focus states, and `<label htmlFor>` associations.
-14. Do not redesign unrelated parts of the application.
-15. Do not introduce arbitrary colors or visual patterns.
-16. Prefer consistency with the existing product over personal design preference.
+3. Use `#101010` as the primary application canvas and `#111111` for the sidebar and top bar.
+4. Use structured cards (`#151515`, `rounded-xl`, `1px` `#262626` borders and internal row/column dividers, flat matte) for grouped settings, matrices, forms, and summaries.
+5. Use `#202020` for hover fills, active sidebar items, and secondary buttons, and `#299DE6` (with `#101010` text on filled CTAs) for active toggles, primary CTAs, active tab markers, and focus rings.
+6. Use `#EDEDED` (primary text), `#929292` (secondary text & placeholders, `5.87:1` on `#151515`), and `#666666` (subtle icons & non-text borders, `3.18:1` on `#151515`).
+7. Strictly no gradients, glassmorphism, drop shadows on resting cards, or glowing accents in the real system.
+8. Use `font-medium` (500) restrained typography with tight negative tracking (`-0.02em` on page titles, `-0.01em` on card titles); avoid oversized display headings or decorative uppercase eyebrows.
+9. Reuse existing shadcn/ui primitives; never place application components in `components/ui/`.
+10. Keep information-dense screens compact and scannable.
+11. Always consider loading, empty, error, and success states with non-color-only feedback.
+12. Ensure responsive behavior, keyboard navigation, visible focus states, and `<label htmlFor>` associations.
+13. Do not redesign unrelated parts of the application.
+14. Do not introduce arbitrary colors or visual patterns.
+15. Prefer consistency with the existing product over personal design preference.
 
 ---
 
