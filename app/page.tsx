@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IssueForge | Developer-first issue management",
     description:
-      "Turn complex work into clear progress with isolated workspaces, Kanban issue tracking, role-based access, and automatic activity history.",
+      "Turn complex work into clear progress with isolated workspaces, issue workflows, role-based access, and automatic activity history.",
     type: "website",
     siteName: "IssueForge",
   },
@@ -26,8 +26,8 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <FeatureGrid />
         <HowItWorks />
+        <FeatureGrid />
         <TechnicalCredibility />
         <FinalCta />
       </main>

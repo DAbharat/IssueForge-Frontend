@@ -1,35 +1,34 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import {
-  Calendar,
+  ArrowRight,
+  BarChart3,
   Check,
-  CircleDot,
-  CornerDownRight,
-  FolderKanban,
   Layers,
   Minus,
-  Paperclip,
   RotateCcw,
-  User,
+  ShieldCheck,
+  UserPlus,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
+import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
-  ACTIVITY_FEED_ROWS,
+  ANALYTICS_SERIES,
   ARCHIVE_PREVIEW_ITEMS,
+  INVITE_PREVIEW_ITEMS,
   ROLE_PERMISSION_ROWS,
+  STATUS_DISTRIBUTION,
+  TEAM_HIGHLIGHT_PILLARS,
 } from "@/features/landing/data"
 import { cn } from "@/lib/utils"
 import { Reveal } from "./Reveal"
 
-type AccessView = "roles" | "archive"
-type RoleFocus = "owner" | "admin" | "member"
-
-function AccessIcon({ allowed }: { allowed: boolean }) {
+function RoleMark({ allowed }: { allowed: boolean }) {
   if (allowed) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-if-ink">
+      <span className="inline-flex items-center gap-1 text-xs font-medium text-if-ink">
         <Check className="h-3.5 w-3.5 text-if-accent" aria-hidden="true" />
         <span>Yes</span>
       </span>
@@ -37,7 +36,7 @@ function AccessIcon({ allowed }: { allowed: boolean }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-if-muted">
+    <span className="inline-flex items-center gap-1 text-xs text-if-muted">
       <Minus className="h-3.5 w-3.5 text-if-subtle" aria-hidden="true" />
       <span>No</span>
     </span>
@@ -45,9 +44,9 @@ function AccessIcon({ allowed }: { allowed: boolean }) {
 }
 
 export function FeatureGrid() {
-  const [accessView, setAccessView] = useState<AccessView>("roles")
-  const [roleFocus, setRoleFocus] = useState<RoleFocus>("owner")
   const [restoredIds, setRestoredIds] = useState<string[]>([])
+  const [canceledInviteIds, setCanceledInviteIds] = useState<string[]>([])
+  const [hoveredDay, setHoveredDay] = useState<string | null>(null)
 
   const toggleArchiveItem = (id: string) => {
     setRestoredIds((prev) =>
@@ -55,272 +54,266 @@ export function FeatureGrid() {
     )
   }
 
+  const toggleInviteState = (id: string) => {
+    setCanceledInviteIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    )
+  }
+
+  const maxThroughput = 10
+
   return (
     <section
-      id="features"
-      aria-labelledby="features-heading"
-      className="border-t border-if-border bg-if-canvas py-24 sm:py-32"
+      id="access"
+      aria-labelledby="access-heading"
+      className="bg-if-canvas py-24 sm:py-32 lg:py-36"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="max-w-2xl">
-            <h2
-              id="features-heading"
-              className="text-[30px] font-medium tracking-[-0.025em] leading-[1.14] text-if-ink sm:text-[38px]"
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-16">
+            {/* Left Matte Slate Architectural Backdrop with Jutting 3D Workbench */}
+            <div
+              className="if-perspective-stage relative rounded-2xl bg-if-stage-slate p-5 sm:p-8 lg:px-10 lg:py-6"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 22% 18%, rgba(41, 157, 230, 0.08) 0%, rgba(23, 27, 32, 0) 64%)",
+              }}
             >
-              Everything your engineering team needs.
-            </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-if-muted sm:text-base">
-              Focus on building software. IssueForge keeps your projects, issues and team
-              activity organized.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-20 space-y-24 sm:mt-24 sm:space-y-32">
-          {/* Spotlight 1: Issue Tracking + Labels & Priorities (Text Left / UI Right) */}
-          <Reveal>
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <div className="space-y-6">
-                <div className="space-y-3">
-                  <p className="text-xs font-medium text-if-accent">Issue Tracking</p>
-                  <h3 className="text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-if-ink sm:text-[28px]">
-                    Clear ownership from backlog to done.
-                  </h3>
-                  <p className="text-sm leading-relaxed text-if-muted sm:text-[15px]">
-                    Track every task with structured statuses, four priority tiers, project-scoped
-                    labels, due dates, file attachments and threaded comment replies.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-6 border-t border-if-border pt-6 text-xs">
-                  <div className="space-y-1.5">
-                    <p className="font-medium text-if-ink">Four priority tiers</p>
-                    <p className="leading-relaxed text-if-muted">
-                      Urgent, High, Medium and Low keep triage unambiguous.
-                    </p>
-                  </div>
-                  <div className="space-y-1.5">
-                    <p className="font-medium text-if-ink">Project labels</p>
-                    <p className="leading-relaxed text-if-muted">
-                      Categorize issues with custom project-scoped labels.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="overflow-hidden rounded-xl border border-if-border bg-if-surface">
-                <div className="flex items-center justify-between border-b border-if-border bg-if-rail px-5 py-3 text-xs">
-                  <span className="font-mono text-if-ink">IF-148</span>
-                  <span className="text-if-muted">Backend API</span>
-                </div>
-
-                <div className="space-y-5 p-6">
-                  <div>
-                    <h4 className="text-[15px] font-medium tracking-[-0.01em] text-if-ink">
-                      Implement JWT token rotation
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-if-muted">
-                      Rotate short-lived session tokens cleanly across concurrent requests so active
-                      tabs stay signed in smoothly.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge className="border-amber-400/35 bg-if-rail text-amber-400">
-                      <CircleDot className="h-3 w-3" aria-hidden="true" />
-                      In progress
-                    </Badge>
-                    <Badge className="border-red-500/40 bg-red-950/30 text-red-300">
-                      High priority
-                    </Badge>
-                    <Badge variant="accent">auth</Badge>
-                    <Badge variant="default">security</Badge>
-                  </div>
-
-                  <Separator className="bg-if-border" />
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-if-muted">
-                    <span className="inline-flex items-center gap-1.5 text-if-ink">
-                      <User className="h-3.5 w-3.5 text-if-subtle" aria-hidden="true" />
-                      Backend Lead
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-if-subtle" aria-hidden="true" />
-                      Due Nov 04
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Paperclip className="h-3.5 w-3.5 text-if-subtle" aria-hidden="true" />
-                      session-trace.png
-                    </span>
-                  </div>
-
-                  <div className="border-l border-if-border pl-4 text-xs">
-                    <div className="flex items-center gap-2 text-if-ink">
-                      <CornerDownRight className="h-3.5 w-3.5 text-if-accent" aria-hidden="true" />
-                      <span className="font-medium">Frontend Lead</span>
-                      <span className="text-if-muted">· 6m ago</span>
+              <div
+                className={cn(
+                  "overflow-hidden rounded-xl border border-[#2F343D] bg-if-rail shadow-[0_34px_90px_-14px_rgba(0,0,0,0.92)]",
+                  "transition-transform duration-500 ease-out lg:-my-10 lg:[transform:rotateY(3deg)] lg:hover:[transform:rotateY(0deg)]"
+                )}
+              >
+                <Tabs defaultValue="analytics" className="gap-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-if-border bg-if-surface px-4 py-3">
+                    <div className="flex items-center gap-2 text-xs font-medium text-if-ink">
+                      <Layers className="h-3.5 w-3.5 text-if-accent" aria-hidden="true" />
+                      <span>Acme Engineering</span>
                     </div>
-                    <p className="mt-1 leading-relaxed text-if-muted">
-                      Client retry hook verified against two simultaneous expired requests.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
 
-          {/* Spotlight 2: Workspaces, Role Access & Archive Restore (UI Left / Text Right) */}
-          <Reveal>
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-              <div className="order-2 overflow-hidden rounded-xl border border-if-border bg-if-surface lg:order-1">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-if-border bg-if-rail px-5 py-3">
-                  <div className="flex items-center gap-2 text-xs font-medium text-if-ink">
-                    <Layers className="h-3.5 w-3.5 text-if-accent" aria-hidden="true" />
-                    <span>Acme Engineering</span>
+                    <TabsList className="bg-if-rail p-0.5">
+                      <TabsTrigger value="analytics" className="h-9 gap-1.5 px-2.5 text-[11px] sm:h-7">
+                        <BarChart3 className="h-3 w-3" aria-hidden="true" />
+                        <span>Analytics</span>
+                      </TabsTrigger>
+                      <TabsTrigger value="roles" className="h-9 gap-1.5 px-2.5 text-[11px] sm:h-7">
+                        <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                        <span>Roles</span>
+                      </TabsTrigger>
+                      <TabsTrigger value="archive" className="h-9 gap-1.5 px-2.5 text-[11px] sm:h-7">
+                        <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                        <span>Archive</span>
+                      </TabsTrigger>
+                    </TabsList>
                   </div>
 
-                  <div
-                    className="inline-flex rounded-lg border border-if-border bg-if-surface p-0.5"
-                    role="group"
-                    aria-label="Switch workspace feature preview"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setAccessView("roles")}
-                      aria-pressed={accessView === "roles"}
-                      className={cn(
-                        "h-7 rounded-md px-2.5 text-xs font-medium transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent",
-                        accessView === "roles"
-                          ? "bg-if-hover text-if-ink"
-                          : "text-if-muted hover:text-if-ink"
-                      )}
-                    >
-                      Roles &amp; Access
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAccessView("archive")}
-                      aria-pressed={accessView === "archive"}
-                      className={cn(
-                        "h-7 rounded-md px-2.5 text-xs font-medium transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent",
-                        accessView === "archive"
-                          ? "bg-if-hover text-if-ink"
-                          : "text-if-muted hover:text-if-ink"
-                      )}
-                    >
-                      Archive &amp; Restore
-                    </button>
-                  </div>
-                </div>
+                  {/* Analytics SVG Velocity & Status Panel */}
+                  <TabsContent value="analytics" className="if-panel-swap p-4 sm:p-5">
+                    <div className="space-y-5">
+                      <div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-if-ink">
+                            Issue resolution cadence
+                          </span>
+                          <span className="font-mono text-[11px] text-if-muted">
+                            {hoveredDay
+                              ? `${hoveredDay}: ${
+                                  ANALYTICS_SERIES.find((d) => d.day === hoveredDay)?.completed ?? 0
+                                } closed`
+                              : "Workspace velocity"}
+                          </span>
+                        </div>
 
-                {accessView === "roles" ? (
-                  <div>
-                    <div className="flex items-center justify-between border-b border-if-border px-5 py-3 text-xs">
-                      <span className="text-if-muted">Inspect role permissions</span>
-                      <div className="flex items-center gap-1">
-                        {(["owner", "admin", "member"] as RoleFocus[]).map((role) => (
-                          <button
-                            key={role}
-                            type="button"
-                            onClick={() => setRoleFocus(role)}
-                            aria-pressed={roleFocus === role}
-                            className={cn(
-                              "h-7 rounded-md px-2 text-xs font-medium capitalize transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent",
-                              roleFocus === role
-                                ? "bg-if-hover text-if-ink"
-                                : "text-if-muted hover:text-if-ink"
-                            )}
-                          >
-                            {role}
-                          </button>
-                        ))}
+                        <div
+                          className="mt-3 grid h-36 grid-cols-5 items-end gap-3 rounded-lg border border-if-border bg-if-canvas/70 px-4 pt-5 pb-3"
+                          role="img"
+                          aria-label="Sample weekly issue velocity chart across Monday to Friday"
+                        >
+                          {ANALYTICS_SERIES.map((item, idx) => {
+                            const completedHeight = Math.round(
+                              (item.completed / maxThroughput) * 100
+                            )
+                            const activeHeight = Math.round((item.active / maxThroughput) * 100)
+                            const isHighlighted = hoveredDay === item.day
+
+                            return (
+                              <button
+                                key={item.day}
+                                type="button"
+                                onMouseEnter={() => setHoveredDay(item.day)}
+                                onMouseLeave={() => setHoveredDay(null)}
+                                onFocus={() => setHoveredDay(item.day)}
+                                onBlur={() => setHoveredDay(null)}
+                                aria-label={`${item.day}: ${item.completed} completed, ${item.active} active`}
+                                className="flex h-full flex-col items-center justify-end gap-1.5 rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+                              >
+                                <div className="flex min-h-0 w-full flex-1 items-end justify-center gap-1.5">
+                                  <span
+                                    style={{
+                                      height: `${activeHeight}%`,
+                                      animationDelay: `${idx * 65}ms`,
+                                    }}
+                                    className="if-bar-rise w-2.5 rounded-t bg-[#666666] transition-colors duration-150"
+                                  />
+                                  <span
+                                    style={{
+                                      height: `${completedHeight}%`,
+                                      animationDelay: `${idx * 65 + 40}ms`,
+                                    }}
+                                    className={cn(
+                                      "if-bar-rise w-2.5 rounded-t transition-colors duration-150",
+                                      isHighlighted ? "bg-[#4db2f0]" : "bg-if-accent"
+                                    )}
+                                  />
+                                </div>
+                                <span
+                                  className={cn(
+                                    "font-mono text-[10px] transition-colors",
+                                    isHighlighted ? "text-if-ink" : "text-if-muted"
+                                  )}
+                                >
+                                  {item.day}
+                                </span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-if-ink">Issues by status</span>
+                          <span className="text-[11px] text-if-muted">Sample preview</span>
+                        </div>
+
+                        <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-if-surface">
+                          {STATUS_DISTRIBUTION.map((seg) => (
+                            <div
+                              key={seg.label}
+                              style={{
+                                width: `${seg.widthPercent}%`,
+                                backgroundColor: seg.color,
+                              }}
+                              title={`${seg.label}: ${seg.widthPercent}%`}
+                            />
+                          ))}
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] sm:grid-cols-4">
+                          {STATUS_DISTRIBUTION.map((seg) => (
+                            <div key={seg.label} className="flex items-center gap-1.5">
+                              <span
+                                className="h-2 w-2 rounded-full"
+                                style={{ backgroundColor: seg.color }}
+                                aria-hidden="true"
+                              />
+                              <span className="text-if-muted">{seg.label}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
+                  </TabsContent>
 
+                  {/* Roles & Invitations Tab */}
+                  <TabsContent value="roles" className="if-panel-swap">
                     <div className="overflow-x-auto">
-                      <table className="w-full min-w-[440px] border-collapse text-left text-xs">
+                      <table className="w-full min-w-[380px] border-collapse text-left text-xs">
                         <thead>
                           <tr className="border-b border-if-border text-if-muted">
-                            <th scope="col" className="px-5 py-2.5 font-medium">
-                              Action
+                            <th scope="col" className="px-4 py-2.5 font-medium">
+                              Permission
                             </th>
-                            <th
-                              scope="col"
-                              className={cn(
-                                "px-4 py-2.5 font-medium",
-                                roleFocus === "owner" ? "text-if-accent" : "text-if-muted"
-                              )}
-                            >
+                            <th scope="col" className="px-3 py-2.5 font-medium text-if-ink">
                               Owner
                             </th>
-                            <th
-                              scope="col"
-                              className={cn(
-                                "px-4 py-2.5 font-medium",
-                                roleFocus === "admin" ? "text-if-accent" : "text-if-muted"
-                              )}
-                            >
+                            <th scope="col" className="px-3 py-2.5 font-medium">
                               Admin
                             </th>
-                            <th
-                              scope="col"
-                              className={cn(
-                                "px-4 py-2.5 font-medium",
-                                roleFocus === "member" ? "text-if-accent" : "text-if-muted"
-                              )}
-                            >
+                            <th scope="col" className="px-3 py-2.5 font-medium">
                               Member
                             </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-if-border">
                           {ROLE_PERMISSION_ROWS.map((row) => (
-                            <tr key={row.action}>
-                              <td className="px-5 py-3 font-medium text-if-ink">
+                            <tr
+                              key={row.action}
+                              className="transition-colors hover:bg-if-hover/40"
+                            >
+                              <td className="px-4 py-2.5 font-medium text-if-ink">
                                 {row.action}
                               </td>
-                              <td
-                                className={cn(
-                                  "px-4 py-3",
-                                  roleFocus === "owner" && "bg-if-hover/40"
-                                )}
-                              >
-                                <AccessIcon allowed={row.owner} />
+                              <td className="px-3 py-2.5">
+                                <RoleMark allowed={row.owner} />
                               </td>
-                              <td
-                                className={cn(
-                                  "px-4 py-3",
-                                  roleFocus === "admin" && "bg-if-hover/40"
-                                )}
-                              >
-                                <AccessIcon allowed={row.admin} />
+                              <td className="px-3 py-2.5">
+                                <RoleMark allowed={row.admin} />
                               </td>
-                              <td
-                                className={cn(
-                                  "px-4 py-3",
-                                  roleFocus === "member" && "bg-if-hover/40"
-                                )}
-                              >
-                                <AccessIcon allowed={row.member} />
+                              <td className="px-3 py-2.5">
+                                <RoleMark allowed={row.member} />
                               </td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                     </div>
-                  </div>
-                ) : (
-                  <div className="divide-y divide-if-border">
+
+                    <div className="divide-y divide-if-border border-t border-if-border bg-if-surface">
+                      {INVITE_PREVIEW_ITEMS.map((invite) => {
+                        const isCanceled = canceledInviteIds.includes(invite.id)
+                        return (
+                          <div
+                            key={invite.id}
+                            className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
+                          >
+                            <div className="flex min-w-0 items-center gap-2">
+                              <UserPlus
+                                className="h-3.5 w-3.5 shrink-0 text-if-accent"
+                                aria-hidden="true"
+                              />
+                              <span className="truncate font-medium text-if-ink">
+                                {invite.target}
+                              </span>
+                              <span className="text-if-muted">· {invite.role}</span>
+                            </div>
+
+                            {invite.status === "Pending" ? (
+                              <button
+                                type="button"
+                                onClick={() => toggleInviteState(invite.id)}
+                                className={cn(
+                                  "h-7 shrink-0 rounded-md border px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent",
+                                  isCanceled
+                                    ? "border-if-border bg-if-rail text-if-muted"
+                                    : "border-if-accent/45 bg-if-accent/15 text-if-ink hover:border-if-accent"
+                                )}
+                              >
+                                {isCanceled ? "Canceled (Undo)" : "Pending · Cancel"}
+                              </button>
+                            ) : (
+                              <span className="rounded-md border border-emerald-400/30 bg-if-rail px-2 py-0.5 text-[11px] font-medium text-emerald-400">
+                                Accepted
+                              </span>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </TabsContent>
+
+                  {/* Safe Archive & Restore Tab */}
+                  <TabsContent value="archive" className="if-panel-swap divide-y divide-if-border">
                     {ARCHIVE_PREVIEW_ITEMS.map((entry) => {
                       const isRestored = restoredIds.includes(entry.id)
                       return (
                         <div
                           key={entry.id}
-                          className="flex items-center justify-between gap-4 px-5 py-4 text-xs"
+                          className="flex items-center justify-between gap-4 px-4 py-3.5 text-xs transition-colors hover:bg-if-hover/40"
                         >
-                          <div>
-                            <p className="text-sm font-medium text-if-ink">{entry.name}</p>
+                          <div className="min-w-0">
+                            <p className="truncate font-medium text-if-ink">{entry.name}</p>
                             <p className="mt-1 text-if-muted">
                               {entry.scope} ·{" "}
                               {isRestored
@@ -332,104 +325,76 @@ export function FeatureGrid() {
                             type="button"
                             onClick={() => toggleArchiveItem(entry.id)}
                             className={cn(
-                              "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-[border-color,background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent",
+                              "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent",
                               isRestored
-                                ? "border-emerald-400/35 bg-if-rail text-emerald-400 hover:border-if-border-hover"
+                                ? "border-emerald-400/35 bg-if-surface text-emerald-400 hover:border-if-border-hover"
                                 : "border-if-border bg-if-hover text-if-ink hover:border-if-border-hover"
                             )}
                           >
-                            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                            <RotateCcw className="h-3 w-3" aria-hidden="true" />
                             <span>{isRestored ? "Restored" : "Restore"}</span>
                           </button>
                         </div>
                       )
                     })}
-                    <div className="bg-if-rail px-5 py-3 text-xs text-if-muted">
-                      Deleted workspaces, projects, issues and attachments remain safely restorable.
+                    <div className="bg-if-surface px-4 py-3 text-[11px] text-if-muted">
+                      Soft-deleted workspaces, projects, issues and attachments can be restored
+                      anytime.
                     </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="order-1 space-y-6 lg:order-2">
-                <div className="space-y-3">
-                  <p className="text-xs font-medium text-if-accent">
-                    Workspaces, Access &amp; Recovery
-                  </p>
-                  <h3 className="text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-if-ink sm:text-[28px]">
-                    Scoped teams with reversible actions.
-                  </h3>
-                  <p className="text-sm leading-relaxed text-if-muted sm:text-[15px]">
-                    Organize teams inside isolated workspaces with designated project leads,
-                    explicit Owner, Admin and Member roles, and one-click archive restore.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-6 border-t border-if-border pt-6 text-xs">
-                  <div className="space-y-1.5">
-                    <p className="inline-flex items-center gap-1.5 font-medium text-if-ink">
-                      <FolderKanban className="h-3.5 w-3.5 text-if-accent" aria-hidden="true" />
-                      Project leads
-                    </p>
-                    <p className="leading-relaxed text-if-muted">
-                      Dedicated project members keep work separated by stream.
-                    </p>
-                  </div>
-                  <div className="space-y-1.5">
-                    <p className="inline-flex items-center gap-1.5 font-medium text-if-ink">
-                      <RotateCcw className="h-3.5 w-3.5 text-if-accent" aria-hidden="true" />
-                      Archive center
-                    </p>
-                    <p className="leading-relaxed text-if-muted">
-                      Restore inactive or deleted workspaces and projects anytime.
-                    </p>
-                  </div>
-                </div>
+                  </TabsContent>
+                </Tabs>
               </div>
             </div>
-          </Reveal>
 
-          {/* Spotlight 3: Activity & Audit History (Text Left / Feed Right) */}
-          <Reveal>
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <div className="space-y-4">
-                <p className="text-xs font-medium text-if-accent">
-                  Activity &amp; Audit History
-                </p>
-                <h3 className="text-2xl font-medium tracking-[-0.02em] leading-[1.2] text-if-ink sm:text-[28px]">
-                  Every project change recorded in context.
-                </h3>
-                <p className="text-sm leading-relaxed text-if-muted sm:text-[15px]">
-                  Keep track of status updates, priority shifts, assignments, due date edits and
-                  discussions in a clear chronological timeline without manual status meetings.
-                </p>
+            {/* Right Editorial Spec Column */}
+            <div>
+              <h2
+                id="access-heading"
+                className="text-[32px] font-medium tracking-[-0.03em] leading-[1.06] text-if-ink sm:text-[42px] lg:text-[46px]"
+              >
+                Team control,
+                <br />
+                built to <span className="font-light italic text-if-accent">scale</span>{" "}
+                cleanly.
+              </h2>
+
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-if-muted">
+                Inspect workspace throughput, manage Owner, Admin and Member permissions, and
+                restore archived items without risking permanent loss.
+              </p>
+
+              <div className="mt-8 grid grid-cols-1 divide-y divide-if-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {TEAM_HIGHLIGHT_PILLARS.map((pillar, index) => (
+                  <div
+                    key={pillar.title}
+                    className={cn(
+                      "py-3 sm:py-0",
+                      index === 0 ? "pt-0 sm:pr-5" : "sm:px-5"
+                    )}
+                  >
+                    <p className="text-base font-medium text-if-ink">{pillar.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-if-muted">
+                      {pillar.subtitle}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-if-border bg-if-surface">
-                <div className="flex items-center justify-between border-b border-if-border bg-if-rail px-5 py-3 text-xs">
-                  <span className="font-medium text-if-ink">Audit stream</span>
-                  <span className="text-if-muted">Automatic timeline</span>
-                </div>
-                <ul className="divide-y divide-if-border text-xs">
-                  {ACTIVITY_FEED_ROWS.map((row) => (
-                    <li
-                      key={row.id}
-                      className="flex items-center justify-between gap-4 px-5 py-3.5 transition-[background-color] duration-150 ease-out hover:bg-if-hover/40"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-if-hover text-[10px] font-medium text-if-ink">
-                          {row.initials}
-                        </span>
-                        <span className="truncate font-medium text-if-ink">{row.text}</span>
-                      </div>
-                      <span className="shrink-0 text-if-muted">{row.time}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-9">
+                <Button
+                  asChild
+                  variant="ghost"
+                  className="h-11 rounded-lg bg-if-accent px-5 text-sm font-medium text-if-canvas shadow-none transition-[background-color,transform] duration-200 hover:bg-[#3daae9] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent focus-visible:ring-offset-2 focus-visible:ring-offset-if-canvas"
+                >
+                  <Link href="/register">
+                    <span>Create workspace</span>
+                    <ArrowRight className="h-4 w-4 text-if-canvas" aria-hidden="true" />
+                  </Link>
+                </Button>
               </div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

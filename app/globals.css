@@ -20,6 +20,8 @@ body {
   --color-if-muted: var(--if-muted);
   --color-if-subtle: var(--if-subtle);
   --color-if-accent: var(--if-accent);
+  --color-if-stage-sky: var(--if-stage-sky);
+  --color-if-stage-slate: var(--if-stage-slate);
   --font-heading: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -74,8 +76,10 @@ body {
   --if-muted: #929292;
   --if-subtle: #666666;
   --if-accent: #299DE6;
+  --if-stage-sky: #131E29;
+  --if-stage-slate: #171B20;
   --if-duration-fast: 180ms;
-  --if-duration-reveal: 480ms;
+  --if-duration-reveal: 560ms;
   --background: #101010;
   --foreground: #EDEDED;
   --card: #151515;
@@ -151,6 +155,7 @@ body {
   html {
     @apply font-sans;
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
@@ -221,18 +226,64 @@ body {
 @keyframes if-hero-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    filter: blur(6px);
+    transform: translate3d(0, 16px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes if-showcase-enter {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, 26px, -40px) rotateX(6deg) rotateY(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes if-panel-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes if-bar-rise {
+  from {
+    opacity: 0.25;
+    transform: scaleY(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes if-stroke-draw {
+  from {
+    stroke-dashoffset: 480;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
 @keyframes if-menu-in {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -241,24 +292,53 @@ body {
 }
 
 .if-hero-enter {
-  animation: if-hero-enter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: if-hero-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.if-showcase-enter {
+  animation: if-showcase-enter 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.if-panel-swap {
+  animation: if-panel-swap 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.if-bar-rise {
+  transform-origin: bottom;
+  animation: if-bar-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.if-stroke-draw {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 0;
+  animation: if-stroke-draw 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .if-menu-enter {
   animation: if-menu-in 180ms ease-out forwards;
 }
 
+.if-perspective-stage {
+  perspective: 1400px;
+}
+
+.if-preserve-3d {
+  transform-style: preserve-3d;
+}
+
 .if-reveal {
   opacity: 0;
-  transform: translateY(10px);
-  transition-property: opacity, transform;
+  filter: blur(4px);
+  transform: translate3d(0, 18px, 0) scale(0.992);
+  transition-property: opacity, transform, filter;
   transition-duration: var(--if-duration-reveal);
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .if-reveal[data-visible="true"] {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,14 +351,20 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-  .if-hero-enter {
+  .if-hero-enter,
+  .if-showcase-enter,
+  .if-panel-swap,
+  .if-bar-rise,
+  .if-stroke-draw {
     animation: none;
     opacity: 1;
+    filter: none;
     transform: none;
   }
   .if-reveal,
   .if-reveal[data-visible="true"] {
     opacity: 1;
+    filter: none;
     transform: none;
     transition: none;
   }

@@ -17,10 +17,10 @@ export function Header() {
   const wasOpenRef = useRef(false)
 
   useEffect(() => {
-    const updateScroll = () => setHasScrolled(window.scrollY > 8)
-    updateScroll()
-    window.addEventListener("scroll", updateScroll, { passive: true })
-    return () => window.removeEventListener("scroll", updateScroll)
+    const onScroll = () => setHasScrolled(window.scrollY > 10)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   useEffect(() => {
@@ -93,56 +93,66 @@ export function Header() {
   const closeMenu = () => setMobileMenuOpen(false)
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 bg-if-rail">
+    <header
+      ref={headerRef}
+      className={cn(
+        "sticky top-0 z-40 transition-[background-color,border-color] duration-200 ease-out",
+        hasScrolled || mobileMenuOpen
+          ? "border-b border-if-border bg-if-rail"
+          : "border-b border-transparent bg-if-canvas"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="inline-flex h-10 items-center gap-2.5 rounded-lg px-1 text-[15px] font-medium tracking-[-0.015em] text-if-ink transition-[color] duration-200 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
-        >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-if-border bg-if-hover">
-            <span className="h-2 w-2 rounded-full bg-if-accent" aria-hidden="true" />
-          </span>
-          <span>IssueForge</span>
-        </Link>
+        <div className="flex items-center gap-8">
+          <Link
+            href="/"
+            className="inline-flex h-10 items-center gap-2.5 rounded-lg px-1 text-[15px] font-medium tracking-[-0.015em] text-if-ink transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+          >
+            <span className="flex h-6 w-6 items-center justify-center rounded-md border border-if-border bg-if-surface">
+              <span className="h-2 w-2 rounded-full bg-if-accent" aria-hidden="true" />
+            </span>
+            <span>IssueForge</span>
+          </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {HEADER_NAV_LINKS.map((item) =>
-            item.external ? (
-              <a
-                key={item.href}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg px-3.5 text-sm font-medium text-if-muted transition-[background-color,color] duration-200 ease-out hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex h-9 items-center rounded-lg px-3.5 text-sm font-medium text-if-muted transition-[background-color,color] duration-200 ease-out hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
-              >
-                {item.label}
-              </a>
-            )
-          )}
-        </nav>
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+            {HEADER_NAV_LINKS.map((item) =>
+              item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center rounded-md px-3 text-[13px] font-medium text-if-muted transition-colors duration-150 hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex h-9 items-center rounded-md px-3 text-[13px] font-medium text-if-muted transition-colors duration-150 hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+                >
+                  {item.label}
+                </a>
+              )
+            )}
+          </nav>
+        </div>
 
         <div className="hidden items-center gap-2.5 md:flex">
           <Button
             asChild
             variant="ghost"
-            className="h-10 rounded-lg px-3.5 text-sm font-medium text-if-muted shadow-none transition-[background-color,color] duration-200 ease-out hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+            className="h-9 rounded-lg px-3.5 text-[13px] font-medium text-if-muted shadow-none transition-colors duration-150 hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
           >
             <Link href="/login">Sign in</Link>
           </Button>
           <Button
             asChild
             variant="ghost"
-            className="h-10 rounded-lg border border-if-accent/50 bg-if-accent/15 px-4 text-sm font-medium text-if-ink shadow-none transition-[border-color,background-color,color] duration-200 ease-out hover:border-if-accent hover:bg-if-accent/25 active:bg-if-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+            className="h-9 rounded-lg border border-if-accent/50 bg-if-accent/15 px-4 text-[13px] font-medium text-if-ink shadow-none transition-[border-color,background-color] duration-150 hover:border-if-accent hover:bg-if-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
           >
-            <Link href="/register">Get started</Link>
+            <Link href="/register">Create workspace</Link>
           </Button>
         </div>
 
@@ -153,24 +163,21 @@ export function Header() {
           aria-expanded={mobileMenuOpen}
           aria-controls="landing-mobile-nav"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-if-border bg-if-surface text-if-ink transition-[border-color,background-color,color] duration-200 ease-out hover:border-if-border-hover hover:bg-if-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent md:hidden"
+          className="inline-flex h-11 items-center gap-2 rounded-lg border border-if-border bg-if-surface px-3 text-[13px] font-medium text-if-ink transition-[border-color,background-color] duration-150 hover:border-if-border-hover hover:bg-if-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent md:hidden"
         >
           {mobileMenuOpen ? (
-            <X className="h-5 w-5 text-if-ink" aria-hidden="true" />
+            <>
+              <X className="h-4 w-4 text-if-ink" aria-hidden="true" />
+              <span>Close</span>
+            </>
           ) : (
-            <Menu className="h-5 w-5 text-if-ink" aria-hidden="true" />
+            <>
+              <Menu className="h-4 w-4 text-if-ink" aria-hidden="true" />
+              <span>Menu</span>
+            </>
           )}
         </button>
       </div>
-
-      {/* Persistent 1px border fading cleanly on scroll */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 h-px bg-if-border transition-opacity duration-200 ease-out",
-          hasScrolled || mobileMenuOpen ? "opacity-100" : "opacity-60"
-        )}
-      />
 
       {mobileMenuOpen && (
         <div
@@ -187,7 +194,7 @@ export function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closeMenu}
-                  className="flex h-11 w-full items-center rounded-lg px-3 text-sm font-medium text-if-muted transition-[background-color,color] duration-200 ease-out hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+                  className="flex h-11 w-full items-center rounded-lg px-3 text-sm font-medium text-if-muted transition-colors duration-150 hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
                 >
                   {item.label}
                 </a>
@@ -196,7 +203,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className="flex h-11 w-full items-center rounded-lg px-3 text-sm font-medium text-if-muted transition-[background-color,color] duration-200 ease-out hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+                  className="flex h-11 w-full items-center rounded-lg px-3 text-sm font-medium text-if-muted transition-colors duration-150 hover:bg-if-hover hover:text-if-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
                 >
                   {item.label}
                 </a>
@@ -204,20 +211,20 @@ export function Header() {
             )}
           </nav>
 
-          <div className="mt-3 flex flex-col gap-2 border-t border-if-border pt-3">
+          <div className="mt-3 flex flex-col gap-2.5 border-t border-if-border pt-3">
             <Link
               href="/login"
               onClick={closeMenu}
-              className="flex h-11 w-full items-center justify-center rounded-lg border border-if-border bg-if-hover px-4 text-sm font-medium text-if-ink transition-[border-color,background-color] duration-200 ease-out hover:border-if-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+              className="flex h-11 w-full items-center justify-center rounded-lg border border-if-border bg-if-hover px-4 text-sm font-medium text-if-ink transition-[border-color] duration-150 hover:border-if-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
             >
               Sign in
             </Link>
             <Link
               href="/register"
               onClick={closeMenu}
-              className="flex h-11 w-full items-center justify-center rounded-lg border border-if-accent/50 bg-if-accent/15 px-4 text-sm font-medium text-if-ink transition-[border-color,background-color] duration-200 ease-out hover:border-if-accent hover:bg-if-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
+              className="flex h-11 w-full items-center justify-center rounded-lg bg-if-accent px-4 text-sm font-medium text-if-canvas transition-colors duration-150 hover:bg-[#3aa9ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-if-accent"
             >
-              Get started
+              Create workspace
             </Link>
           </div>
         </div>
