@@ -30,8 +30,8 @@ export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -36px 0px",
+        threshold: 0.1,
+        rootMargin: "0px 0px -32px 0px",
       }
     )
 
@@ -39,7 +39,7 @@ export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
     return () => observer.disconnect()
   }, [])
 
-  const cappedDelay = Math.min(Math.max(delayMs, 0), 300)
+  const cappedDelay = Math.min(Math.max(delayMs, 0), 320)
 
   return (
     <div
